@@ -1,0 +1,15 @@
+\section{System Overview}
+\label{sec:overview}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.97\textwidth]{system-framework.pdf}
+\caption{The \sys\ measurement-to-classification system. Allowed target-$C$ correspondence trains a drift sampler that transforms source pre visits into synthetic post views. Real source post, CORAL views, generated views, and real target-$C$ post form four weighted training slots. Inference summarizes a held-out post visit and applies the trained classifier.}
+\label{fig:framework}
+\end{figure*}
+
+\sys\ connects controlled paired measurement to post-only classification through two modules (Fig.~\ref{fig:framework}). The first module converts connection primitives into the joint Z167-POS visit representation: H96 fixed histograms, T11 totals, and Q60-POS positive-support quantiles. Applying the same extraction rule to real and generated connection sets gives the classifier a common input space. Zero masks, totals, and distribution summaries are computed directly from each set.
+
+The second module learns how target calibration connections transform across the proxy boundary. A context-conditioned center captures systematic change, and a local residual pool captures variation around that center. For each source pre visit, the sampler generates eight connection-set views in a 12-dimensional encoded domain and decodes them into integer summaries. A deterministic feasible-center (DFC) variant isolates the contribution of the predicted center; the probabilistic paired variant (Prob-Pair) additionally preserves full-vector residual structure. Same-content anonymous controls use the same two-sided observations with cross-side instance identities removed.
+
+The classifier combines four explicitly weighted material slots: real source post, CORAL-adapted source views, drift-generated views, and real target-$C$ post. Generated views replace a small, equal fraction of the adaptation slot for every class. This class-symmetric construction uses correspondence to diversify the source library while retaining a substantial real-data foundation. The complete classifier is trained once these materials and their weights are fixed.
+
+At inference, a post visit is summarized, standardized using training quantities, and passed to a frozen six-class multinomial classifier. Pre observations, residual donors, and correspondence keys are used to build the training materials rather than to process the test visit. The central evaluation asks whether this learned target-deployment transformation helps classify activities whose target-side training observations are absent.

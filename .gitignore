@@ -39,3 +39,44 @@ plan/
 !.env.example
 .idea/
 .vscode/
+
+# LaTeX intermediate files (keep manuscript sources and review PDFs)
+*.aux
+*.log
+*.out
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+/docs/paper/**/build/*
+!/docs/paper/**/build/main.pdf
+!/docs/paper/**/build/supplement.pdf
+
+# Large generated report/table exports retained locally.
+# Existing files above 5 MiB, or detailed CSV exports above 1 MiB.
+/docs/parent-conditional-variation/deployment-business-results.md
+/docs/parent-view-spectral-dispersion-pvd1/tables/spectral-parent-view-decomposition.csv
+/docs/position-shape-discriminative-readout/tables/content-results.csv
+/docs/rff-branch-degradation-rbd1/tables/H-branch-activity.csv
+/docs/rff-branch-degradation-rbd1/tables/H-error-group-summary.csv
+/docs/rff-branch-degradation-rbd1/tables/H-margin-contributions.csv
+/docs/rff-branch-degradation-rbd1/tables/H-new-model-branch-activity.csv
+/docs/rff-branch-degradation-rbd1/tables/H-spectral-logit-summary.csv
+/docs/rff-branch-degradation-rbd1/tables/class-spectral-shift.csv
+/docs/rff-branch-degradation-rbd1/tables/content-results.csv
+/docs/rff-branch-degradation-rbd1/tables/probability-quality.csv
+/docs/spectral-transfer-validation-stv1/tables/class-center-geometry.csv
+/docs/spectral-transfer-validation-stv1/tables/feature-geometry-summary.csv
+/docs/spectral-transfer-validation-stv1/tables/frozen-CE-path-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/frozen-J-error-group-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/frozen-J-projected-shift-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/frozen-risk-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/full-content-errors.csv
+/docs/spectral-transfer-validation-stv1/tables/full-content-summary.csv
+/docs/spectral-transfer-validation-stv1/tables/full-error-flips.csv
+/docs/spectral-transfer-validation-stv1/tables/full-query-fixed-query-branch-rows.csv
+/docs/spectral-transfer-validation-stv1/tables/full-query-projected-transfer-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/full-query-query-model-score-moments.csv
+/docs/spectral-transfer-validation-stv1/tables/full-query-spectral-transfer-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/spectral-location-ledger.csv
+/docs/spectral-transfer-validation-stv1/tables/spectral-within-class-ledger.csv

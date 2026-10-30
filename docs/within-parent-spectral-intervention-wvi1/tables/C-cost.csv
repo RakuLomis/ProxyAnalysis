@@ -1,0 +1,11 @@
+﻿candidate,reference,scope,query_deployment,delta_F1_C,allowed_loss,passed
+SRC-RP0::W50::F,SRC-RP0::O::F,overall,all,0.00026464705465090166,0.01,True
+SRC-RP0::W50::F,SRC-RP0::O::F,deployment,shadowsocks,0.0005225616861174176,0.02,True
+SRC-RP0::W50::F,SRC-RP0::O::F,deployment,vless,4.593747085612776e-06,0.02,True
+SRC-RP0::W50::F,SRC-RP0::O::F,deployment,trojan,0.0004147796695351813,0.02,True
+SRC-RP0::W50::F,SRC-RP0::O::F,deployment,vmess,0.00011665311586572802,0.02,True
+SRC-RP0::W50::F,S::O::F,overall,all,-0.04390231429506919,0.01,False
+SRC-RP0::W50::F,S::O::F,deployment,shadowsocks,-0.049171934786961136,0.02,False
+SRC-RP0::W50::F,S::O::F,deployment,vless,-0.050147604168860216,0.02,False
+SRC-RP0::W50::F,S::O::F,deployment,trojan,-0.05106071101592469,0.02,False
+SRC-RP0::W50::F,S::O::F,deployment,vmess,-0.025229007208530607,0.02,False

@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="proxy-observation" name="proxy-observation">
+    <mxGraphModel grid="1" gridSize="10" page="0" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="app" value="Browser / application&#10;registered business visit" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="20" y="45" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pre" value="Pre observation&#10;connection primitives" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="275" y="45" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" value="Audited proxy deployment&#10;framing / encryption / scheduling&#10;transport and retransmission" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ece4f3;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="530" y="25" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="Post observation&#10;encapsulated traffic" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="855" y="45" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="observer" value="Frozen post classifier&#10;no test pre&#10;no generator" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1e7;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="1110" y="45" width="170" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="train" value="Development only: paired measurements + content-grouped labels&#10;Metadata qualifies the cohort; it is not a classifier coordinate" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3d8;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="260" y="245" width="560" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="test" value="Inference scope: delimited post-proxy visit summary&#10;Strictly post-only input without identity metadata" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3d8;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="855" y="245" width="425" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="app" target="pre">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="pre" target="proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="proxy" target="post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="post" target="observer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="135" as="sourcePoint" />
+            <mxPoint x="380" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="135" as="sourcePoint" />
+            <mxPoint x="960" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

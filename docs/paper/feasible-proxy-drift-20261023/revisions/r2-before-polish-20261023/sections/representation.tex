@@ -1,0 +1,48 @@
+\section{Positive-Support Joint Traffic Representation}
+\label{sec:representation}
+\subsection{Fixed Boundaries and Absolute Totals}
+The failures in Section~\ref{sec:motivation} point to three complementary requirements: retain fixed magnitude boundaries, recover absolute workload, and describe positive magnitudes independently of zero composition. We implement these requirements in a single visit vector.
+
+Let $x_{ij}\geq0$ be connection $i$'s value of statistic $j$ in a visit with $F$ connections. The ten statistics are the eight directional $W,U,P,E$ quantities and the two summed direction-run counts. For byte statistics, H96 uses edges $1,256,1024,4096,16384,65536,262144,1048576$; count/run statistics use $1,2,3,4,8,16,32,64,128$. Normalizing each block by $F$ yields four nine-bin and six ten-bin histograms. Their first bins explicitly retain the zero fraction.
+
+\begin{samepage}
+Two visits can share these normalized histograms while carrying very different workloads. We restore the missing scale with ten log totals and a log connection count:
+\begin{equation}
+ T_{11}=\left[\left(\log(1+\textstyle\sum_i x_{ij})\right)_{j=1}^{10},\log(1+F)\right].
+\end{equation}
+\end{samepage}
+Fixed bins identify magnitude regions, while the totals distinguish visits with similar connection proportions but different aggregate demand. This combination forms the 107-dimensional histogram--total component.
+
+\subsection{Separating the Zero Atom from Positive Magnitudes}
+For each statistic, write its empirical probability measure as
+\begin{equation}
+ \mu_j=p_{0,j}\delta_0+(1-p_{0,j})\mu_{j,+},
+ \label{eq:mixture}
+\end{equation}
+where $\delta_0$ denotes the zero point mass. For $x\geq0$, the CDF is $F_j(x)=p_{0,j}+(1-p_{0,j})F_{j,+}(x)$. Its generalized inverse is
+\begin{equation}
+ Q_j(q)=\begin{cases}
+ 0,&q\leq p_{0,j},\\
+ F_{j,+}^{-1}\!\left(\frac{q-p_{0,j}}{1-p_{0,j}}\right),&q>p_{0,j}.
+ \end{cases}
+ \label{eq:zeroquantile}
+\end{equation}
+Equation~\eqref{eq:zeroquantile} identifies the source of the observed median collapse: changing the zero fraction changes which part of the distribution an unconditional quantile measures, even when its positive magnitudes stay fixed. Applying the same decomposition to $Y_{ij}=\log(1+x_{ij})$ gives the corresponding relationship in the representation's working coordinates.
+
+\begin{proposition}[Finite empirical zero-threshold behavior]
+Fix a nonempty empirical distribution of positive $\log(1+x)$ values, with smallest value $m>0$. As its mixing zero mass crosses a fixed quantile level $q$, the unconditional generalized inverse changes from a positive value tending to $m$ to zero. A standardized coordinate can therefore change by order $m/\sigma_{\mathrm{train}}$. Positive-only empirical quantiles are unchanged if only zero observations change and the positive empirical distribution is held fixed.
+\end{proposition}
+\begin{proof}
+For $p_0<q$, the argument of the inverse in~\eqref{eq:zeroquantile} tends to zero from above as $p_0\uparrow q$. The first positive empirical support point is $m$. For $p_0\geq q$, the inverse selects zero. Subtracting a fixed mean and dividing by a fixed positive training scale yields the stated standardized difference. The conditional empirical distribution discards zero observations, so its quantiles do not depend on their mixing mass.
+\end{proof}
+
+This finite-sample result motivates computing magnitude quantiles directly on the conditional positive distribution. If that support is empty, the implementation returns a six-zero vector, and H96 records the all-zero fraction. Changes within the positive support remain visible to the representation.
+
+\subsection{The 167-Dimensional Summary}
+Q60-POS contains equal-connection generalized-inverse quantiles of $\log(1+x_{ij})$ over $x_{ij}>0$, at levels $\{0.10,0.25,0.50,0.75,0.90,1.00\}$. We select empirical support values without interpolation. The final vector is
+\begin{equation}
+ X_{167}=H_{96}\oplus T_{11}\oplus Q_{60,+}.
+\end{equation}
+The three components capture distinct aspects of a connection set: zero composition and fixed-scale regions, absolute demand, and the distribution of positive magnitudes. The resulting Z167-POS vector provides a common coordinate system for real post traffic and generated connection sets.
+
+We compare equal-connection and payload-weighted quantiles to choose how a visit should distribute mass across its connections. Under the controlled quantile--total representation, the equal-weight post classifier achieves 82.07\% F1$_U$, versus 78.54\% with payload weighting. Equal weighting gives each connection a voice in the visit summary rather than letting a few high-byte connections dominate. We therefore use equal positive-support quantiles in the joint representation.

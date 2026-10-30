@@ -1,0 +1,24 @@
+\section{Feasibility Study and Empirical Motivation}
+\label{sec:motivation}
+\subsection{Paired Measurements Reveal Predictable Structure}
+Can correspondence measured at the proxy boundary support a useful transformation model? Repeated-visit measurements show that drift depends systematically on the deployment. Connection-level conditional modeling further improves held-content predictive scores when trained on true correspondence rather than marginal samples or anonymous same-content groups. This motivates using the relationship between the two sides, rather than treating each side as an independent feature collection.
+
+A common-truth recovery comparison evaluates paired and anonymous maps against the same real held-content post targets. The paired map reduces zero-fraction MAE by 98.58\%, log-total MSE by 87.44\%, positive-quantile MSE by 70.74\%, and summed histogram-block L1 by 31.71\%. These gains span zero support, absolute workload, and connection-size distributions. The corresponding classification question is therefore concrete: how should a drift model represent and generate these quantities so that their predictive structure becomes useful training material?
+
+\subsection{Challenge 1: Generating Coupled Summary Quantities}
+Can we directly regress post-proxy features in unconstrained coordinates? Byte and count statistics expose an immediate obstacle: a sample with more positive-new-byte events than unique bytes is inconsistent, because each event contributes at least one byte. A log-coordinate generator exceeded a 10\% first-draw violation threshold in eight of 60 diagnostic units. Direct affine histogram prediction also produced negative bins. These failures arise from treating coordinates independently even though their valid values are coupled.
+
+Our design moves these relationships into the output parameterization. It encodes nonnegative integer slacks together with joint direction-run constraints, so that decoding constructs a valid summary under the specified necessary relations. Residuals can then be sampled without an input-dependent rejection loop that changes their conditional distribution. This construction supplies the foundation of the drift module in Section~\ref{sec:drift}.
+
+\subsection{Challenge 2: Separating Zero Support from Positive Magnitudes}
+Can a visit-level quantile represent connection magnitudes independently of how many connections have zero bytes in one direction? The unconditional Quantile-131 representation combines equal- and payload-weighted quantiles with totals and achieves target-$U$ F1 of 84.16\%. Two SS Bing visits nevertheless expose a sharp instability. Down-direction zero fractions of 63.79\% and 53.70\% move the unconditional median to zero, far outside the positive range observed during training. Standardized coordinates near $-42$ accompany true-class cross-entropies of 42.08 and 45.02 nats.
+
+The joint Z167-POS representation separates the zero atom from positive magnitudes and combines positive-support quantiles with fixed histograms and totals. The two median coordinates become 8.80 and 8.99 in log space. For these still-misclassified visits, true-class cross-entropy falls to 4.50 and 1.08 nats, respectively (Fig.~\ref{fig:zeros}). The change illustrates why zero composition and the positive distribution should be represented separately: a connection entering or leaving the zero set need not replace a typical positive magnitude with zero. Fixed bins additionally retain physical-scale information complementary to the positive quantiles.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{zero-cases.pdf}
+\caption{Two SS Bing visits illustrating the zero-threshold mechanism. Decoupling the zero atom restores positive median coordinates and sharply reduces true-class cross-entropy. These previously identified cases provide a descriptive view of the representation change.}
+\label{fig:zeros}
+\end{figure}
+
+The feasibility study thus leads to two complementary modules: a joint representation of zero composition, positive magnitudes, and absolute workload, and a drift model that generates coupled connection summaries. Their combination enables a controlled evaluation of correspondence-derived training views on real held-out post visits.

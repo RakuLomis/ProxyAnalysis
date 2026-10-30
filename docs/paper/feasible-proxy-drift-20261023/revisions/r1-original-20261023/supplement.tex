@@ -1,0 +1,114 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/generated/}}
+\title{Supplementary Material: Paired Measurement and Feasible Proxy Drift}
+\author{Research Draft---Author Information Withheld}
+\begin{document}
+\raggedbottom\maketitle
+\section{Scope and Reproduction Contract}
+This supplement accompanies the October 23, 2026 reference manuscript in the same directory. No new collection, model fitting, probability calibration, inference, or bootstrap accompanies manuscript production. Figure scripts consume only already scored aggregates and selected frozen reports. All primary intervals retain their original families. The local evidence map names each original experiment and distinguishes source-internal diagnostics from actual H evaluation. Numerical artifacts remain in the repository's frozen outputs tree; the small paper snapshots are not a replacement dataset.
+
+\section{Explicit Role Membership and Weights}
+The formal role is one of five outer folds, four target deployments, and three masks. Each fold excludes one content per class globally. The remaining 24 contents provide three source libraries (288 visits), target C (16 contents, 64 visits), and a prohibited target-U partition (eight contents, 32 visits). H contains six contents, 24 visits. Source-internal tasks use fewer source deployments and training contents and must not be treated as extra independent H samples.
+
+The base risk first assigns equal six-class mass. The source-main slot and the pre-replacement CORAL slot each assign mass $1/12$ to a U class and $1/24$ to a C class. Target C assigns $1/12$ to each of its four classes. Sources are equally represented within these masses, with visits sharing class/deployment weight. Small injection replaces the same fraction $.1$ of the CORAL mass for each class, not an identical absolute mass across C and U:
+\begin{table}[h]
+\centering\caption{Per-class risk mass, before distributing to source deployments, visits, and eight generated views.}
+\begin{tabular}{lcc}\toprule
+Slot & Each U class & Each C class\\\midrule
+Real source post & $1/12$ & $1/24$\\
+Retained CORAL & $.9/12$ & $.9/24$\\
+Mapped pre & $.1/12$ & $.1/24$\\
+Real target C & $0$ & $1/12$\\\midrule
+All slots & $1/6$ & $1/6$\\\bottomrule
+\end{tabular}
+\end{table}
+Summing classes yields four slot masses $1/3,.3,1/30,1/3$. With 288 source visits and eight generated views, formal stochastic-material training has $288+288+2304+64=2944$ weighted rows. A generated row inherits its parent's label and one eighth of its mass. The final objective is a weighted sum, with no extra division by 2944. This detail is essential when comparing regularization and material dose.
+
+\section{Exact Necessary-Codec Decoding}
+For the 12-vector defined in the main paper, let $v_j=\lfloor\exp z_j\rfloor$ for the ten logarithmic coordinates $j\in\{0,2,3,4,5,7,8,9,10,11\}$. Reject nonfinite exponential results and values above the registered exact-count limit $2^{53}-1$. Set $N_U=\max(1,v_0)$ and $a=N_U\bmod2$. Clamp $z_1$ between $-\operatorname{asinh}(a)$ and $\operatorname{asinh}(a)$, and project $\sinh(z_1)$ onto the step-two lattice $\{-a,a\}$ (or $\{0\}$ when $a=0$). Both this lattice projection and rounding $D_P$ use ties-to-even, as in \texttt{torch.round}. Then
+\begin{align}
+ R_{U,\uparrow}&=(N_U+D_U)/2,\quad R_{U,\downarrow}=(N_U-D_U)/2,\\
+ E_d&=\begin{cases}0&R_{U,d}=0\\R_{U,d}+v_{g,d}&\text{otherwise},\end{cases}\\
+ U_d&=\begin{cases}0&R_{U,d}=0\\E_d+v_{h,d}&\text{otherwise}.\end{cases}
+\end{align}
+Round and bound $D_P$ to $[-1,1]$. Form $n_0=\max(1,2R_{U,\uparrow}-D_P,2R_{U,\downarrow}+D_P)$ and $N_{\min}=n_0+((D_P-n_0)\bmod2)$. With $k=v_7$, reconstruct $N_P=N_{\min}+2k$ and $R_{P,d}=(N_P\pm D_P)/2$. Finally set $P_d=0$ if $R_{P,d}=0$, else $\max(E_d,R_{P,d})+v_{p,d}$; set $W_d=0$ if $P_d=0$, else $\max(U_d,P_d)+v_{w,d}$.
+
+These projections and zero rules are part of the registered generative decoder. They are not a silent modification of an unconstrained candidate after scoring. The decoder reports bound/floor activation counts. It preserves native observations under the tested encode--decode round trip, but arbitrary latent values can map many-to-one. We therefore avoid calling it a globally one-to-one transport inverse.
+
+\section{Implementation Provenance}
+The collection-build revision is \texttt{74cfed919c03f07a21b2\allowbreak{}52328fe48b72c5361215}; the reference Meta revision is \texttt{88dcbf7f1614a67c3b36\allowbreak{}b848ee3592dfa92ada36}. Audited dependencies include sing-shadowsocks2 \texttt{a296403d51aa42afa313\allowbreak{}030f25fe43181883d239}, sing-vmess \texttt{abc39e113b82f7ab2ab6\allowbreak{}450d86f11e2731e13795}, and sing-quic \texttt{2a19cce83925b7b35ded\allowbreak{}9fc0f38ecd578e16b744}. Long hashes identify evidence; they are not model inputs.
+
+For the audited AES-256-GCM Shadowsocks deployment, a 32-byte salt and each chunk's two-byte length plus two 16-byte authentication tags are implementation facts; the payload chunk limit is 16,383 bytes. Chunk counts do not equal TCP packet counts, so these constants do not identify an exact observed connection byte offset. VMess automatic-security uncertainty is retained. Extend AnyTLS uses TLS sessions with stream reuse, while Hy2 has QUIC and the recorded Salamander setting without hopping. Those details must not be replaced by older dataset configurations.
+
+\section{Probability-Score Motivation}
+The earlier conditional-probability measurement evaluates ten univariate scores, combined with registered family weights. The following composite scores are in bits, not a 12-dimensional joint density or a direct information-theoretic channel capacity estimate.
+\begin{table}[h]
+\centering\caption{Historical composite log-loss on held content.}
+\begin{tabular}{lrrr}\toprule
+Deployment & Marginal & Pair & Anonymous group\\\midrule
+SS &2.096503&.599778&2.046395\\
+VLESS &1.481072&.554570&1.441824\\
+Trojan &1.481938&.549867&1.442702\\
+VMess &1.301900&.642306&1.264768\\\bottomrule
+\end{tabular}
+\end{table}
+All eight registered marginal-minus-pair and group-minus-pair intervals are positive. This motivates the modeling resource. It does not imply that the exact relationship adds an equal amount of business-relevant information, nor that residual dependence is identified from a small finite library.
+
+\section{Complete Registered Primary Tables}
+All deltas and interval endpoints below are percentage points. The files are generated from original primary-score records without re-running bootstrap. A positive point estimate is not a confirmed improvement when the interval includes zero.
+\begin{table}[h]
+\centering\caption{PQ2 main candidate minus each reference; original four-comparison family, 98.75\% individual intervals.}
+\input{tables/pq2-primary}
+\end{table}
+\begin{table}[h]
+\centering\caption{CC1 P-V minus each reference; original six-comparison family, 99.1667\% individual intervals.}
+\input{tables/cc1-primary}
+\end{table}
+\begin{table}[h]
+\centering\caption{TRC1 R-P minus each reference; original six-comparison family, 99.1667\% individual intervals.}
+\input{tables/trc1-primary}
+\end{table}
+The positive same-representation S contrast of $+1.9690$\,pp [.0456,3.8813] belongs to CMA1 P-Align's five-comparison family. It is not a CC1 main-candidate result. CMA1 P-Align minus L-P is $+.2304$\,pp [$-1.3862$,1.6692], and minus P-GroupAlign is $+.2829$\,pp [$-.2497$,.9081]. P-GroupAlign shares the same P kernel, so its target-anonymization control is not a system that never used true pairs.
+
+\section{Latest Complete Ten-Arm H Results}
+\begin{table}[h]
+\centering\caption{TRC1 Full-RR2. F1 is percent; CE/BS are on U. L-P/L-G are frozen CC1 references.}
+\resizebox{\columnwidth}{!}{\input{tables/trc1-overall}}
+\end{table}
+L-P and Z-P have identical argmax decisions in all 1,440 contexts but can differ in probabilities by as much as .147736. Equal F1 does not imply an exact model/probability alias. In formal role selection, Mean and Risk choose the same P candidate only six times out of 60 and the same G candidate three times. Risk lowers its selected C criterion in all 60 P and all 60 G roles. This is a successful criterion-selection operation, not independent generalization evidence.
+
+The R-P-minus-L-P U error balance is three repaired versus seven added; its C balance is eight repaired versus three added. Against M-P the U balance is one repaired versus seven added. SS and VMess contain the negative U net changes; VLESS has one repaired and one added, Trojan none. F1 also responds to C-to-U false positives, so these counts are not an alternate formal endpoint.
+
+\section{Factorial Allocation Control}
+The historical allocation results distinguish harmful U-only tilting from a more specific causal explanation. The AD1 fixed contrasts are:
+\begin{table}[h]
+\centering\caption{AD1 registered conditional contrasts; all family intervals include zero.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}\toprule
+Contrast & $\Delta F1_U$ & Interval\\\midrule
+Add C25 at U50 &+.9191&[$-.8412$,2.8113]\\
+Reduce U50 to U25 at C0 &+1.1234&[$-.5349$,2.6835]\\
+Add C25 at U25 &+1.0849&[$-.5414$,2.9379]\\
+Increase U25 to U50 at C25 &$-1.2892$&[$-2.8738$,.2682]\\\bottomrule
+\end{tabular}}
+\end{table}
+The exploratory interaction is $-.1658$\,pp with a 95\% interval [$-1.5445$,1.1129]. It is inappropriate to present these contrasts as proof of a common-mode bias cancellation law.
+
+\section{Other Cohorts and Observation Tracks}
+The 0916 conservative task has 240 visits across SS and VLESS with six activities and content-grouped folds. It supports earlier model-reuse and paired-learning studies but is not merged with Extend to increase the main test sample. The Extend W track includes five deployments and 600 qualified visits; T has four deployments and 480 visits. Eighteen registered v3 contrasts (ten W, eight T) are positive in their original same-deployment cross-business setup. Their baselines, observation primitives, and task differ from multi-source CORAL transfer, so their numerical increments cannot be imported into the main table.
+
+The old Hy2 HFC-W window task uses 25 contents, 100 visits, and five classes. Pair is 61.2644\%, group 60.1417\%; their 97.5\% interval is [$-.4713$,2.7117] pp. The newer Extend Hy2 batch is measurement-only under its own carrier/adapter association conditions. Neither supports a six-protocol exclusive-TCP classification claim.
+
+\section{Source-Internal Versus Formal H Diagnostics}
+OR1 has 12 f0/i1 source tasks, six query contents, and 96 distinct visits; its 132 heads yield 180 logical seed endpoints. Actual H/U were not evaluated. A $-3.1272$\,pp source difference must not be plotted as a main H outcome. The prior radial-energy fraction of 91.62\% is a geometric decomposition of corrections, not a causal harm fraction.
+
+JAT1 and Full NER1 do have complete H results in their registered scopes. JAT1's F1$_U$ of 76.2220\% is below the H96 P-small baseline; large trained weight changes and negative task/auxiliary gradient cosine are observations, not proven intervention mechanisms. Full NER1's standardized error comparison is a training-path diagnostic, with no H-pre recovery. These distinctions are necessary to prevent mixing source probes and formal evaluations in an architectural comparison.
+
+\section{Reproducibility and Remaining Audit Boundaries}
+The complete Full-RR2 status is verified by the worker completion record, parent finalization, and independent readback of 73,061 records. It finishes with 13,014 new accepted fits; 1,694 candidate replays and 112 old zero-point final references are separately accounted. Inherited plus new cumulative active charge is 30,727 seconds under a 15-hour hard cap and 12-hour forecast gate. These engineering counts are not sample sizes or evidence of stronger statistical power.
+
+Historical stop records, incomplete past read logs, and previously declared derived-file hash gaps remain preserved. Current-source links are for browsing; replay must use the authenticated source snapshot in the recovery contract. No claim of external-blind validation follows merely from exact byte seals. The manuscript review notes include a claim-by-claim correction log and local pointers to the complete experiment reports.
+\end{document}

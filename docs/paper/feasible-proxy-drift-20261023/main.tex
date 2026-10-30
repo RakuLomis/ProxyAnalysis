@@ -1,0 +1,41 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array,url,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/generated/}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\POS}{\mathrm{POS}}
+\newcommand{\Fone}{F1}
+\newcommand{\sys}{ProxyTracer}
+\newcommand{\smallcap}[1]{\textsc{#1}}
+\newcommand{\updir}{\mathrm{up}}
+\newcommand{\downdir}{\mathrm{down}}
+\title{Toward Practical Cross-Deployment Proxy Traffic Classification Leveraging Paired Measurement and Feasible Drift Modeling}
+\author{Research Draft---Author Information Withheld}
+\markboth{RESEARCH DRAFT, OCTOBER 2026}{Paired Measurement and Feasible Proxy Drift}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Encrypted proxy traffic reflects both application behavior and the transport transformations imposed by a proxy deployment. This interaction creates a challenging classification setting: source deployments provide labeled activities, whereas the target deployment has real training observations for only a subset of them. We present \sys, an integrated measurement-to-classification system that uses training-time pre-to-post correspondence to support post-only activity recognition. A zero-decoupled joint representation combines fixed histograms, absolute totals, and positive-support quantiles. A context-conditioned drift sampler generates connection summaries within a coupled integer feasible domain, and class-symmetric small-mass injection incorporates them into a convex classifier. We evaluate six domain--activity classes using 480 visits, 30 contents, and 23,566 matched TCP connection pairs across four deployments. In an unconditional-quantile representation, paired augmentation improves target-missing-activity macro-F1 by 2.11--2.54 percentage points over matched post-only, raw-pre, and anonymous-group controls. The joint representation with a feasible center achieves 85.24\%, improving on the histogram-based paired baseline by 5.55 points (98.75\% interval: [2.29, 8.66]). A score-mean-aligned probabilistic model reaches 86.13\% and exceeds the strong same-representation post baseline by 1.97 points (99\% interval: [0.05, 3.88]). Controlled allocation and feedback studies reveal complementary roles for class coverage, distributional fidelity, and calibration objectives in transferring correspondence to missing target activities.
+\end{abstract}
+\begin{IEEEkeywords}
+Encrypted traffic analysis, proxy traffic, paired measurement, domain adaptation, conditional generation, traffic representation.
+\end{IEEEkeywords}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/motivation}
+\input{sections/overview}
+\input{sections/representation}
+\input{sections/drift}
+\input{sections/evaluation}
+\input{sections/related}
+\input{sections/discussion}
+\section{Conclusion}
+\sys\ connects paired proxy measurement to post-only business classification through a zero-decoupled joint representation, feasible conditional drift sampling, and symmetric small-mass co-training. Across four partially calibrated deployments, the joint representation and feasible center achieve 85.24\% target-missing-activity F1, while score-mean alignment of the probabilistic model reaches 86.13\%. Registered comparisons establish gains over the histogram-based paired pipeline and, for the aligned model, a strong same-representation post baseline. The accompanying controls explain why correspondence must be coupled to suitable representation and training objectives: stronger calibration fit alone does not ensure transfer to activities absent on the target side. These findings provide an empirical foundation for correspondence-driven proxy analysis and motivate validation across new observation conditions and deployment environments.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

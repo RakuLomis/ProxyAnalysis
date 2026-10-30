@@ -1,0 +1,17 @@
+{
+  "stage-summary": "Business recognition across histogram, quantile, joint, probabilistic, and mean-aligned drift models. Bars show point estimates on the common four-deployment cohort; formal comparisons retain their original families.",
+  "quantile-primary-intervals": "Quantile-Pair versus four original references. The 98.75% content-cluster intervals give nominal 95% family coverage. Gains over matched post, raw-pre, and group controls exclude zero.",
+  "mean-align-primary-intervals": "Mean-Align versus five original references. The 99% content-cluster intervals give nominal 95% family coverage. The improvement over Joint-Post excludes zero.",
+  "pq2-primary-intervals": "Joint-DFC versus four original references, using 98.75% content-cluster intervals and nominal 95% family coverage. The Hist-Pair comparison excludes zero.",
+  "cc1-primary-intervals": "Prob-Pair versus six original references, using 99.1667% content-cluster intervals and nominal 95% family coverage.",
+  "trc1-primary-intervals": "Drift-Risk versus six original references, using 99.1667% content-cluster intervals and nominal 95% family coverage.",
+  "cc1-deployment-comparison": "Deployment-specific U-business macro F1 for probabilistic and joint-representation controls, after pooling content folds and averaging masks.",
+  "business-comparison": "Business-specific U F1 from six-class confusion matrices, averaged equally over deployments. Drift-Mean is a descriptive comparison.",
+  "trc1-confusion": "Drift-Risk pooled confusion. Counts summarize 1,440 role-context predictions from 480 visits; color denotes row percentages. Formal F1 uses deployment/mask-equal aggregation.",
+  "trc1-overall": "Task-risk-control results. F1 columns are percentages; CE and summed six-class Brier use U rows. Prob-Pair and Prob-Group retain the original probabilistic models.",
+  "mean-align-overall": "Mean-alignment results and original reference models. F1 columns are percentages; CE and summed six-class Brier use U rows.",
+  "representation-comparison": "Representation results on the common content cohort. F1 is in percent; CE and Brier use all H prediction rows.",
+  "primary-tables": "Deltas and intervals are in percentage points. Original comparison families, confidence levels, and fixed fitted models are preserved.",
+  "common-truth": "C-only leave-one-content-out prediction against common real post targets, with equal content/visit weighting. Positive-support quantile error includes the empty-support placeholder.",
+  "zero-cases": "Two SS Bing visits showing the effect of zero-mass/positive-support separation on true-class loss. Quantile values use log coordinates; these case studies complement the cohort results."
+}

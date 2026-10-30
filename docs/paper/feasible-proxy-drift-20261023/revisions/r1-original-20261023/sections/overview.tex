@@ -1,0 +1,15 @@
+\section{System Overview}
+\label{sec:overview}
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{system-framework.pdf}
+\caption{Offline correspondence-driven fitting and post-only prediction. The generator uses allowed target-$C$ correspondence to transform source pre visits into synthetic training views. Real source post, CORAL views, generated views, and real target-$C$ post enter an explicitly weighted classifier objective. The held-out post visit never enters the generator, and the target-$U$ training partition is unavailable throughout fitting.}
+\label{fig:framework}
+\end{figure*}
+
+\sys\ has two technical modules and one fixed readout. The representation module summarizes connection primitives as H96 fixed histograms, T11 totals, and Q60-POS positive-support quantiles. It is used identically for real post visits and for generated atomic connection sets; zero masks and totals are recomputed on the generated side.
+
+The modeling module fits a context-conditioned center and local residual pool from the allowed target-$C$ pairs. A source pre visit supplies the query connection values and visit context. The module generates eight whole-visit views in a 12-dimensional encoded domain and decodes them into integer summaries. A small class-symmetric mass of these views enters a classifier together with three real/standard-adaptation slots. Same-content anonymous controls have the same two-sided data resources but cannot recover cross-side visit or connection identities.
+
+At inference, the generator, pre observations, residual donors, and correspondence keys are absent. A post visit is summarized and standardized with frozen training quantities, then classified by one frozen multinomial model. Training influence can survive in classifier parameters even when the auxiliary module does not run at inference. Conversely, retaining a post-input reconstruction branch would not create a new independent observation. We evaluate such alternatives as distinct historical candidates, not as implied failures of this interface.
+
+The system is a staged pipeline, not a GAN and not an end-to-end jointly differentiated network. The practical target is a \emph{partially calibrated deployment}: no target-$U$ training traffic, but real target-$C$ examples. We do not assume that residuals learned from four activities necessarily transfer to the two missing ones; the external evaluation in each role is precisely a test of that assumption.

@@ -1,0 +1,235 @@
+"""PVD1 bounded, immutable, training-cache-only diagnostic runtime."""
+from __future__ import annotations
+
+import contextlib
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+import uuid
+
+ROOT = Path(os.environ.get('PVD1_WORKSPACE_ROOT', str(Path(__file__).resolve().parents[2]))).resolve()
+CODE = Path(__file__).resolve().parent
+OUT = ROOT / 'outputs/parent-view-spectral-dispersion-pvd1/run-01'
+DOC = ROOT / 'docs/parent-view-spectral-dispersion-pvd1'
+PLAN = ROOT / 'plan/PVD1-parent-view-spectral-dispersion-diagnostic-implementation-plan-20261028.md'
+PILOT_LIMIT = 600.
+FULL_LIMIT = 3600.
+ESTIMATE_GATE = 2880.
+RESERVE = 60.
+
+
+def require(ok, message):
+    if not bool(ok):
+        raise RuntimeError(message)
+
+
+def fs(path):
+    value = str(Path(path).absolute())
+    if os.name == 'nt' and not value.startswith('\\\\?\\'):
+        value = '\\\\?\\UNC\\' + value[2:] if value.startswith('\\\\') else '\\\\?\\' + value
+    return Path(value)
+
+
+def rel(path):
+    return fs(path).resolve().relative_to(fs(ROOT).resolve()).as_posix()
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with fs(path).open('rb') as f:
+        for block in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def read(path):
+    return json.loads(fs(path).read_text(encoding='utf-8-sig'))
+
+
+def canonical(value):
+    if isinstance(value, dict):
+        return {str(k): canonical(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [canonical(v) for v in value]
+    if isinstance(value, Path):
+        return str(value)
+    if hasattr(value, 'item'):
+        return value.item()
+    return value
+
+
+def replace(temp, path):
+    last = None
+    for i in range(8):
+        try:
+            os.replace(fs(temp), fs(path))
+            return
+        except PermissionError as exc:
+            last = exc
+            time.sleep(.025 * (i + 1))
+    raise last
+
+
+def atomic_bytes(path, value):
+    path = fs(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+    try:
+        with temp.open('wb') as f:
+            f.write(value)
+            f.flush()
+            os.fsync(f.fileno())
+        replace(temp, path)
+    finally:
+        if temp.exists():
+            temp.unlink()
+
+
+def write(path, value):
+    atomic_bytes(path, json.dumps(canonical(value), ensure_ascii=False, indent=2,
+                                sort_keys=True, allow_nan=False).encode('utf-8'))
+
+
+def textfile(path, value):
+    atomic_bytes(path, value.encode('utf-8'))
+
+
+def seal(path, files, **info):
+    require(not fs(path).exists(), 'PVD1 immutable receipt already exists: ' + str(path))
+    record = dict(info, files={rel(p): sha(p) for p in files})
+    write(path, record)
+    return record
+
+
+def sealed(path):
+    value = read(path)
+    for name, expected in value['files'].items():
+        require(sha(ROOT / name) == expected, 'PVD1 sealed member mismatch: ' + name)
+    return value
+
+
+class BudgetStop(RuntimeError):
+    pass
+
+
+class Clock:
+    def __init__(self, origin, namespace=OUT, now=time.perf_counter):
+        self.origin = origin
+        self.now = now
+        self.namespace = Path(namespace)
+        self.ledger = self.namespace / 'budget/ledger.json'
+        self.base = float(read(self.ledger)['activity_seconds']) if fs(self.ledger).exists() else 0.
+        self.mode = 'pilot'
+        self.limit = PILOT_LIMIT
+        self.stages = []
+        self.finished = False
+        self.session_id = uuid.uuid4().hex
+        self.active_phase = None
+
+    def activity(self):
+        return self.base + max(0., self.now() - self.origin)
+
+    def guard(self):
+        if self.activity() >= self.limit - RESERVE:
+            raise BudgetStop('PVD1 ' + self.mode + ' cumulative activity safety reserve reached')
+
+    def enter_full(self):
+        self.mode, self.limit = 'full', FULL_LIMIT
+        self.checkpoint('full_authorized_after_engineering')
+
+    def checkpoint(self, status, **extra):
+        self.ledger.parent.mkdir(parents=True, exist_ok=True)
+        write(self.ledger, dict(session_id=self.session_id, activity_seconds=self.activity(),
+                               hard_limit_seconds=self.limit, full_hard_limit_seconds=FULL_LIMIT,
+                               estimate_gate_seconds=ESTIMATE_GATE, pilot_limit_seconds=PILOT_LIMIT,
+                               reserve_seconds=RESERVE, mode=self.mode, status=status,
+                               phase=self.active_phase, prior_activity_seconds=self.base,
+                               active_session_seconds=max(0., self.now()-self.origin), **extra))
+
+    @contextlib.contextmanager
+    def phase(self, name, **identity):
+        self.guard()
+        self.active_phase = name
+        started = self.now()
+        self.checkpoint('running', **identity)
+        status = 'passed'
+        try:
+            yield
+        except BaseException:
+            status = 'stopped'
+            raise
+        finally:
+            row = dict(phase=name, identity=identity, seconds=self.now()-started, status=status)
+            self.stages.append(row)
+            write(self.namespace / 'stages' / (self.session_id + '-' + str(len(self.stages)).zfill(4) + '.json'), row)
+            self.active_phase = None
+            self.checkpoint(status)
+
+    def finish(self, status):
+        self.finished = True
+        self.checkpoint(status)
+        snapshot = self.namespace / 'budget/snapshots' / (self.session_id + '.json')
+        write(snapshot, read(self.ledger))
+        return dict(read(self.ledger), snapshot=rel(snapshot))
+
+
+class AccessLog:
+    def __init__(self, out=OUT):
+        self.out = Path(out)
+        previous = self.out / 'access-log.json'
+        self.rows = list(read(previous)['records']) if fs(previous).exists() else []
+        self.lock = threading.Lock()
+
+    def __call__(self, row):
+        with self.lock:
+            self.rows.append(dict(sequence=len(self.rows), **row))
+
+    def flush(self):
+        self.out.mkdir(parents=True, exist_ok=True)
+        write(self.out / 'access-log.json', dict(records=self.rows, events=len(self.rows),
+              actual_H_reads=0, source_query_numeric_reads=0, source_query_pre_reads=0,
+              target_U_training_numeric_reads=0, new_fits=0, new_generations=0))
+
+
+class Monitor:
+    def __init__(self):
+        self.samples = []
+        self.stop = threading.Event()
+        self.thread = None
+
+    def start(self):
+        def work():
+            while not self.stop.is_set():
+                try:
+                    flags = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
+                    p = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,memory.used,memory.total',
+                                        '--format=csv,noheader,nounits'], capture_output=True, text=True,
+                                       timeout=5, **flags)
+                    if p.returncode == 0:
+                        values = [float(v.strip()) for v in p.stdout.strip().splitlines()[0].split(',')]
+                        self.samples.append(dict(time=time.time(), utilization_percent=values[0],
+                                                 device_memory_used_MiB=values[1], device_memory_total_MiB=values[2]))
+                except (OSError, ValueError, subprocess.TimeoutExpired):
+                    pass
+                self.stop.wait(1.)
+        self.thread = threading.Thread(target=work, daemon=True)
+        self.thread.start()
+
+    def finish(self):
+        self.stop.set()
+        if self.thread:
+            self.thread.join(timeout=6)
+        use = [x['utilization_percent'] for x in self.samples]
+        return dict(samples=len(use), mean_utilization_percent=sum(use)/len(use) if use else None,
+                    max_utilization_percent=max(use) if use else None,
+                    max_device_memory_MiB=max((x['device_memory_used_MiB'] for x in self.samples), default=None))
+
+
+def progress(event, **values):
+    print(json.dumps(dict(event=event, **canonical(values)), ensure_ascii=False), flush=True)

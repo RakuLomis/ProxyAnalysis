@@ -1,0 +1,39 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array,url,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/generated/}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\POS}{\mathrm{POS}}
+\newcommand{\Fone}{F1}
+\newcommand{\sys}{ProxyTracer}
+\newcommand{\smallcap}[1]{\textsc{#1}}
+\title{Toward Practical Cross-Deployment Proxy Traffic Classification Leveraging Paired Measurement and Feasible Drift Modeling}
+\author{Research Draft---Author Information Withheld}
+\markboth{RESEARCH DRAFT, OCTOBER 2026}{Paired Measurement and Feasible Proxy Drift}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Encrypted proxies change packetization, byte accounting, and interaction statistics, complicating classification when a target deployment lacks observations of some business activities. We investigate whether correspondence measured on the two sides of a proxy can help train a classifier that observes only post-proxy traffic at inference. We present \sys, a measurement-to-classification pipeline combining a positive-support joint representation with a conditional drift sampler constrained by necessary integer-summary relations. The representation retains fixed histograms and absolute totals while separating positive quantiles from zero mass. The sampler learns connection-level encoded changes from allowed calibration activities and generates a small, class-symmetric fraction of training material for a convex classifier. Evaluation uses 480 visits, 30 contents, six domain--activity labels, and 23,566 matched TCP connection pairs across four observed deployments. A registered representation-and-feasible-center comparison improves target-missing-activity macro-F1 from 79.69\% to 85.24\%, with a content-clustered family-adjusted interval of [2.29, 8.66] percentage points. The context-conditioned sampler reaches 85.90\%, but its registered comparisons against strong same-representation controls remain inconclusive. A subsequent risk-selection experiment reduces its calibration criterion in every formal role without establishing additional held-out classification benefit. These results support paired measurement and structured representation as useful resources, while separating statistical predictability, classification utility, and the still-unresolved value of exact correspondence beyond strong controls.
+\end{abstract}
+\begin{IEEEkeywords}
+Encrypted traffic analysis, proxy traffic, paired measurement, domain adaptation, conditional generation, traffic representation.
+\end{IEEEkeywords}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/motivation}
+\input{sections/overview}
+\input{sections/representation}
+\input{sections/drift}
+\input{sections/evaluation}
+\input{sections/related}
+\input{sections/discussion}
+\section{Conclusion}
+Training-time pre-to-post correspondence can support a structured, strictly post-input classification pipeline without implying invertibility or deployment invariance. In the observed, partially calibrated four-deployment task, a joint positive-support representation and a necessary-feasible center improve on the historical histogram-based paired baseline. A context-conditioned residual sampler yields a competitive frozen configuration, but its additional benefits over strong matched controls are not established by the registered intervals. Later calibration and risk-selection experiments further distinguish improvements to a calibration criterion from transfer to activities absent on the target side. The contribution is a reproducible measurement and modeling framework with positive results and explicit limits, rather than a claim that exact pairing, more synthetic samples, or a particular architecture universally improves traffic classification. External environments and an independently validated passive observation interface remain necessary for a practical attack claim.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

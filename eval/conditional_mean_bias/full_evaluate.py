@@ -1,0 +1,354 @@
+"""CMB1 full-run H capabilities, immutable predictions and one-way scoring.
+
+This module is deliberately separate from the pilot capabilities.  Its only
+entry points are ``predict()`` and ``score()``; neither fits a model.  H-post is
+projected only after the full 1,020-endpoint seal, and H identities/labels only
+after all 24,480 predictions have been sealed.  Historical files must already
+be in full_contract's authenticated parent inventory.
+"""
+if __package__:
+    from .common import *
+else:
+    from common import *
+
+PROB_COLS = [f'p{i}' for i in range(6)]
+LOGP_COLS = [f'logp{i}' for i in range(6)]
+SCORE_COLS = [f'score{i}' for i in range(6)]
+PREDICTION_COLS = ['role_id', 'target', 'group', 'arm', 'visit_id', 'prediction',
+                   *PROB_COLS, *LOGP_COLS, *SCORE_COLS]
+FULL = OUT / 'full'
+CONTRACT_PATH = OUT / 'manifests/full-recovery-contract.json'
+OLD_NAMES = {a: ('G-FULL-LR' if a == 'G-FULL' else a) for a in OLD_ARMS}
+OLD_MODEL_NAMES = dict(PP='P-Matched-LR', **{'G-FULL': 'G-FULL-LR', 'RR': 'Post-FULL-LR',
+                        'RP': 'RP', 'RG': 'RG', 'S': 'Z167-POS-S', 'L-P': 'CC-P-V'})
+
+
+def _contract():
+    # No fallback to the pilot contract, which intentionally has no H authority.
+    if __package__:
+        from . import full_contract
+    else:
+        import full_contract
+    cfg = full_contract.contract()
+    require(cfg.get('full_authorized') is True and cfg.get('H_reads_allowed') is True,
+            'CMB1 full authorization and deferred H capability required')
+    require(cfg.get('H_pre_allowed') is False and cfg.get('target_U_training_allowed') is False,
+            'CMB1 forbidden capabilities must remain disabled')
+    require(cfg['arms'] == ARMS and len(cfg['roles']) == 60 and
+            len({r['id'] for r in cfg['roles']}) == 60, 'Full fixed role/17-arm inventory')
+    return cfg
+
+
+def _source(path, cfg, purpose):
+    """Resolve only an already authenticated historical contract/index entry."""
+    path = Path(path); key = rel(path)
+    require('H-pre' not in key and 'target-U' not in key, 'Forbidden full input')
+    require(key in cfg['fixed'], 'Full input lacks historical authority: ' + key)
+    return checked(path, cfg['fixed'][key], purpose)
+
+
+def _barrier(kind, cfg):
+    require(kind in {'models', 'predictions'}, 'Registered global barrier')
+    marker = FULL / (kind + '-complete.json')
+    receipt = sealed(marker)
+    require(receipt.get('contract_sha256') == sha(CONTRACT_PATH), 'Full barrier contract binding')
+    require(receipt.get('roles') == 60 and receipt.get('arms') == 17 and
+            receipt.get('endpoints') == 1020, 'Full 1,020-endpoint global barrier')
+    require(bool(receipt.get('files')), 'Global barrier requires authenticated payload inventory')
+    if kind == 'models':
+        require(receipt.get('new_classifiers') == 600 and receipt.get('reused') == 420,
+                'Every new classifier and historical endpoint must precede H')
+        registry = receipt.get('endpoint_registry', [])
+        expected = {(r['id'], arm) for r in cfg['roles'] for arm in ARMS}
+        require(len(registry) == 1020 and {(e['role_id'], e['arm']) for e in registry} == expected,
+                'Full endpoint registry coverage')
+        for e in registry:
+            require(receipt['files'].get(e['path']) == e['sha256'], 'Endpoint payload bound to global seal')
+            side = e.get('metadata_path', e.get('metadata'))
+            require(isinstance(side, str) and side in receipt['files'], 'Endpoint sidecar bound to global seal')
+            if e['arm'] in {'G-FULL', 'RR'}:
+                coordinate, coordinate_side = _coordinate_paths(e)
+                require(rel(coordinate) in receipt['files'] and rel(coordinate_side) in receipt['files'] and
+                        cfg['fixed'].get(rel(coordinate)) == receipt['files'][rel(coordinate)] and
+                        cfg['fixed'].get(rel(coordinate_side)) == receipt['files'][rel(coordinate_side)],
+                        'Historical G/R frozen preprocessing must join the full model barrier')
+    else:
+        require(receipt.get('rows') == 24480 and receipt.get('new_rows') == 14400 and
+                receipt.get('H_labels_read') is False, 'All predictions precede any new H label read')
+        require(receipt.get('models_complete_sha256') == sha(FULL / 'models-complete.json'),
+                'Global predictions must bind the full model barrier')
+    return receipt
+
+
+def h_package(r, kind):
+    """A field-level post/label capability; H-pre and target-U have no route."""
+    require(kind in {'H-post', 'H-label'}, 'Only deferred H-post/H-label capabilities exist')
+    cfg = _contract()
+    registered = {v['id']: v for v in cfg['roles']}
+    require(r['id'] in registered and r == registered[r['id']], 'Caller modified full H role')
+    barrier_kind = 'models' if kind == 'H-post' else 'predictions'
+    _barrier(barrier_kind, cfg)  # Must happen before even opening the H sidecar.
+    entry = cfg.get('packages', {}).get(r['id'], {}).get(kind, {})
+    path = ROOT / entry['path'] if entry else PQ2 / 'packages' / r['id'] / (kind + '.parquet')
+    side = ROOT / entry['metadata_path'] if entry.get('metadata_path') else path.with_suffix('.package.json')
+    meta = read(_source(side, cfg, 'full deferred H package metadata'))
+    cols = ['visit_id', *(['Z167-POS_' + v for v in REPCOLS] if kind == 'H-post'
+                         else ['content_id', 'label_id'])]
+    require(meta['role_id'] == r['id'] and meta['kind'] == kind and meta['rows'] == 24,
+            'Certified full H package role/kind/member count')
+    require(set(cols) <= set(meta['columns']) and meta['sha256'] == cfg['fixed'][rel(path)],
+            'Full H field projection and authoritative payload hash')
+    _source(path, cfg, 'CMB1 deferred ' + kind)
+    # The immutable role-specific package is itself the authorized H partition.
+    # Projection precedes Arrow numeric loading; post projection contains no
+    # content/business identities and no pre-side or training-U fields.
+    frame = ds.dataset(path).to_table(columns=cols).to_pandas()
+    require(len(frame) == 24 and frame.visit_id.is_unique, '24 distinct role H visits')
+    audit_read(path, 'CMB1-full-' + kind + '-after-global-barrier', role_id=r['id'],
+               package=kind, side='post' if kind == 'H-post' else 'metadata', columns=cols,
+               rows=24, contents=sorted(r['validation_contents']), filtered_before_numeric=True,
+               immutable_role_partition=True, barrier=rel(FULL / (barrier_kind + '-complete.json')),
+               barrier_sha256=sha(FULL / (barrier_kind + '-complete.json')),
+               sha256=meta['sha256'])
+    if kind == 'H-post':
+        frame = frame.rename(columns=dict(zip(cols[1:], REPCOLS)))
+        require(list(frame) == ['visit_id', *REPCOLS], 'Exact post-only inference interface')
+    else:
+        require(set(frame.content_id) == set(r['validation_contents']) and
+                not set(frame.content_id) & set(r['train_contents']), 'Certified H content membership')
+        require(frame.groupby('content_id').size().eq(4).all(), 'Four H visits per content')
+    return frame
+
+
+def _coordinate_paths(entry):
+    # GBD's G-FULL/RR files contain only affine weights.  Their original
+    # preprocessing is the GBD material bundle, exactly as in MGD _old_model;
+    # it is a separately authenticated dependency, never refitted on H.
+    path = ROOT / entry['coordinate_path'] if entry.get('coordinate_path') else (
+           GBD / 'materials' / entry['role_id'] / 'bundle.pt')
+    side = ROOT / entry['coordinate_metadata'] if entry.get('coordinate_metadata') else path.with_suffix('.json')
+    return path, side
+
+
+def _load_endpoint(entry, receipt, coordinate_cache=None):
+    path = ROOT / entry['path']; side = ROOT / entry.get('metadata_path', entry.get('metadata'))
+    checked(path, entry['sha256'], 'Globally sealed full endpoint')
+    checked(side, receipt['files'][rel(side)], 'Globally sealed full endpoint sidecar')
+    meta = read(side)
+    require(meta['sha256'] == entry['sha256'] and meta['role_id'] == entry['role_id'] and
+            meta['arm'] == OLD_MODEL_NAMES.get(entry['arm'], entry['arm']),
+            'Full endpoint sidecar identity')
+    optimizer = meta.get('optimizer', {})
+    require(optimizer.get('accepted') is True and optimizer.get('dimensions') == 167 and
+            optimizer.get('max_gradient', float('inf')) <= 1e-5 and
+            optimizer.get('objective_replay_error', float('inf')) < 1e-10 and
+            optimizer.get('gradient_replay_error', float('inf')) < 1e-10,
+            'Only accepted original-risk endpoints can predict H')
+    require(np.isfinite(float(optimizer['t'])) and
+            ('t' not in meta or float(meta['t']) == float(optimizer['t'])) and
+            ('t' not in entry or float(entry['t']) == float(optimizer['t'])),
+            'Historical/new endpoint preserves its own original t and risk')
+    audit_read(path, 'CMB1-full-sealed-classifier', role_id=entry['role_id'], arm=entry['arm'],
+               sha256=entry['sha256'], barrier=rel(FULL / 'models-complete.json'))
+    with fs(path).open('rb') as handle:
+        model = torch.load(handle, map_location=device(), weights_only=True)
+    if entry['arm'] in {'G-FULL', 'RR'}:
+        coordinate, side = _coordinate_paths(entry); cache = {} if coordinate_cache is None else coordinate_cache
+        if rel(coordinate) not in cache:
+            checked(coordinate, receipt['files'][rel(coordinate)], 'Historical original frozen preprocessing')
+            checked(side, receipt['files'][rel(side)], 'Historical coordinate sidecar')
+            coordinate_meta = read(side)
+            require(coordinate_meta['sha256'] == receipt['files'][rel(coordinate)] and
+                    coordinate_meta['role_id'] == entry['role_id'], 'Historical coordinate role/hash')
+            with fs(coordinate).open('rb') as handle:
+                original = torch.load(handle, map_location=device(), weights_only=True)
+            cache[rel(coordinate)] = {k: original[k] for k in ['mu', 'scale']}
+            del original
+            audit_read(coordinate, 'CMB1-full-historical-frozen-preprocessing', role_id=entry['role_id'],
+                       sha256=receipt['files'][rel(coordinate)], used_fields=['mu', 'scale'],
+                       complete_tensor_loaded=True, refitted=False, barrier=rel(FULL / 'models-complete.json'))
+        for key, value in cache[rel(coordinate)].items():
+            if key in model:
+                require(torch.equal(model[key], value), 'Historical original preprocessing identity')
+        model = dict(model, **cache[rel(coordinate)])
+    return model
+
+
+def prediction_frame(model, query):
+    require(set(model) >= {'weight', 'bias', 'mu', 'scale'}, 'Frozen affine preprocessing required')
+    require(tuple(model['weight'].shape) == (6, 167) and tuple(model['bias'].shape) == (6,) and
+            tuple(model['mu'].shape) == (167,) and tuple(model['scale'].shape) == (167,),
+            'Frozen six-class/167-dimensional endpoint')
+    require(all(bool(torch.isfinite(model[k]).all()) for k in ['weight', 'bias', 'mu', 'scale']) and
+            bool((model['scale'] > 0).all()), 'Finite frozen classifier and positive scale')
+    raw = tensor(query[REPCOLS])
+    with torch.no_grad():
+        x = (raw - model['mu']) / model['scale']
+        z = x @ model['weight'].T + model['bias']; logp = z.log_softmax(1); prob = logp.exp()
+    require(all(bool(torch.isfinite(v).all()) for v in [x, z, logp, prob]), 'Finite full H prediction')
+    require(float((prob.sum(1) - 1).abs().max()) <= 1e-12, 'Full H probability simplex')
+    frame = pd.DataFrame(prob.cpu().numpy(), columns=PROB_COLS)
+    frame[LOGP_COLS] = logp.cpu().numpy(); frame[SCORE_COLS] = z.cpu().numpy()
+    frame['prediction'] = z.argmax(1).cpu().numpy(); frame['visit_id'] = query.visit_id.to_numpy()
+    return frame
+
+
+def _old_predictions(cfg):
+    marker = MGD / 'predictions/complete.json'; source = MGD / 'predictions/visits.parquet'
+    receipt = read(_source(marker, cfg, 'Certified MGD1 prediction producer'))
+    require(receipt.get('passed') is True and receipt.get('rows') == 14400 and
+            receipt.get('endpoints') == 600, 'Completed historical prediction producer')
+    require(receipt['files'].get(rel(source)) == cfg['fixed'].get(rel(source)),
+            'Historical prediction payload inherited from producer file map')
+    _source(source, cfg, 'Certified seven historical prediction arms')
+    columns = PREDICTION_COLS
+    old = ds.dataset(source).to_table(columns=columns,
+            filter=ds.field('arm').isin(list(OLD_NAMES.values()))).to_pandas()
+    audit_read(source, 'CMB1-full-seven-old-prediction-projection', columns=columns, rows=len(old),
+               arms=list(OLD_NAMES.values()), H_labels_read=False, sha256=cfg['fixed'][rel(source)],
+               authority=rel(marker), authority_sha256=cfg['fixed'][rel(marker)])
+    old['arm'] = old.arm.map({v: k for k, v in OLD_NAMES.items()})
+    require(len(old) == 10080 and not old.duplicated(['role_id', 'arm', 'visit_id']).any(),
+            'All 420 historical endpoints have 24 saved predictions')
+    require(set(old.role_id) == {r['id'] for r in cfg['roles']} and set(old.arm) == set(OLD_ARMS),
+            'Historical role/arm projection coverage')
+    return old
+
+
+def predict():
+    cfg = _contract(); receipt = _barrier('models', cfg)
+    if (FULL / 'predictions-complete.json').exists():
+        return _barrier('predictions', cfg)
+    registry = {(e['role_id'], e['arm']): e for e in receipt['endpoint_registry']}
+    previous = _old_predictions(cfg); outputs = []; role_markers = []
+    for index, r in enumerate(cfg['roles'], 1):
+        guard(); directory = FULL / 'predictions' / r['id']; marker = directory / 'complete.json'
+        if marker.exists():
+            m = sealed(marker)
+            require(m.get('role_id') == r['id'] and m.get('rows') == 408 and
+                    m.get('models_complete_sha256') == sha(FULL / 'models-complete.json') and
+                    m.get('H_labels_read') is False, 'Compatible full role prediction seal')
+            frame = pd.read_parquet(directory / 'visits.parquet')
+        else:
+            query = h_package(r, 'H-post'); parts = []; checks = []; coordinate_cache = {}
+            for arm in ARMS:
+                model = _load_endpoint(registry[(r['id'], arm)], receipt, coordinate_cache)
+                actual = prediction_frame(model, query)
+                if arm in OLD_ARMS:
+                    old = previous[(previous.role_id == r['id']) & (previous.arm == arm)]
+                    old = old.set_index('visit_id').loc[query.visit_id].reset_index()
+                    require(len(old) == 24 and set(old.target) == {r['target']} and
+                            set(old.group) == {r['group']}, 'Historical prediction role route')
+                    for cols in [PROB_COLS, LOGP_COLS, SCORE_COLS]:
+                        a, b = actual[cols].to_numpy(), old[cols].to_numpy()
+                        error = float(np.abs(a - b).max() / max(1., float(np.abs(b).max())))
+                        require(error <= 1e-10, 'Historical classifier/preprocessing/prediction compatibility')
+                    require(np.array_equal(actual.prediction, old.prediction), 'Historical prediction argmax replay')
+                    checks.append(dict(arm=arm, passed=True, rows=24, relative_error=error,
+                                       endpoint_sha256=registry[(r['id'], arm)]['sha256']))
+                    actual = old.copy()  # Preserve the originally sealed predictions exactly.
+                actual['role_id'], actual['target'], actual['group'], actual['arm'] = (
+                    r['id'], r['target'], r['group'], arm)
+                parts.append(actual[PREDICTION_COLS])
+                del model
+            frame = pd.concat(parts, ignore_index=True)
+            p = directory / 'visits.parquet'; rp = directory / 'historical-replay.json'
+            save(frame, p); write(rp, dict(passed=True, replays=checks, H_labels_read=False,
+                                          old_values_preserved=True, new_optimization=False))
+            seal(marker, [p, rp], rows=408, role_id=r['id'], arms=17, H_labels_read=False,
+                 models_complete_sha256=sha(FULL / 'models-complete.json'))
+        require(list(frame) == PREDICTION_COLS and frame.groupby('arm').size().eq(24).all() and
+                set(frame.arm) == set(ARMS), 'No labels in complete role prediction partition')
+        outputs.append(frame); role_markers.append(marker)
+        progress('full_H_post_prediction', completed=index, total=60, H_labels_read=False)
+    frame = pd.concat(outputs, ignore_index=True)
+    require(len(frame) == 24480 and frame.visit_id.nunique() == 480 and
+            not frame.duplicated(['role_id', 'arm', 'visit_id']).any(), 'Full sealed prediction matrix')
+    path = FULL / 'predictions/visits.parquet'; save(frame, path)
+    seal(FULL / 'predictions-complete.json', [path, *role_markers], rows=24480, new_rows=14400,
+         historical_rows=10080, endpoints=1020, roles=60, arms=17, H_labels_read=False,
+         H_pre_reads=0, target_U_training_numeric_reads=0, new_optimization=False,
+         contract_sha256=sha(CONTRACT_PATH), models_complete_sha256=sha(FULL / 'models-complete.json'))
+    return _barrier('predictions', cfg)
+
+
+def score():
+    cfg = _contract(); _barrier('predictions', cfg)
+    marker = FULL / 'scoring-input-complete.json'; path = FULL / 'predictions/scored-visits.parquet'
+    if marker.exists():
+        m = sealed(marker)
+        require(m.get('rows') == 24480 and m.get('predictions_complete_sha256') ==
+                sha(FULL / 'predictions-complete.json'), 'Full scoring input prediction binding')
+        data = pd.read_parquet(path)
+    else:
+        labels = []
+        for r in cfg['roles']:
+            guard(); label = h_package(r, 'H-label'); label['role_id'] = r['id']; labels.append(label)
+        label = pd.concat(labels, ignore_index=True)
+        require(len(label) == 1440 and not label.duplicated(['role_id', 'visit_id']).any(),
+                'One labels-only projection per role/visit')
+        data = pd.read_parquet(FULL / 'predictions/visits.parquet').merge(
+            label, on=['role_id', 'visit_id'], validate='many_to_one', how='left')
+        require(len(data) == 24480 and data[['content_id', 'label_id']].notna().all().all(),
+                'Full scoring membership without dropped predictions')
+        save(data, path)
+        seal(marker, [path], rows=24480, endpoints=1020, arms=17, roles=60,
+             contract_sha256=sha(CONTRACT_PATH),
+             predictions_complete_sha256=sha(FULL / 'predictions-complete.json'))
+    if __package__:
+        from . import full_statistics
+    else:
+        import full_statistics
+    full_statistics.save_statistics(data, cfg=cfg)
+    verified = full_statistics.verify_statistics(data, cfg=cfg)
+    final = FULL / 'statistics-complete.json'
+    if not final.exists():
+        seal(final, [FULL / 'statistics/complete.json', FULL / 'statistics/verification.json'],
+             rows=24480, endpoints=1020, arms=17, roles=60, independent_statistics_passed=True,
+             bootstrap_draws=10000, bootstrap_seed=20261025, family=7,
+             contract_sha256=sha(CONTRACT_PATH), scoring_input_sha256=sha(marker))
+    else:
+        sealed(final)
+    return dict(passed=True, rows=len(data), statistics=rel(FULL / 'statistics/complete.json'),
+                independent=verified, completion=rel(final))
+
+
+def synthetic_test():
+    """Negative barrier tests with all I/O replaced by in-memory test doubles."""
+    namespace = globals(); names = ['_contract', 'sealed', 'sha', '_source']
+    original = {name: namespace[name] for name in names}
+    role = dict(id='synthetic-role', target='synthetic', validation_contents=['held'], train_contents=['train'])
+    cfg = dict(roles=[role], packages={})
+    source_attempts = []; cases = []
+    def forbidden_source(*args, **kwargs):
+        source_attempts.append(True)
+        raise AssertionError('A source was reached before the synthetic barrier')
+    def run_case(name, kind, receipt):
+        namespace['sealed'] = lambda path: receipt
+        try:
+            h_package(role, kind)
+        except RuntimeError:
+            cases.append(name)
+        else:
+            raise AssertionError('Synthetic incomplete barrier was accepted: ' + name)
+    try:
+        namespace['_contract'] = lambda: cfg
+        namespace['sha'] = lambda path: 'synthetic-sha'
+        namespace['_source'] = forbidden_source
+        run_case('deny-H-pre', 'H-pre', {})
+        run_case('deny-target-U', 'target-U-post', {})
+        common_receipt = dict(passed=True, contract_sha256='synthetic-sha', roles=60, arms=17,
+                              endpoints=1020, files={'synthetic': 'synthetic-sha'})
+        run_case('deny-599-new-classifiers', 'H-post', dict(common_receipt, new_classifiers=599, reused=420))
+        run_case('deny-419-old-endpoints', 'H-post', dict(common_receipt, new_classifiers=600, reused=419))
+        run_case('deny-missing-registry', 'H-post', dict(common_receipt, new_classifiers=600, reused=420))
+        run_case('deny-partial-new-predictions', 'H-label', dict(common_receipt, rows=24480,
+                  new_rows=14376, H_labels_read=False, models_complete_sha256='synthetic-sha'))
+        run_case('deny-partial-all-predictions', 'H-label', dict(common_receipt, rows=24456,
+                  new_rows=14400, H_labels_read=False, models_complete_sha256='synthetic-sha'))
+        run_case('deny-contract-mismatch', 'H-post', dict(common_receipt, contract_sha256='wrong'))
+        require(not source_attempts, 'Synthetic denied capability never reached a source')
+    finally:
+        namespace.update(original)
+    return dict(passed=True, synthetic_only=True, denied_cases=cases, source_opens=0, H_reads=0,
+                target_U_training_numeric_reads=0, new_training=0)

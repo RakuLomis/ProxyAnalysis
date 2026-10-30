@@ -1,0 +1,24 @@
+\section{Feasibility Study and Empirical Motivation}
+\label{sec:motivation}
+\subsection{Predictability Is Real but Task Dependent}
+Earlier repeated-visit studies found deployment-dependent transformations rather than unrestricted invariance. The conditional-probability study on the Extend connection cohort also reports better held-content predictive scores with true correspondence than with marginal or anonymous same-content controls. These are predictive comparisons under a fixed representation, model class, and scoring rule. Composite log-loss and its differences are not estimates of Shannon mutual information, and successful connection prediction does not prove classification benefit. The supplement records the historical scope separately from the main 480-visit task.
+
+A particularly useful common-truth check comes from PQ2: paired and anonymous maps are evaluated against the same real held-content post targets. The aggregate paired advantage includes 98.58\% lower zero-fraction MAE, 87.44\% lower log-total MSE, 70.74\% lower positive-quantile MSE, and 31.71\% lower summed histogram-block L1. However, standardized encoded MSE improves by only about 1.11\%. This heterogeneity motivates measuring several aspects of recovery rather than equating one prediction score with a complete transport explanation.
+
+\subsection{Pitfall 1: Unconstrained Coordinates Can Produce Impossible Summaries}
+Counts and bytes are coupled. A proposed sample with more positive-new-byte events than unique bytes, for example, is inconsistent because each such event contributes at least one byte. A previous log-coordinate generator exceeded the registered 10\% first-draw violation threshold in eight of 60 diagnostic gate units. An older affine histogram branch produced negative bins; a later decision-aware branch could worsen this problem. These observations motivate a necessary-feasible output parameterization. They do not show that every unconstrained model fails or that satisfying our inequalities is sufficient for a real protocol session.
+
+The remedy is not to keep drawing residuals until an input-dependent acceptance filter finds a favorable result. Such rejection changes the conditional distribution. We instead encode coupled integer slacks and direction-run constraints, then define decoding as part of the model. Overflow is a stop, not a hidden clipping/retry policy.
+
+\subsection{Pitfall 2: Composition Can Dominate an Unconditional Quantile}
+PQ1 combines unconditional equal- and payload-weighted quantiles with totals. It achieves target-$U$ F1 of 84.16\%, yet two SS Bing visits expose a failure mode. Downstream-zero fractions of 63.79\% and 53.70\% make an unconditional median zero, outside the narrow positive range of a training median coordinate. Standardized values near $-42$ accompany cross-entropies of approximately 42--45 nats. This is an observed diagnostic, not a universal causal explanation of every PQ1 error.
+
+PQ2 separates zero mass from positive magnitudes and restores fixed histograms alongside totals and quantiles. The two positive medians are approximately 8.80 and 8.99 in log coordinates rather than zero. Extreme probability damage is attenuated, but the two visits are not all made correct, and a positive-support lower-tail coordinate can still be about $-33$ standard deviations from training. The design therefore addresses a specific zero-threshold mechanism, not all extrapolation or confidence errors.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{zero-cases.pdf}
+\caption{Previously identified SS Bing cases, reused as descriptive diagnostics. Positive-support extraction changes the quantile coordinate; it is not evidence that all probability errors or classification errors disappear. The cases were known before the later representation experiment.}
+\label{fig:zeros}
+\end{figure}
+
+Taken together, the feasibility evidence motivates two complementary design choices: use a representation that records totals, zero composition, and positive magnitudes separately, and generate in a coupled necessary-summary domain. Whether these choices improve real held-out post classification must still be tested with matched training resources.

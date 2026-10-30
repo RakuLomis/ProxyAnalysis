@@ -1,0 +1,24 @@
+\section{Background and Threat Model}
+\label{sec:background}
+\subsection{Encapsulation Is a Source of Structured Change}
+Traffic at a proxy entrance and at its physical egress can have different payload accounting and packetization. In the audited implementation, Shadowsocks AEAD writes add authentication material and may split payloads at implementation limits. VLESS and Trojan use their respective request framing over the observed TCP+TLS transport. VMess introduces its own request/security framing and, in this deployment, WebSocket and TLS. TLS records are not TCP packets: TCP segmentation and record framing are separate layers~\cite{tls13}. These facts motivate measuring bytes, events, and direction runs separately rather than subtracting a universal packet or byte constant.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{proxy-observation.pdf}
+\caption{Observation and provenance boundaries. A controlled training visit provides an indexed relationship between two observation scopes. Encapsulation and transport can alter the measurements. Deployment identifiers and association keys support auditing but are not classifier coordinates. The test interface receives only the post numeric summary of an already delimited visit.}
+\label{fig:observation}
+\end{figure*}
+
+Implementation availability is not evidence that a particular option was active. The collection-build audit identifies commit \texttt{74cfed9...}; a later reference Meta revision is kept distinct. The main Extend cohort is audited as SS AES-256-GCM without plugin or smux, VLESS TCP+TLS without REALITY/Vision or smux, Trojan TCP+TLS, and VMess WS+TLS with automatic security selection and residual historical mode/alterId uncertainty. We do not import the different 0916 VLESS/Vision configuration into this cohort. AnyTLS session reuse and Hy2 QUIC carrier aggregation are relevant architectural boundaries, but neither supplies a qualified exclusive-TCP cohort for the main experiment. Protocols and concrete deployments are therefore not interchangeable terms.
+
+\subsection{Connection Primitives and Flow Reversals}
+For each qualified bidirectional TCP connection and direction $d\in\{\uparrow,\downarrow\}$, let $W_d$ be observed positive-payload bytes including repeated transmission contributions, $P_d$ the number of positive-payload packets, $U_d$ the union size of newly observed TCP sequence intervals, and $E_d$ the number of packets contributing positive new bytes. Pure empty-payload control packets do not increment $P_d$. Sequence-interval accounting uses captured fields and project code rather than Wireshark's built-in derived flow features.
+
+We also retain $R_{P,d}$, the number of runs in the direction sequence of positive-payload packets, and $R_{U,d}$, the direction runs of positive-new-byte events at zero threshold. A nonempty sequence begins with one run and increments at each direction change. Thus the original packet-based Flow Reversals count includes its first nonempty run; it is not merely the number of changes minus an unreported offset. The unique-byte variant is separately named and does not silently replace FR. The 12 atomic integers are $(W,P,U,E,R_U,R_P)$ in the two directions. A visit contains a set of qualified connections; it is the visit, not a connection or capture file, that receives a business label.
+
+\subsection{Training Capabilities and the C/U/H Task}
+The analyst owns a labeled source library of both-side observations for six activities. For a target deployment, only four calibration activities $C$ have real paired observations. The other two activities $U$ remain known classes in the source library, but their target-side training values on \emph{both} sides are prohibited. In a formal role, the three sources provide 288 visits and target $C$ provides 64 visits from 16 contents. Thirty-two target-$U$ training visits are not used. The held-out set $H$ contains 24 visits to six globally withheld contents.
+
+All observations of one content---across deployments, repeats, sides, and internal connections---move together. Five global folds, four target deployments, and three fixed pairs of masked labels give 60 roles. A role first constructs its allowed training materials, fits its scale and models, and seals them. Only then may $H$-post enter prediction. Predictions are sealed before scoring labels are released. Actual $H$-pre and target-$U$ training values are not used to construct a model or prediction.
+
+The classifier receives no IP, port, MAC address, SNI, URL text, explicit protocol identifier, pairing key, or content identifier. Metadata may support cohort membership and offline association, not an additional numeric shortcut. The observer is assumed to have an already delimited post visit with its qualified connection scope. This is a substantive offline capability; the evaluation does not establish index-free passive segmentation or an online deployment.

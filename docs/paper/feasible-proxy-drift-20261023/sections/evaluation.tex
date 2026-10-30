@@ -1,0 +1,132 @@
+\section{Evaluation}
+\label{sec:evaluation}
+\subsection{Experimental Setup}
+Our evaluation asks three questions: does correspondence improve classification under matched resources; how do representation and feasible generation complement one another; and which calibration objectives transfer to activities absent from target training?
+
+Experiments use an RTX 4060 Ti with approximately 16\,GiB memory, Python 3.12.8, PyTorch 2.5.1, and CUDA 12.4. The 167-dimensional classifier stores 1,008 parameters. CUDA float64 fitting uses reversible preconditioning, up to 1,024 LBFGS updates, and up to 32 Newton corrections. Each accepted classifier satisfies a maximum original-coordinate gradient of $10^{-5}$ and independent objective/gradient replay tolerance of $10^{-10}$. Standardization uses real source-post and target-$C$ training observations; scales at most $10^{-12}$ are set to one. CORAL~\cite{coral} uses covariance ridge one and the current split's available calibration activities.
+
+Content-disjoint inner folds select parameters. Models are sealed before test-post prediction, and predictions before scoring. Implementation versions and reproduction details are given in the supplement.
+
+\subsection{Dataset and Evaluation Protocol}
+The main multi-deployment cohort contains six activities, five contents per activity, four repeats per content, and four deployments: 480 visits. Its 23,566 exclusive-TCP pairs comprise 5,608 SS, 5,957 VLESS, 5,919 Trojan, and 6,082 VMess pairs. Labels are Bing search, MDN document viewing, GitHub repository viewing, Wikipedia article viewing, YouTube search, and YouTube playback.
+
+Five global content folds, four target deployments, and three missing-activity masks define 60 transfer roles. Each role uses 288 source visits and 64 target-$C$ visits, then tests 24 visits from six globally held-out contents. The masks withhold (GitHub, YouTube search), (Bing, Wikipedia), or (MDN, YouTube playback) as $U$.
+
+Every predictor outputs six classes. We pool the five folds within each deployment--mask cell to form a full $6\times6$ confusion matrix, then compute
+\begin{equation}
+ F1_U=\frac1{12}\sum_{p,g}\frac12\sum_{k\in U_g}
+ \frac{2TP_{p,g,k}}{2TP_{p,g,k}+FP_{p,g,k}+FN_{p,g,k}}.
+\end{equation}
+C-to-U errors contribute false positives. We also report F1$_C$, full macro-F1, cross-entropy (CE, nats), and Brier score (BS), the sum of six squared probability errors. Each method's 1,440 prediction contexts derive from 480 visits and 30 content clusters.
+
+Intervals use 10,000 shared content-cluster bootstrap draws, stratified by activity. Methods, masks, and deployments share the content multiplicities. Original comparison families contain four contrasts for quantile/representation evaluation, five for score-mean alignment, and six for sampling or drift selection. Individual levels are 98.75\%, 99\%, and 99.1667\%, respectively, targeting 95\% family coverage. Complete contrasts appear in the supplement; Section~\ref{sec:limitations} discusses their fixed-model scope.
+
+\subsection{Matched-Representation Evidence for Correspondence}
+We first isolate pairing under Quantile-131. Quantile-Pair shares the classifier, labels, target calibration resources, and small mapped mass of its controls. It achieves 84.16\% F1$_U$: a 2.54 percentage-point (pp) gain over the post baseline [1.02,4.47], 2.11\,pp over raw-pre augmentation [0.52,3.88], and 2.26\,pp over anonymous-group generation [0.99,3.63].
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{quantile-primary-intervals.pdf}
+\caption{Quantile-Pair's complete four-contrast family with 98.75\% intervals. All three matched-representation contrasts are positive.}
+\label{fig:quantileci}
+\end{figure}
+
+These matched comparisons establish that true correspondence contributes more than additional raw input or anonymous same-content supervision in this representation. The comparison to Hist-Pair motivates asking how much a richer representation can carry that benefit.
+
+\subsection{Joint Representation and Feasible-Center Improvement}
+\begin{table}[t]
+\centering\caption{Design progression on the common task. F1 is percent; CE and BS aggregate all H rows. Controlled contrasts are reported separately.}\label{tab:evolution}
+\resizebox{\columnwidth}{!}{\input{tables/evolution}}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{stage-summary.pdf}
+\caption{Classification across representation and drift designs on the content-disjoint task. Drift-Mean is a descriptive selection control.}
+\label{fig:evolution}
+\end{figure}
+
+Normalized-histogram classification reaches 77.27\% F1$_U$, and Hist-Pair 79.69\%; their registered difference is 2.42\,pp [0.57,5.27]. Combining Z167-POS and a deterministic feasible center (Joint-DFC) raises F1$_U$ to 85.24\%, a registered 5.55\,pp gain [2.29,8.66] over Hist-Pair.
+
+This contrast combines visit representation and connection-level feasible generation. The Z167-POS post baseline also rises to 84.16\%. Joint-DFC's three matched-representation intervals span zero, as reported in the supplement. Representation and correspondence thus provide complementary routes to transfer: improving the summary strengthens both the baseline and paired pipeline.
+
+\subsection{Which Representation Components Matter?}
+\begin{table}[t]
+\centering\caption{Representation comparison. CE and BS aggregate all H rows. All and Pos denote unconditional and positive-support quantiles.}\label{tab:representation}
+\resizebox{\columnwidth}{!}{\input{tables/representation}}
+\end{table}
+Absolute totals supply a substantial representation gain. Adding T11 raises histogram post classification from 77.27\% to 81.35\% F1$_U$, with overall CE 0.492. The joint design combines these totals with fixed physical bins and positive connection magnitudes.
+
+The zero-composition cases explain a second role. Positive-support medians recover log coordinates 8.80 and 8.99 where unconditional medians are zero. True-class CE falls from 42.08 and 45.02 nats to 4.50 and 1.08. The all-support joint post and raw-pre controls are also competitive at 85.52\% and 86.15\%. These results expose a representation trade-off: zero decoupling addresses a specific severe tail failure, while aggregate recognition depends on the magnitude contrasts retained by the complete vector.
+
+\subsection{Common-Truth Recovery of Connection Sets}
+\begin{table}[t]
+\centering\caption{Content-out recovery against a common real post target. Totals are in log coordinates; histogram L1 sums ten blocks.}\label{tab:recovery}
+\input{tables/common-truth}
+\end{table}
+We assess whether pairing predicts the structure used by Z167-POS through 1,920 calibration-only leave-one-content-out fits. Paired and anonymous centers use the same real post targets, query membership, and content/visit weighting.
+
+Pairing reduces zero-fraction MAE by 98.58\%, log-total MSE by 87.44\%, positive-quantile MSE by 70.74\%, and summed histogram L1 by 31.71\%. Native encoded MSE falls from 1.4436 to 1.0394; standardized encoded MSE changes from 34.731 to 34.346. Gains concentrate in observable set structure rather than uniformly across coordinate scales. This motivates adding measured residual variation to the center.
+
+\subsection{Context-Conditioned Residual Sampling}
+\begin{table}[t]
+\centering\caption{Conditional drift and matched Z167-POS controls. F1 is percent; CE and BS are on U.}\label{tab:cc1}
+\resizebox{\columnwidth}{!}{\input{tables/cc1-overall}}
+\end{table}
+The conditional sampler augments its connection center with pre visit context and local residual variation. We compare the context center, independent residuals, shared visit-level residuals (Prob-Pair), and an anonymous sampler. Shuffled residuals retain each connection's samples but rearrange their visit-level synchronization.
+
+Prob-Pair achieves 85.895\% F1$_U$, 88.74\% F1$_C$, and 87.79\% full macro-F1, with CE$_U$ 0.557. Independent and shuffled variants yield nearby F1 values. Its six registered intervals span zero, including the 1.74\,pp contrast against post [-0.11,3.83] and 1.37\,pp against Prob-Group [-0.63,3.72]. The sampler is therefore a competitive probability-aware baseline; finer residual synchronization has comparatively small task effects. The full interval plot is retained in the supplement.
+
+\subsection{Score-Mean Alignment on Calibration Activities}
+Can calibration align generated and real examples in the classifier's decision coordinates? Mean-Align shifts the encoded generation cloud to reduce content-out differences between generated and real post score means, using only target $C$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{mean-align-primary-intervals.pdf}
+\caption{Mean-Align's complete five-contrast family with 99\% intervals. The strong-post contrast is positive; the finer alignment contrasts remain uncertain.}
+\label{fig:mean-align}
+\end{figure}
+
+Mean-Align reaches 86.13\% F1$_U$ and improves on the strong same-representation post model by 1.97\,pp [0.05,3.88]. This is a second matched-representation positive result, now in the joint space. Its point gain over Prob-Pair is 0.23\,pp [-1.39,1.67]; over same-kernel group-target alignment it is 0.28\,pp [-0.25,0.91]. The current evidence resolves the complete pipeline's benefit over post supervision more clearly than the value of exact identity inside its final alignment step.
+
+\subsection{Performance Across Deployments and Activities}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{cc1-deployment-comparison.pdf}
+\caption{Target-U F1 by deployment for conditional sampling and matched controls.}
+\label{fig:deployment}
+\end{figure}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.94\textwidth]{business-comparison.pdf}
+\caption{Business-specific U F1 averaged equally over deployments. Drift-Mean and Drift-Risk are selection controls on the conditional sampler.}
+\label{fig:business}
+\end{figure*}
+Prob-Pair attains 81.14\% F1$_U$ on SS, 83.92\% on VLESS, 91.92\% on Trojan, and 86.61\% on VMess. Its largest gains occur on SS: 6.37\,pp over post and 6.87\,pp over Prob-Group. The other transports start from stronger post performance, leaving different calibration headroom.
+
+Business behavior also varies. MDN improves substantially relative to the histogram pipeline, while YouTube search/playback remain sensitive to representation and calibration. In the feedback experiment below, Drift-Risk raises search F1 by 1.21\,pp relative to Prob-Pair but lowers playback by 2.15\,pp and Wikipedia by 1.74\,pp. Inside SS, the search gain accompanies an 8.60\,pp playback loss. These descriptive slices locate the changes behind the aggregate score.
+
+\subsection{Allocation Symmetry and Injection Dose}
+\begin{table}[t]
+\centering\caption{Impact of class coverage and injection dose. $\rho_C$ and $\rho_U$ are replacement fractions within the corresponding CORAL slots. F1 is real-H percent.}\label{tab:allocation}
+\resizebox{\columnwidth}{!}{\input{tables/allocation}}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\footnotesize Gen-U/C CE: conditional generated-training-view CE averaged over 60 roles, not H risk. $^\dagger$Generated C is diagnostic only and has zero training mass. --: not covered by the saved view diagnostic.}
+\end{table}
+The small generated slot covers all source classes. Table~\ref{tab:allocation} compares its 79.69\% F1$_U$ with symmetric higher-dose injection (80.00\%), missing-class-only injection (77.80\%), and full replacement (67.80\%). The two intermediate policies have equal mapped mass $1/12$. Missing-class-only injection is below symmetric injection by 2.21\,pp [-3.88,-0.61] and below the small policy by 1.90\,pp [-3.41,-0.43].
+
+Training-view diagnostics expose the mismatch: generated-U CE is 0.127, but the unused generated-C diagnostic has CE 1.506. Twelve of the 15 new U errors relative to the small policy enter C. A fixed $2\times2$ subsequently separates C coverage and U dose. Its conditional contrasts are directionally compatible with both factors contributing, with family intervals spanning zero (supplement). The resulting design choice is broad class exposure at small synthetic mass rather than maximal replacement.
+
+\subsection{Mean-Guided Versus Risk-Guided Selection}
+Drift-Mean selects by a frozen classifier's five-dimensional score-mean discrepancy. Drift-Risk fits each candidate classifier and scores content-out C real-post six-class CE. Both use 25 candidates: zero and $\pm0.125$ in each of 12 standardized latent coordinates, a normalized criterion, and penalty $\|\delta\|^2/12$. Four inner folds remove held contents from source training as well.
+
+Across formal and source-internal tasks, 14,400 fold--relation--candidate combinations satisfy the numerical acceptance policy. Drift-Risk lowers its selected held-C CE in all 60 formal roles, averaging 4.96\% relative improvement. Its score-mean discrepancy increases by 22.39\% at the median and 97.71\% on average across roles.
+
+On H, Drift-Mean reaches 86.17\% F1$_U$, Drift-Risk 85.62\%, and Prob-Pair 85.895\%. All six registered Drift-Risk intervals span zero: its difference from Prob-Pair is $-0.28$\,pp [-1.31,0.92], and from Drift-Mean $-0.55$\,pp [-1.54,0.46].
+
+This contrast reveals a calibration-to-transfer trade-off. Risk is measured on four target activities, whereas U requires transfer to two others. A candidate can improve the former while disturbing score structure relevant to the latter. Better C fit and worse mean fidelity occur together, without improved U performance. The finding motivates treating task risk and distributional alignment as complementary calibration signals.
+
+\subsection{Error Structure and Probability Quality}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{trc1-confusion.pdf}
+\caption{Drift-Risk confusion: cell counts and row-normalized shading. The 1,440 contexts represent 480 visits under three masks; formal scores pool within deployment--mask cells.}
+\label{fig:confusion}
+\end{figure}
+The confusion matrix highlights MDN/Wikipedia and YouTube search/playback. Relative to Prob-Pair, Drift-Risk repairs three U errors and adds seven, but repairs eight C errors and adds three. $\mathrm{CE}_U$ changes from 0.557460 to 0.555614, while $\mathrm{BS}_U$ changes from 0.273992 to 0.275634. Argmax decisions and probability quality provide complementary views of the update.
+
+The predeclared C-cost screen allows at most one overall percentage point and two per deployment relative to post. Drift-Risk passes this screen with H-C F1 of 88.90\%. Its remaining challenge is the missing-activity endpoint: maintaining transferable decision positions matters more than tightening the fit on C alone.

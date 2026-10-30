@@ -1,0 +1,44 @@
+\section{Positive-Support Joint Traffic Representation}
+\label{sec:representation}
+\subsection{Fixed Boundaries and Absolute Totals}
+Let $x_{ij}\geq0$ be connection $i$'s value of statistic $j$ in a visit with $F$ connections. The ten statistics are the eight directional $W,U,P,E$ quantities and the two summed direction-run counts. For byte statistics, H96 uses edges $1,256,1024,4096,16384,65536,262144,1048576$; count/run statistics use $1,2,3,4,8,16,32,64,128$. Each block is normalized by $F$. As the primitive values are nonnegative integers, the first bin isolates zero. Four nine-bin and six ten-bin blocks give 96 dimensions.
+
+Normalization loses absolute workload. We therefore add
+\begin{equation}
+ T_{11}=\left[\left(\log(1+\textstyle\sum_i x_{ij})\right)_{j=1}^{10},\log(1+F)\right].
+\end{equation}
+Histograms and totals are complementary: a large connection can lie anywhere within a fixed bin, while two visits can have equal normalized histograms but very different connection counts or aggregate bytes. Retaining the fixed boundaries is a design decision supported by the ablations, not proof that no other representation can distinguish video and search.
+
+\subsection{Separating the Zero Atom from Positive Magnitudes}
+For each statistic, write its empirical probability measure as
+\begin{equation}
+ \mu_j=p_{0,j}\delta_0+(1-p_{0,j})\mu_{j,+},
+ \label{eq:mixture}
+\end{equation}
+where $\delta_0$ is a point mass, not a CDF. For $x\geq0$, its CDF is $F_j(x)=p_{0,j}+(1-p_{0,j})F_{j,+}(x)$. Thus the generalized inverse obeys
+\begin{equation}
+ Q_j(q)=\begin{cases}
+ 0,&q\leq p_{0,j},\\
+ F_{j,+}^{-1}\!\left(\frac{q-p_{0,j}}{1-p_{0,j}}\right),&q>p_{0,j}.
+ \end{cases}
+ \label{eq:zeroquantile}
+\end{equation}
+The definition makes it possible for zero composition, rather than a change in positive magnitudes, to select a different support point.
+
+\begin{proposition}[Finite empirical zero-threshold behavior]
+Fix a nonempty empirical positive distribution with smallest log-magnitude $m>0$. As its mixing zero mass crosses a fixed quantile level $q$, the unconditional generalized inverse changes from a positive value tending to $m$ to zero. A standardized coordinate can therefore change by order $m/\sigma_{\mathrm{train}}$. Positive-only empirical quantiles are unchanged if only zero observations change and the positive empirical distribution is held fixed.
+\end{proposition}
+\begin{proof}
+For $p_0<q$, the argument of the inverse in~\eqref{eq:zeroquantile} tends to zero from above as $p_0\uparrow q$. The first positive empirical support point is $m$. For $p_0\geq q$, the inverse selects zero. Subtracting a fixed mean and dividing by a fixed positive training scale yields the stated standardized difference. The conditional empirical distribution discards zero observations, so its quantiles do not depend on their mixing mass.
+\end{proof}
+
+The proposition does not assert a nonzero jump for every continuous distribution with support accumulating at zero. It also does not guarantee stable quantiles when the positive distribution changes, the positive sample is small, or all positive observations disappear. In the empty-positive case our implementation returns a six-zero vector; H96 continues to record the all-zero fraction.
+
+\subsection{The 167-Dimensional Summary}
+Q60-POS contains equal-connection generalized-inverse quantiles of $\log(1+x_{ij})$ over $x_{ij}>0$, at levels $\{.10,.25,.50,.75,.90,1\}$. No interpolation is used. The final vector is
+\begin{equation}
+ X_{167}=H_{96}\oplus T_{11}\oplus Q_{60,+}.
+\end{equation}
+It preserves marginal summaries, not the full connection joint distribution, order, timing, or a sufficient statistic for business semantics. This distinction matters when later mean alignment improves individual blocks but not their task-relevant joint organization.
+
+Payload-weighted quantiles are an explicit alternative rather than a theoretically inferior construction. In the PQ1 controlled comparison, equal-weight Q71-E-S attains about 82.07\% F1$_U$, compared with 78.54\% for payload-weighted Q71-B-S. We retain the empirically supported equal-weight choice for this cohort. The data do not establish that payload weighting is universally harmful or that one outlying connection is its unique failure cause.

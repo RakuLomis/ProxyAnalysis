@@ -1,0 +1,145 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/generated/}}
+\newcommand{\updir}{\mathrm{up}}
+\newcommand{\downdir}{\mathrm{down}}
+\title{Supplementary Material: Paired Measurement and Feasible Proxy Drift}
+\author{Research Draft---Author Information Withheld}
+\begin{document}
+\raggedbottom\maketitle
+\section{Experimental Definitions}
+This supplement gives exact training weights, integer decoding, implementation provenance, complete comparison families, and auxiliary analyses. Method names match the main text; the accompanying evidence map links them to original experiment records.
+
+Each of the 60 formal roles combines one global content fold, one of four target deployments, and one of three masks. Twenty-four training contents provide 288 source visits and 64 target-C visits. The held-out set has 24 visits to six contents, globally excluded across deployments. The target-U training partition contains eight contents and 32 visits whose numeric values are unavailable to fitting. Source-internal diagnostics use fewer sources and six query contents and are reported separately.
+
+\section{Exact Risk Weights}
+The source-main and original CORAL slots each assign mass $1/12$ to a U class and $1/24$ to a C class. Target C assigns $1/12$ to each of its four classes. Within a source class, protocols and visits share the assigned mass. Small injection replaces fraction $0.1$ of each class's CORAL mass.
+\begin{table}[h]
+\centering\caption{Per-class risk mass, before distribution across deployments, visits, and eight generated views.}
+\begin{tabular}{lcc}\toprule
+Slot & Each U class & Each C class\\\midrule
+Real source post & $1/12$ & $1/24$\\
+Retained CORAL & $0.9/12$ & $0.9/24$\\
+Mapped pre & $0.1/12$ & $0.1/24$\\
+Real target C & $0$ & $1/12$\\\midrule
+Total & $1/6$ & $1/6$\\\bottomrule
+\end{tabular}
+\end{table}
+The four slots sum to $1/3,0.3,1/30,1/3$. With 288 source visits, eight generated views, and 64 target-C visits, stochastic training uses 2,944 weighted rows. Each generated view receives one eighth of its parent's mass. Weighted CE is summed directly. Symmetry refers to the replacement fraction across classes; generated mass is not identical between a C class and a U class.
+
+\section{Integer Decoder}
+For the 12-dimensional encoding in the paper, compute $v_j=\lfloor\exp z_j\rfloor$ for logarithmic coordinates $j\in\{0,2,3,4,5,7,8,9,10,11\}$. Reject nonfinite exponentials and counts above $2^{53}-1$. Set $N_U=\max(1,v_0)$ and $a=N_U\bmod2$. Bound $z_1$ to $[-\operatorname{asinh}(a),\operatorname{asinh}(a)]$, then project $\sinh z_1$ onto $\{-a,a\}$, or $\{0\}$ when $a=0$. Both this lattice rounding and $D_P$ use ties-to-even.
+\begin{align}
+ R_{U,\updir}&=(N_U+D_U)/2,\quad R_{U,\downdir}=(N_U-D_U)/2,\\
+ E_d&=\begin{cases}0&R_{U,d}=0\\R_{U,d}+v_{g,d}&\text{otherwise},\end{cases}\\
+ U_d&=\begin{cases}0&R_{U,d}=0\\E_d+v_{h,d}&\text{otherwise}.\end{cases}
+\end{align}
+Round and bound $D_P$ to $[-1,1]$. Set $n_0=\max(1,2R_{U,\updir}-D_P,2R_{U,\downdir}+D_P)$ and $N_{\min}=n_0+((D_P-n_0)\bmod2)$. Reconstruct $N_P=N_{\min}+2v_7$ and $R_{P,d}=(N_P\pm D_P)/2$. Then $P_d=0$ if $R_{P,d}=0$, else $\max(E_d,R_{P,d})+v_{p,d}$; $W_d=0$ if $P_d=0$, else $\max(U_d,P_d)+v_{w,d}$.
+
+The decoder reports floor/bound activation counts and exactly replays native summaries in the tested encode--decode check. Arbitrary latent vectors can map to the same integer output; the construction models necessary summary constraints rather than complete packet traces.
+
+\section{Implementation Provenance and Configurations}
+The captured build is \texttt{74cfed919c03f07a21b2\allowbreak{}52328fe48b72c5361215}; the reference Meta revision is \texttt{88dcbf7f1614a67c3b36\allowbreak{}b848ee3592dfa92ada36}. Dependencies are sing-shadowsocks2 \texttt{a296403d51aa42afa313\allowbreak{}030f25fe43181883d239}, sing-vmess \texttt{abc39e113b82f7ab2ab6\allowbreak{}450d86f11e2731e13795}, and sing-quic \texttt{2a19cce83925b7b35ded\allowbreak{}9fc0f38ecd578e16b744}.
+
+The main SS deployment uses AES-256-GCM without plugin/smux; VLESS uses TCP+TLS without REALITY/Vision/smux; Trojan uses TCP+TLS; VMess uses WS+TLS and automatic security selection, with historical uncertainty about its final mode/alterId. In the audited AES-256-GCM implementation, the salt is 32 bytes and each chunk has a two-byte length plus two 16-byte tags, with payload limit 16,383 bytes. These chunk constants and TCP packetization describe separate layers.
+
+The broader collection also includes AnyTLS TLS-session/stream reuse and Hy2 QUIC with the recorded Salamander setting and no hopping. Their carrier organization motivates observation tracks distinct from the exclusive-TCP main cohort.
+
+\section{Composite Conditional Prediction}
+Ten univariate log-losses, combined under fixed family weights, measure the predictive value of correspondence. Table~\ref{tab:probability} reports bits. It is a composite score, not a joint 12-dimensional density.
+\begin{table}[h]
+\centering\caption{Held-content composite log-loss.}\label{tab:probability}
+\begin{tabular}{lrrr}\toprule
+Deployment & Marginal & Pair & Group\\\midrule
+SS &2.096503&0.599778&2.046395\\
+VLESS &1.481072&0.554570&1.441824\\
+Trojan &1.481938&0.549867&1.442702\\
+VMess &1.301900&0.642306&1.264768\\\bottomrule
+\end{tabular}
+\end{table}
+All eight registered marginal-minus-pair and group-minus-pair intervals are positive. This supports content-out statistical predictability, complementing the business-classification comparisons in the main text.
+
+\section{Complete Primary Comparisons}
+Tables below reproduce original family membership and interval endpoints. Deltas are percentage points. Quantile and joint-representation families use 98.75\% individual intervals, score alignment 99\%, and residual-sampling/selection families 99.1667\%.
+\begin{table}[h]
+\centering\caption{Quantile-Pair minus each registered reference.}
+\input{tables/quantile-primary}
+\end{table}
+\begin{table}[h]
+\centering\caption{Joint-DFC minus each registered reference.}
+\input{tables/pq2-primary}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{pq2-primary-intervals.pdf}
+\caption{Joint-DFC's four-contrast family.}
+\end{figure}
+\begin{table}[h]
+\centering\caption{Prob-Pair minus each registered reference.}
+\input{tables/cc1-primary}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{cc1-primary-intervals.pdf}
+\caption{Conditional residual sampling: the six registered Prob-Pair comparisons.}
+\end{figure}
+\begin{table}[h]
+\centering\caption{Mean-Align minus each registered reference.}
+\input{tables/mean-align-primary}
+\end{table}
+\begin{table}[h]
+\centering\caption{Drift-Risk minus each registered reference.}
+\input{tables/trc1-primary}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{trc1-primary-intervals.pdf}
+\caption{The complete six-contrast Drift-Risk family.}
+\end{figure}
+Group-Target-Align retains the paired base kernel and anonymizes only the alignment target. Prob-Group and Group-Align instead use anonymous correspondence in the underlying kernel as well. These controls distinguish identity in kernel construction from identity in the final calibration target.
+
+\section{Calibration and Selection Details}
+Mean-Align uses eight-view content-out generation and a fixed strong-post teacher. The teacher is trained on allowed source and C observations; only the generation kernel excludes the queried calibration content. Coordinate steps are $0.125$, $0.0625$, $0.03125$, and $0.015625$, with at most 97 objective evaluations and fixed residual draws.
+
+Drift-Mean and Drift-Risk use the same 25 candidates and four inner content folds. Mean feedback uses the zero-candidate student's five relative class scores; Risk feedback uses fully fitted candidates' real-post C CE. For either criterion $F$, four-fold values are content-aggregated before computing
+\begin{equation}
+ S_F(\delta)=\frac{\overline F(\delta)}{\max(\overline F(0),10^{-12})}
+ +\frac{\|\delta\|^2}{12}.
+\end{equation}
+Scores within $10^{-4}$ of the minimum are tied, preferring smaller norm and then candidate ID. The selected-C improvement is consequently part of the selection operation. H measures its transfer.
+
+\begin{table}[h]
+\centering\caption{Complete selection comparison on H. F1 is percent; CE/BS are on U.}
+\resizebox{\columnwidth}{!}{\input{tables/trc1-overall}}
+\end{table}
+Prob-Pair and Base-Pair have identical argmax decisions in 1,440 contexts but probabilities can differ by 0.147736. Mean and Risk choose the same paired candidate in six of 60 formal roles and the same group candidate in three. Against Prob-Pair, Drift-Risk's U balance is three repaired and seven added errors; its C balance is eight repaired and three added. Against Drift-Mean, it repairs one U error and adds seven.
+
+\section{Allocation Factorial Control}
+Four fixed conditional contrasts separately examine class coverage and dose:
+\begin{table}[h]
+\centering\caption{Allocation conditional contrasts; family-adjusted intervals.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}\toprule
+Contrast & $\Delta F1_U$ & Interval\\\midrule
+Add C25 at U50 &+0.9191&[-0.8412,2.8113]\\
+Reduce U50 to U25 at C0 &+1.1234&[-0.5349,2.6835]\\
+Add C25 at U25 &+1.0849&[-0.5414,2.9379]\\
+Increase U25 to U50 at C25 &$-1.2892$&[-2.8738,0.2682]\\\bottomrule
+\end{tabular}}
+\end{table}
+The exploratory interaction is $-0.1658$\,pp, with a 95\% interval [-1.5445,1.1129]. These contrasts distinguish the empirical allocation policy from the shared-additive-offset rationale discussed in the method.
+
+\section{Alternative Architectures and Diagnostic Scope}
+An inverse post-to-pre fused branch achieves 77.9655\% F1$_U$. It exceeds its anonymous counterpart by 2.4388\,pp [0.8815,4.5950], but is below Hist-Pair by 1.7277\,pp [-2.9005,-0.7248]. The pure inverse branch reaches 57.2836\%. A recorded training-path standardized squared error rises from 67.05 to 820.39 (12.24 times), while raw error declines; the diagnostic concerns training paths, not H-pre reconstruction.
+
+A 2,318-parameter jointly adapted associated branch/classifier reaches 76.2220\%, below Hist-Pair by 3.4711\,pp [-5.2034,-1.6182]. An output-orthogonal frozen-readout probe has a 3.1272\,pp decline in 12 source-internal tasks, not actual H. Its six query contents and 96 distinct visits are kept separate from the full-H architecture comparison. Gradient cosines, weight displacement, and radial energy are descriptive optimization records.
+
+\section{Other Cohorts and Observation Tracks}
+The pilot cohort contains 240 visits across SS/VLESS and six activities. The broader main collection also supports a five-deployment W track of 600 visits and a four-deployment T track of 480 visits. Eighteen original same-deployment cross-business contrasts (ten W, eight T) are positive in their respective families. These are complementary tasks to the multi-source calibration setup.
+
+The pilot Hy2 carrier-window task contains 25 contents, 100 visits, and five classes. Paired F1 is 61.2644\%, group 60.1417\%; the 97.5\% difference interval is [-0.4713,2.7117] pp. The newer Hy2 batch remains measurement-only under its own carrier/adapter association conditions.
+
+\section{Reproduction and Evidence Crosswalk}
+The archived identifiers map to external names as follows: PQ1/Quantile-Pair; PQ2/Joint-DFC; CC1 CC-P-V/Prob-Pair; CMA1 P-Align/Mean-Align; and TRC1 M-P/R-P/Drift-Mean/Drift-Risk. This crosswalk links the paper to immutable source records without making execution labels part of the scientific nomenclature.
+
+The final selection run verifies all models, predictions, and scores through worker, parent, and independent readback. It accounts separately for 13,014 new accepted fits, 1,694 candidate replays, and 112 prior zero-point final references. The evidence files retain source hashes, original stop records, and previously declared historical audit gaps. Artifact counts document execution; content clusters define statistical independence.
+\end{document}

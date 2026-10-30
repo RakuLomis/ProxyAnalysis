@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="system-framework" name="system-framework">
+    <mxGraphModel grid="1" gridSize="10" page="0" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="source" value="Source library&#10;all six activities&#10;pre / post numeric data" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="20" y="205" width="230" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="C" value="Target calibration C&#10;four activities, paired&#10;16 contents / 64 visits" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="20" y="55" width="230" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="kernel" value="Connection codec + Ridge center&#10;13 pre-only inputs, 12 outputs&#10;C-only LOCO residual pool" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ece4f3;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="330" y="55" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="sample" value="Local donor sampler&#10;8 nearby C contents&#10;8 decoded views / pre visit" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ece4f3;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="330" y="205" width="300" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" value="Generated-side aggregation&#10;H96 + T11 + Q60-POS&#10;no real-post zero mask" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1e7;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="700" y="205" width="275" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" value="Four-slot weighted training&#10;source post: 1/3&#10;CORAL: 0.3; generated: 1/30&#10;target C post: 1/3" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1e7;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="1045" y="105" width="255" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="barrier" value="All models sealed before H post; all predictions sealed before scoring labels" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff3d8;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="330" y="355" width="970" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="H" value="Held-out H post only&#10;24 visits / role&#10;no H pre" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="20" y="465" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="rep" value="Post numeric summary&#10;167 dimensions&#10;no IP / port / SNI / identity" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e7eff9;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="330" y="465" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="scale" value="Frozen training scale&#10;no test restandardization" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1e7;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="700" y="465" width="275" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="classify" value="Frozen linear classifier&#10;six-class probabilities&#10;no inference-time generator" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1e7;strokeColor=#466077;fontSize=17;fontFamily=Helvetica;">
+          <mxGeometry x="1045" y="465" width="255" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="C" target="kernel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="source" target="sample">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="kernel" target="sample">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="sample" target="summary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="summary" target="risk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="H" target="rep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="rep" target="scale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=0;" source="scale" target="classify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1300" y="275" as="sourcePoint" />
+            <mxPoint x="1300" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#466077;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1173" y="410" as="sourcePoint" />
+            <mxPoint x="1173" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

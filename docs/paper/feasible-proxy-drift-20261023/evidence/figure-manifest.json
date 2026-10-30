@@ -1,0 +1,119 @@
+{
+  "schema": "feasible-proxy-drift-figure-manifest-v1",
+  "script_sha256": "7be1a7922d832d77be8567434b66699c5e295fdeab694b7ea50e98c69eddde12",
+  "inputs": {
+    "outputs/protocol-quantile-drift-20261019/run-01/scores/pooled.parquet": {
+      "sha256": "7f8cc201aad06149327309ea21c9585ab5f3a6fa7a55ccf71d0c6c73179c4b8a",
+      "bytes": 4911
+    },
+    "outputs/protocol-positive-quantile-drift-20261019/run-01/scores/pooled.parquet": {
+      "sha256": "7818fa3a2308fd808ef7f5a41131f0e747340a37c5ebf12270802e5ebb0f2e8c",
+      "bytes": 5020
+    },
+    "outputs/context-conditional-channel-20261019/run-01/scores/pooled.parquet": {
+      "sha256": "147b8645ca0a463415d5f3d0def7b56605aa72e9e6ed552a6fec7a8200b4688e",
+      "bytes": 11812
+    },
+    "outputs/context-conditional-channel-20261019/run-01/scores/deployments.parquet": {
+      "sha256": "38f444ef332fcef804c2788884e836424f40f7d018a58fc348fbefbbdaece539",
+      "bytes": 17139
+    },
+    "outputs/c-mean-task-alignment-20261020/full-rr2-r1-01/outer/scores/overall.parquet": {
+      "sha256": "92bbe01945f91ef5d7e41afbafd365cf5961e7f0f48e1a0bb858de8f5d05ef6e",
+      "bytes": 10917
+    },
+    "outputs/protocol-quantile-drift-20261019/run-01/scores/primary.json": {
+      "sha256": "f8982ee88bfc3cdbebd70fec4f43388c9d0d9a963203ffd491e56117e0066476",
+      "bytes": 1166
+    },
+    "outputs/protocol-positive-quantile-drift-20261019/run-01/scores/primary.json": {
+      "sha256": "ddcabd6b6539b75461d0ead5194ffefea7ee021afdf908d0aa50b2fbc8ae10b8",
+      "bytes": 1197
+    },
+    "outputs/context-conditional-channel-20261019/run-01/scores/primary.json": {
+      "sha256": "9b3105828697b5dcb3d67766636ce6bedddd05368ca15d83c0ac4da2c46b0ce8",
+      "bytes": 2254
+    },
+    "outputs/c-mean-task-alignment-20261020/full-rr2-r1-01/outer/scores/primary.json": {
+      "sha256": "4182635454930fb4b06a657b2441eafbcabf16a7a75f137a92dffd6e04238203",
+      "bytes": 1228
+    },
+    "outputs/c-mean-task-alignment-20261020/full-rr2-r1-01/outer/scores/complete.json": {
+      "sha256": "dbcb3425884e739a4e4f396751585171a9aebf5ad597f44466b392423f94521e",
+      "bytes": 2342
+    },
+    "outputs/task-risk-consistency-control-20261023/full-rr2-report-analysis-01/results.json": {
+      "sha256": "e10894180856d7b99aa21d41475f51eb2cce56530c25ef2f73319cf9dd6ec059",
+      "bytes": 1617441
+    },
+    "docs/protocol-positive-quantile-drift/common-truth-loco-report.md": {
+      "sha256": "77e37632bd1d049849a78e00816a787f4728294845ef29ad5e3d4c7aa2fdd866",
+      "bytes": 1128
+    },
+    "outputs/role-asymmetric-transfer-v1-20261017/full-nr2-01/scores/pooled.parquet": {
+      "sha256": "4c7bc63c50f2d899e390bbcf72178d552f72061d713250edbd8d660395330e71",
+      "bytes": 11128
+    },
+    "outputs/role-asymmetric-transfer-v1-20261017/full-nr2-01/allocation-diagnostic-20261018/summary.json": {
+      "sha256": "a5de662ac7d2889e34dce8b905d5e065ebd77c6a370e3d6d5f5c0b97d8a1e6d2",
+      "bytes": 52291
+    },
+    "outputs/protocol-positive-quantile-drift-20261019/run-01/scores/known-zero-cases.parquet": {
+      "sha256": "bb7e4b8b1ac2a35899a5da653e8e98dc2bed75d6e76d1314190a4a74fe74827d",
+      "bytes": 11161
+    }
+  },
+  "outputs": {
+    "evidence/figure-captions.json": "81367eb56d1cb56fb488314d31aee07d1d9282a16cad9ca0e7b9b41f0c0583a0",
+    "evidence/figure-data.json": "d9fb4a48f9b3292535f3c0121dac5f6b28811a167e1379850d50261fb22dfc0b",
+    "evidence/naming-r2.json": "7da688b747749b3cd1d87d0a28da68f918d879d61dc4ca8aa1fd915d973d6efa",
+    "figures/generated/business-comparison.pdf": "f4bc18dcdbebfd568957253037c1fe7d0556a3e913dba0c4a3113343d768fdf7",
+    "figures/generated/business-comparison.png": "30bf1a62bad0a3618446274170809977bca6310f7379a2bb5589cc71c29e5e03",
+    "figures/generated/cc1-deployment-comparison.pdf": "1a3b3d8c03539ecad0eba0301f3318ac9b126279990fad654669c7839f4106e1",
+    "figures/generated/cc1-deployment-comparison.png": "03694b4da91aecac7bb87ef8d3d1030a534ef9dc02dae1e601ec0cb5c5ec5b88",
+    "figures/generated/cc1-primary-intervals.pdf": "86320b0f20ad5961c2305915dbd285ea318c01a08acbda61e3529ba24955eaf0",
+    "figures/generated/cc1-primary-intervals.png": "25a729c6129b4544e064b10da7763a38e18539bf5dda62536e4dbc87d70ef70a",
+    "figures/generated/mean-align-primary-intervals.pdf": "7c5be67a424d3048cba8031631e9e7b4395ce5b76e18b2e2969644c2db5ee888",
+    "figures/generated/mean-align-primary-intervals.png": "84b05e2d6e1576663b2201c2d430037c7535bfe0d24ddba6cd63ac3a701b8b55",
+    "figures/generated/pq2-primary-intervals.pdf": "e710d790d84924b8405630daf4ccb157f7a7553c350660bf72f231f7be829ab5",
+    "figures/generated/pq2-primary-intervals.png": "e881ac3e9147eff3b07d887e3280a3ded65b30280019a9dd433a5f461eb29616",
+    "figures/generated/proxy-observation.pdf": "60380ec41baf61434eeba29d70311bf223909219733f6fa99e9bf127b16ab9a8",
+    "figures/generated/proxy-observation.png": "e4a73ecd9d140b0ae00dd9ea29dc1aa8b0b81b7b5a634fd884b94d8a15c0b192",
+    "figures/generated/quantile-primary-intervals.pdf": "2001fa5fa1a33d862fe2f814c9b09b8de22c7446701c4afebe3814726e98005b",
+    "figures/generated/quantile-primary-intervals.png": "8e970f88c235e83762f97eb0b1d4ea632c8c6d6e1b9c5823620bfe72df4e962a",
+    "figures/generated/stage-summary.pdf": "14e7815d2fb846e25b9f056e1b26919b1edab7de66fd37cf2fc596c6ff4d7230",
+    "figures/generated/stage-summary.png": "a5dc0be2138dcf1ce6807d774b160ca8c528ac62d7c4b63b43c436306545e0d3",
+    "figures/generated/system-framework.pdf": "ede17585cc407d472fb5c999f660055567e1ddfc1bcacb45221caf0145c2660e",
+    "figures/generated/system-framework.png": "3c8694fb00b559c2d1e0aac112650ca6f082a6c683ab155c466b7c45e00373e2",
+    "figures/generated/trc1-confusion.pdf": "7368ef6c5fa6c8a160ff9ebc72483723ed242829af3fa1f29996234268bf3b7b",
+    "figures/generated/trc1-confusion.png": "54de827105513829053f6cfde4db05745178615138975af89f543ba49e6719c7",
+    "figures/generated/trc1-primary-intervals.pdf": "fbad179ba5d2aa0aca636b9bbdfceb46cdac7c902d82ab38e25dea4e8ba0ecfc",
+    "figures/generated/trc1-primary-intervals.png": "f0283d07e5e011b9eb5d3573dc5aa92241a7825b6e05062dc9cb5a4c31a49fc0",
+    "figures/generated/zero-cases.pdf": "374ad2e1e9cc1517ad78a47873d8fc18210d25b8fc443a26c308a5428bc25019",
+    "figures/generated/zero-cases.png": "a87f7d60b3826206a19dbcdd3da935375f4bd6076f4b26c8fa17cb5c9bb6c9e5",
+    "tables/allocation.tex": "f144aaf8894ed09dd1c3f27ecd6fc9ee558c80d3bfad7b2ce69263c8c8d4ed1a",
+    "tables/cc1-overall.tex": "1930c2a98b60147bcbf110cae105d1b625a3e5edb33748b75d63e9cd71c9fcc6",
+    "tables/cc1-primary.tex": "1ab93338ce3495b65befcd055c31ea2422e7380641af53a30acc270740c881a6",
+    "tables/common-truth.tex": "62369d2a69b086b6302f4eb819cbef717d03562eed262619a28892108ba2f242",
+    "tables/evolution.tex": "00c782fb7edb001bf9a04f9a1f4bebb624946ee55be85c3b195e98563fb38d0f",
+    "tables/mean-align-overall.tex": "e6f842c1fbabd8a9394b4eb3049f4a33d05ead3829ba64380977ec6fdfda670c",
+    "tables/mean-align-primary.tex": "bba14e9176e871f61812128f0046ec40176e350e97ba4f6be703b988975a6f46",
+    "tables/pq2-primary.tex": "5777d386c006364c6e905fca82f90571b89fe77f73d2f44ab91c41c7720021ef",
+    "tables/quantile-primary.tex": "8f563251b63974d91afc0567df69eff1da2ccd356f35bc95dad00626c48a8b5c",
+    "tables/representation.tex": "8525b943677ba13eb9695cf951f916de50dd38383464d697bb85b7348c892c49",
+    "tables/trc1-overall.tex": "df0959947f04579734ab72d3d04a534656e9c8ca8da409533b67ffa0287156f2",
+    "tables/trc1-primary.tex": "d74e905104236b045aa8e97695befde4c1787c889e5d364481b284b7c9f1a445"
+  },
+  "training_performed": false,
+  "new_bootstrap_performed": false,
+  "raw_traffic_read": false,
+  "numeric_assertions": {
+    "confusion_shape": [
+      6,
+      6
+    ],
+    "confusion_prediction_rows": 1440,
+    "distinct_outer_visits": 480,
+    "registered_families_separate": true
+  }
+}

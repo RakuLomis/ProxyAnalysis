@@ -1,0 +1,297 @@
+{
+  "schema": "paper-diagram-specification-v1",
+  "not_drawio_desktop_export": true,
+  "specifications": {
+    "proxy-observation": {
+      "size": [
+        1300,
+        380
+      ],
+      "nodes": [
+        [
+          "app",
+          "Browser / application\nregistered business visit",
+          20,
+          45,
+          210,
+          90,
+          "#e7eff9"
+        ],
+        [
+          "pre",
+          "Pre observation\nconnection primitives",
+          275,
+          45,
+          210,
+          90,
+          "#e7eff9"
+        ],
+        [
+          "proxy",
+          "Audited proxy deployment\nframing / encryption / scheduling\ntransport and retransmission",
+          530,
+          25,
+          280,
+          130,
+          "#ece4f3"
+        ],
+        [
+          "post",
+          "Post observation\nencapsulated traffic",
+          855,
+          45,
+          210,
+          90,
+          "#e7eff9"
+        ],
+        [
+          "observer",
+          "Frozen post classifier\nno test pre\nno generator",
+          1110,
+          45,
+          170,
+          90,
+          "#e4f1e7"
+        ],
+        [
+          "train",
+          "Development only: paired measurements + content-grouped labels\nMetadata qualifies the cohort; it is not a classifier coordinate",
+          260,
+          245,
+          560,
+          80,
+          "#fff3d8"
+        ],
+        [
+          "test",
+          "Evaluation assumes an already delimited visit\nPassive index-free segmentation remains unverified",
+          855,
+          245,
+          425,
+          80,
+          "#fff3d8"
+        ]
+      ],
+      "edges": [
+        [
+          "app",
+          "pre",
+          false
+        ],
+        [
+          "pre",
+          "proxy",
+          false
+        ],
+        [
+          "proxy",
+          "post",
+          false
+        ],
+        [
+          "post",
+          "observer",
+          false
+        ]
+      ],
+      "custom": [
+        [
+          [
+            380,
+            135
+          ],
+          [
+            380,
+            245
+          ],
+          true
+        ],
+        [
+          [
+            960,
+            135
+          ],
+          [
+            960,
+            245
+          ],
+          true
+        ]
+      ]
+    },
+    "system-framework": {
+      "size": [
+        1320,
+        610
+      ],
+      "nodes": [
+        [
+          "source",
+          "Source library\nall six activities\npre / post numeric data",
+          20,
+          205,
+          230,
+          105,
+          "#e7eff9"
+        ],
+        [
+          "C",
+          "Target calibration C\nfour activities, paired\n16 contents / 64 visits",
+          20,
+          55,
+          230,
+          105,
+          "#e7eff9"
+        ],
+        [
+          "kernel",
+          "Connection codec + Ridge center\n13 pre-only inputs, 12 outputs\nC-only LOCO residual pool",
+          330,
+          55,
+          300,
+          105,
+          "#ece4f3"
+        ],
+        [
+          "sample",
+          "Local donor sampler\n8 nearby C contents\n8 decoded views / pre visit",
+          330,
+          205,
+          300,
+          105,
+          "#ece4f3"
+        ],
+        [
+          "summary",
+          "Generated-side aggregation\nH96 + T11 + Q60-POS\nno real-post zero mask",
+          700,
+          205,
+          275,
+          105,
+          "#e4f1e7"
+        ],
+        [
+          "risk",
+          "Four-slot weighted training\nsource post: 1/3\nCORAL: 0.3; generated: 1/30\ntarget C post: 1/3",
+          1045,
+          105,
+          255,
+          170,
+          "#e4f1e7"
+        ],
+        [
+          "barrier",
+          "All models sealed before H post; all predictions sealed before scoring labels",
+          330,
+          355,
+          970,
+          55,
+          "#fff3d8"
+        ],
+        [
+          "H",
+          "Held-out H post only\n24 visits / role\nno H pre",
+          20,
+          465,
+          230,
+          100,
+          "#e7eff9"
+        ],
+        [
+          "rep",
+          "Post numeric summary\n167 dimensions\nno IP / port / SNI / identity",
+          330,
+          465,
+          300,
+          100,
+          "#e7eff9"
+        ],
+        [
+          "scale",
+          "Frozen training scale\nno test restandardization",
+          700,
+          465,
+          275,
+          100,
+          "#e4f1e7"
+        ],
+        [
+          "classify",
+          "Frozen linear classifier\nsix-class probabilities\nno inference-time generator",
+          1045,
+          465,
+          255,
+          100,
+          "#e4f1e7"
+        ]
+      ],
+      "edges": [
+        [
+          "C",
+          "kernel",
+          false
+        ],
+        [
+          "source",
+          "sample",
+          false
+        ],
+        [
+          "kernel",
+          "sample",
+          false
+        ],
+        [
+          "sample",
+          "summary",
+          false
+        ],
+        [
+          "summary",
+          "risk",
+          false
+        ],
+        [
+          "H",
+          "rep",
+          false
+        ],
+        [
+          "rep",
+          "scale",
+          false
+        ],
+        [
+          "scale",
+          "classify",
+          false
+        ]
+      ],
+      "custom": [
+        [
+          [
+            1300,
+            275
+          ],
+          [
+            1300,
+            350
+          ],
+          true
+        ],
+        [
+          [
+            1173,
+            410
+          ],
+          [
+            1173,
+            465
+          ],
+          true
+        ]
+      ]
+    }
+  },
+  "script_sha256": "7176ab43e2fcac8197c7ea032de011ebef3754f7499c9e248370cc049a6d76d3"
+}

@@ -1,0 +1,71 @@
+\section{Feasible-Domain Probabilistic Drift Modeling}
+\label{sec:drift}
+\subsection{A Necessary Integer-Summary Domain}
+For each direction, the model maintains
+\begin{align}
+ 0&\leq R_{U,d}\leq E_d\leq U_d\leq W_d,\nonumber\\
+ E_d&\leq P_d\leq W_d,\qquad R_{U,d}\leq R_{P,d}\leq P_d.
+ \label{eq:feasible}
+\end{align}
+Zero unique runs, events, and unique bytes are linked; zero packet runs, payload packets, and observed bytes are likewise linked. Each nonempty connection has at least one run and a directional run-count difference of at most one, separately for the packet and new-byte sequences. These are necessary observational relations, not a complete protocol grammar.
+
+Let $N_U=R_{U,\uparrow}+R_{U,\downarrow}$ and $D_U=R_{U,\uparrow}-R_{U,\downarrow}$, and define $D_P$ analogously. Given $R_U,D_P$, the minimum packet-run total is the smallest integer with the parity of $D_P$ not below
+\begin{equation}
+ \max\{1,\,2R_{U,\uparrow}-D_P,\,2R_{U,\downarrow}+D_P\}.
+\end{equation}
+Call it $N_{\min}$. The nonnegative packet-run pair surplus is $k=(N_P-N_{\min})/2$. Define directional slacks
+\begin{align}
+ g_d&=E_d-R_{U,d},&h_d&=U_d-E_d,\nonumber\\
+ p_d&=P_d-\max(E_d,R_{P,d}),&w_d&=W_d-\max(U_d,P_d).
+\end{align}
+The 12 encoded coordinates, in implementation order, are
+\begin{equation}
+ z=\left[\begin{array}{c}
+ \log(N_U+.5),\ \operatorname{asinh}D_U,\\
+ \log(g_\uparrow+.5),\log(g_\downarrow+.5),\\
+ \log(h_\uparrow+.5),\log(h_\downarrow+.5),\\
+ D_P,\ \log(k+.5),\\
+ \log(p_\uparrow+.5),\log(p_\downarrow+.5),\\
+ \log(w_\uparrow+.5),\log(w_\downarrow+.5)
+ \end{array}\right]^{\!\top}.
+ \label{eq:codec}
+\end{equation}
+
+Decoding floors the exponentiated count coordinates, enforces $N_U\geq1$, projects $D_U$ to the legal $\{-1,0,1\}$ parity lattice, and rounds/bounds $D_P$ to $\{-1,0,1\}$. It reconstructs $R_U$, then $E$ and $U$ from their slacks; $N_P=N_{\min}+2k$ yields $R_P$, followed by $P$ and $W$. Zero-direction rules are applied during reconstruction. The supplement gives exact operations, including bounds rather than a claim of unrestricted inverse decoding.
+
+The native encode--decode round-trip check passes on all 23,566 qualified pairs' registered atomic observations. This validates the tested integer summaries; it does not establish that an arbitrary decoded sample corresponds to a realizable TCP trace. Counts above the registered representable range or exponential overflow cause failure. No fabricated packets or synthetic PCAPs are produced.
+
+\subsection{A Context-Conditioned Center}
+For a pre connection $a_i$, construct $q_i$ from ten log-statistics and three pre-only visit contexts: $\log(1+F)$, $\log(1+\sum_i U_i)$, and the down-direction zero-unique-byte fraction. We standardize these 13 inputs using allowed calibration data and append an intercept. Let $s_z$ be per-coordinate scales computed from the training pre encodings. A weighted Ridge center fits the standardized change
+\begin{equation}
+ B^*=\arg\min_B\sum_i\omega_i
+ \left\|\widetilde q_i B-\frac{z(b_i)-z(a_i)}{s_z}\right\|_2^2
+ +\|B_{\mathrm{nonbias}}\|_F^2,
+ \label{eq:center}
+\end{equation}
+where $\omega_{c,r,i}=1/(|C_{\rm contents}|\,4F_{c,r})$. For a full formal role, $|C_{\rm contents}|=16$; LOCO fits have their own content counts and independently fitted scales. The intercept is unpenalized. The design has 14 columns and 12 outputs, or 168 stored coefficients. Its latent prediction is $\widehat z_i=z(a_i)+s_z\odot(\widetilde q_iB^*)$.
+
+The P center uses corresponding post targets. The G center has access to the same two sides' values grouped by content but only a content-balanced post center as the target for each pre row. Cross-side visit and connection identities are not restored by sorting or by inherited pair order. G is a materially stronger control than withholding the post resource altogether.
+
+\subsection{Local LOCO Residual Clouds}
+To estimate P residuals, withhold one allowed calibration content, fit on the other contents, and store the entire encoded vector $z(b_i)-\widehat z_{-c}(a_i)$. G instead forms the registered independent product of side-local visits and connections within content. Each query's pre context selects eight nearby donor contents. The local empirical mean is subtracted analytically; residuals are then added in the original encoding units, not in an unrelated standardized feature space:
+\begin{equation}
+ \widehat b_{i,m}=\operatorname{Decode}
+ (\widehat z_i+\epsilon_{i,m}),\quad m=1,\ldots,8.
+\end{equation}
+The V variant shares donor content and visit layer across query connections within a generated visit, while connection indices may vary. I samples each connection independently. SHUF preserves each connection's finite P-V residual set but changes cross-connection synchronization. A finite eight-view mean need not be exactly zero; nonlinear integer decoding also means that mean decoded observations need not equal the decoded center.
+
+The sampler retains the query's connection membership; it does not predict a new connection-count process or prove support coverage for unseen activities. Its distribution is an empirical conditional kernel under the measured deployment, not a uniquely identified protocol noise law or exact likelihood of raw traffic.
+
+\subsection{Symmetric Small-Mass Co-Training}
+Four weighted slots enter the classifier: real source post (mass $1/3$), source CORAL views ($0.3$), mapped source pre ($1/30$), and real target-$C$ post ($1/3$). The mapped slot replaces $\beta=.1$ of the original CORAL slot; it is not 10\% of total training mass. Generated views share their parent's mass rather than creating eight times its weight. All six source labels are eligible for the mapped slot, and the complete scheme gives each class total mass $1/6$.
+
+The intuition behind symmetric allocation is that applying the same imperfect transformation to only $U$ can create a generator-related cue aligned with the C/U division. Applying it to all source classes may reduce that particular asymmetry. This is not a theorem that common-mode error cancels at every learned decision boundary. The asymmetric and $2\times2$ experiments test consequences of the policy; their results and uncertainty are reported separately.
+
+The standardized 167-vector is classified with six logits $Wx+b$ by minimizing
+\begin{equation}
+ \sum_i w_i\operatorname{CE}(Wx_i+b,y_i)
+ +.0005(1+t)\|W\|_F^2.
+ \label{eq:lr}
+\end{equation}
+Bias is unpenalized, and the already normalized weighted sum is not divided by row count. The CC1 formal runs inherit each role's frozen PQ2 POS-S regularization choice rather than choosing $t$ on $H$. TRC1 fixes $t=4$. The distinction prevents a cross-experiment change in regularization policy from being mislabeled as a pure delta effect.

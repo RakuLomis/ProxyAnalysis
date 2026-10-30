@@ -1,0 +1,116 @@
+\section{Evaluation}
+\label{sec:evaluation}
+\subsection{Implementation and Numerical Acceptance}
+Experiments use an RTX 4060 Ti with approximately 16\,GiB memory, Python 3.12.8, PyTorch 2.5.1, and CUDA 12.4. The 167-dimensional readout stores 1,008 coefficients and biases. CUDA float64 fitting uses the registered reversible preconditioning and LBFGS phase of up to 1,024 updates, followed when necessary by up to 32 Newton corrections. The overall numerical policy permits 4,000 iterations and 20,000 function evaluations. Acceptance requires the original-coordinate maximum gradient to be at most $10^{-5}$ and independent objective/gradient replay error at most $10^{-10}$. Removing the common softmax bias freedom does not add bias regularization. Engineering changes to recovery, metadata certification, and finalization are not scientific method changes.
+
+Input scaling uses only current legal real source-post and target-$C$ training values. A standard deviation at or below $10^{-12}$ is replaced by one. CORAL~\cite{coral} uses its frozen training scope and covariance ridge of one. The model--prediction--label barriers are implemented in the experiment interface and provenance records, not claimed as an operating-system security boundary. Older audit gaps remain declared; a later seal cannot reconstruct an unrecorded historical access sequence.
+
+\subsection{Dataset, Task, and Independence Unit}
+The main Extend cohort contains four observed TCP deployments, six activities, five global contents per activity, and four repeats per content/deployment: 480 visits in all. Its 23,566 common qualified exclusive-TCP pairs comprise 5,608 SS, 5,957 VLESS, 5,919 Trojan, and 6,082 VMess pairs. Labels are Bing search, MDN document viewing, GitHub repository viewing, Wikipedia article viewing, YouTube search, and YouTube playback. Three masks withhold (GitHub, YouTube search), (Bing, Wikipedia), or (MDN, YouTube playback) as $U$.
+
+Every role predicts all six classes, including when only four target activities are calibrated. Pool five content folds inside each deployment--mask cell before computing its complete $6\times6$ confusion matrix. The formal endpoint is
+\begin{equation}
+ F1_U=\frac1{12}\sum_{p,g}\frac12\sum_{k\in U_g}
+ \frac{2TP_{p,g,k}}{2TP_{p,g,k}+FP_{p,g,k}+FN_{p,g,k}}.
+\end{equation}
+Predictions from $C$ into $U$ contribute false positives. F1$_C$ and six-class macro-F1 use the corresponding class subsets of the same full matrices. CE is in nats; Brier sums all six squared class-probability errors, without dividing by six. We report CE/Brier on $U$ where labeled as such, and on all rows where explicitly specified.
+
+Each method has 1,440 role-context predictions, but only 480 distinct visits and 30 contents. The shared 10,000-draw bootstrap resamples five contents within each activity and propagates the same multiplicities across methods, deployments, and masks. Original comparison families are preserved: four for PQ1/PQ2, six for CC1/TRC1, and five for CMA1. Their individual confidence levels are respectively 98.75\%, 99.1667\%, and 99\%, targeting nominal 95\% family coverage. Intervals condition on frozen fitted models. They exclude retraining uncertainty and do not repair retrospective selection across a repeatedly analyzed cohort~\cite{cawley}.
+
+\subsection{Overall Performance Across Historical Stages}
+\begin{table}[t]
+\centering\caption{Historical stages on the common main task. F1 is percent; CE and BS here are \emph{all-row} metrics. These are not new incremental significance tests.}\label{tab:evolution}
+\resizebox{\columnwidth}{!}{\input{tables/evolution}}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{stage-summary.pdf}
+\caption{Stage-wise point estimates on the same historical cohort. Changes involve representation, generator, and sometimes selection policy; the full increase is not attributable to a single factor. TRC1 M-P is descriptive rather than a replacement primary candidate.}\label{fig:evolution}
+\end{figure}
+
+Table~\ref{tab:evolution} places the main configurations in context. H96-S attains 77.27\% F1$_U$ and H96-P-small 79.69\%. The latter's registered improvement over S is 2.42 percentage points (pp), interval [0.57,5.27], but its paired-versus-group comparison is inconclusive. PQ1's Q131-P-small reaches 84.16\% and has positive registered intervals against its same-representation S, RawPre, and group controls. Its interval against the historical H96-P-small still includes zero.
+
+PQ2 Z167-POS-P-small reaches 85.24\% with a positive registered difference of 5.55\,pp against H96-P-small, interval [2.29,8.66]. This is a combined representation-and-feasible-center change: H96-P-small uses an older affine view, so the comparison does not isolate positive-support extraction or exact pairing. The three PQ2 comparisons against its same-representation S, RawPre, and group controls remain inconclusive. The representation contributes useful evidence without requiring every paired-learning contrast to be positive.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{pq2-primary-intervals.pdf}
+\caption{PQ2's four registered comparisons and original 98.75\% intervals. Only the comparison against the historical H96 paired baseline excludes zero.}\label{fig:pq2ci}
+\end{figure}
+
+\subsection{Representation Ablations and Known Probability Tails}
+\begin{table}[t]
+\centering\caption{Representation-stage results. CE and BS aggregate all H rows, not just $U$. Rows span related historical experiments.}\label{tab:representation}
+\resizebox{\columnwidth}{!}{\input{tables/representation}}
+\end{table}
+Adding totals to H96 yields H107-S with F1$_U$ 81.35\%, versus 77.27\% for H96-S. Its all-row CE of approximately .492 is not a $U$-only CE. The equal-weight and payload-weighted alternatives provide an additional controlled motivation for retaining equal positive quantiles. Nevertheless, ALL-S and ALL-RawPre are competitive; the data do not establish that POS must outperform every unconditional representation. The two Bing cases show reduced severe true-class loss, not universal correction. Fixed physical bins, positive quantiles, and totals are therefore retained as complementary candidates, not declared indispensable information channels by theorem.
+
+\subsection{Common-Truth Recovery Versus Classification}
+\begin{table}[t]
+\centering\caption{PQ2 C-only common-truth LOCO recovery. Totals are in log coordinates; histogram L1 sums ten blocks. Lower is better.}\label{tab:recovery}
+\input{tables/common-truth}
+\end{table}
+The 60-role, 16-content, P/G recovery design comprises 1,920 Ridge fits, each holding a calibration content out from its center. The two relationships use the same real post target and matching query membership. Table~\ref{tab:recovery} shows substantial gains on several summary endpoints. In contrast, standardized encoded MSE changes only from about 34.731 to 34.346. Strong recovery of marginal properties cannot be substituted for the real-post business endpoint or treated as a causal mediation result.
+
+\subsection{Conditional Residuals and Access-Level Dependence}
+\begin{table}[t]
+\centering\caption{CC1 matched-representation controls. F1 is percent; probability metrics are evaluated on $U$.}\label{tab:cc1}
+\resizebox{\columnwidth}{!}{\input{tables/cc1-overall}}
+\end{table}
+CC1 adds pre visit context to the center and local residual pool. P-C is the decoded center, P-I independently samples connection residual vectors, and P-V shares the donor layer within a visit. G variants use the anonymous product control; P-SHUF keeps per-connection sampled vectors while changing their cross-connection combination. The real data, labels, small mass, eight-view budget for random variants, and formal-role scales/regularization are matched.
+
+P-V, the registered main candidate, attains 85.8950\% F1$_U$, 88.7361\% F1$_C$, and 87.7890\% six-class F1. Its CE$_U$ is .557460. All six original CC1 intervals include zero: against same-representation S, the point gain is 1.7387\,pp with interval [$-.1062$,3.8273]; against G-V it is 1.3670\,pp [$-.6266$,3.7243]. P-V versus SHUF is $-.0130$\,pp [$-.5408$,.6780]. Thus neither an extra same-representation classification benefit nor the necessity of the shared donor synchronization is established. These controls remain valuable even though the best-looking point estimates are close.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{cc1-primary-intervals.pdf}
+\caption{CC1's six registered comparisons with original 99.1667\% intervals. All include zero. This is uncertainty about extra benefit, not statistical equivalence.}\label{fig:cc1ci}
+\end{figure}
+
+\subsection{Deployment and Business Heterogeneity}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{cc1-deployment-comparison.pdf}
+\caption{Deployment-specific F1$_U$ under CC1 and matched controls. These are observed configurations, not isolated causal interventions on the protocol.}\label{fig:deployment}
+\end{figure}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{business-comparison.pdf}
+\caption{Business-specific F1 when the business belongs to $U$, equally averaged over deployments. CC1 L-P denotes P-V. Latest M-P/R-P values are retained as descriptive context, not selected as a new best method.}\label{fig:business}
+\end{figure*}
+
+P-V's F1$_U$ is 81.14\% on SS, 83.92\% on VLESS, 91.92\% on Trojan, and 86.61\% on VMess. SS is weakest in the main controls; P-V is above S's 74.78\% and G-V's 74.28\% there. VLESS does not follow the same ordering. The design observes complete deployment differences, so it cannot identify AEAD chunking or one encapsulation option as the unique cause.
+
+Business behavior is likewise heterogeneous. The later TRC1 R-P changes relative to L-P include about $+1.21$\,pp on YouTube search but $-2.15$\,pp on playback, and $-1.74$\,pp on Wikipedia. Inside SS, the search gain accompanies a playback loss of approximately 8.60\,pp. Each deployment/business has only five contents and 20 visits; these subgroups are descriptive rather than new multiplicity-adjusted conclusions. High aggregate F1 does not eliminate same-domain activity confusions.
+
+\subsection{Allocation Policy: Symmetry, Dose, and Generator Cues}
+The historical H96 allocation experiment compares P-small (79.69\%), symmetric P-SYM25 (80.00\%), U-only P-U50 (77.80\%), and full replacement (67.80\%). P-U50 and P-SYM25 have equal mapped mass $1/12$, while P-small uses $1/30$. U50 is below small by 1.90\,pp, interval [$-3.41$,$-.43$], and below SYM25 by 2.21\,pp [$-3.88$,$-.61$]. This establishes a harmful policy contrast in that experiment, not a universal optimal injection ratio.
+
+A subsequent fixed $2\times2$ separates adding C views and changing U dose. Its four registered conditional-contrast intervals all include zero. The views are nevertheless revealing: U-only training has low generated-U CE (.127), while the unused generated-C diagnostic CE is 1.506; 12 of its 15 new U errors relative to small flow into C. These records are compatible with a generator-cue mismatch, but do not independently prove common-mode cancellation or a complete causal mechanism. The supplement preserves the factorial intervals.
+
+\subsection{Alternative Instantiations and Their Observed Limits}
+An inverse post-to-pre branch was tested in Full NER1. F-P-FUSE reaches 77.97\% F1$_U$ and exceeds its group counterpart by 2.44\,pp [0.88,4.59], yet falls below P-small by 1.73\,pp [$-2.90$,$-.72$]. Its pure inverse branch is 57.28\%. Raw training recovery and classifier-standardized recovery need not agree; a recorded training-path standardized squared error rises from 67.05 to 820.39, about 12.24 times, not a hundredfold change or an H-pre reconstruction measurement.
+
+JAT1 jointly updates a small associated branch and full classifier (2,318 parameters) and obtains 76.22\%, below P-small by 3.47\,pp [$-5.20$,$-1.62$]. Training gradient conflict and base-weight movement are diagnostics, not isolated causes. OR1, which constrains residual output geometry, shows a 3.13\,pp loss only in a 12-task source-internal probe; it did not evaluate actual H/U. These findings justify retaining the simpler frozen candidate, but do not rule out all neural, inverse, or inference-time association models.
+
+\subsection{Mean Alignment and Risk Feedback Are Not the Same Objective}
+CMA1 calibrates generated-versus-real discrepancies using content-out target C. Its P-Align reaches 86.1254\% F1$_U$. A five-comparison family establishes a 1.9690\,pp gain over same-representation S, with original 99\% interval [.0456,3.8813]. Differences against L-P and group-alignment controls are inconclusive. This positive result belongs to the alignment variant; it cannot be attributed to the unaligned CC1 sampler.
+
+TRC1 then freezes the kernel and searches 25 perturbations: zero and $\pm.125$ in each of 12 standardized encoded directions. Mean selection uses a frozen zero-candidate classifier's centered five-dimensional decision-score mismatch; Risk selection fully fits each candidate and uses content-out C real-post six-class CE. Both divide their content-aggregated criterion by its zero value and add $\|\delta\|^2/12$, with fixed tie rules. Four C folds exclude held contents from source training as well. The latter is supervised selection on calibrated activities, not target-U supervision.
+
+Full-RR2 completes 576 fold--relation units, 14,400 candidate fits/replays, 72 role selections (12 source-internal plus 60 formal), and 432 final logical new endpoints. Of these computations, 13,014 are new accepted LR fits and 1,694 are compatible historical candidate replays; aliases are not counted as independent fits. Seals and final independent readback pass. The source-internal query has only 96 distinct visits to six contents and remains separate from full H evaluation.
+
+R-P lowers its selected held-C CE in 60/60 formal roles, averaging 4.96\% relative improvement. Its decision-score mean mismatch instead worsens by 22.39\% at the median and 97.71\% on average. These are role-relative criterion ratios, not a raw feature-MSE ratio; selection on Q makes the Q improvement non-independent evidence. R-P reaches 85.6177\% F1$_U$ on H, while descriptive M-P reaches 86.1654\%. All six R-P primary intervals include zero. In particular, R-P minus L-P is $-.2773$\,pp [$-1.3108$,.9154], and minus M-P is $-.5477$\,pp [$-1.5357$,.4598]. We cannot promote M-P to a confirmatory winner after seeing H.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{trc1-primary-intervals.pdf}
+\caption{TRC1 Full-RR2 registered R-P comparisons. Lower calibration risk does not establish extra H-U classification benefit. The original six-comparison family is kept separate from earlier experiments.}\label{fig:trc1}
+\end{figure}
+
+\subsection{Errors, Probability Quality, and C Cost}
+Relative to L-P, R-P repairs three U-context errors and adds seven, but repairs eight C-context errors while adding three. CE$_U$ improves slightly (.557460 to .555614), whereas Brier$_U$ worsens (.273992 to .275634). Such disagreement is possible because argmax F1, logarithmic loss, and squared-probability error weight behavior differently. Relative to M-P, its U errors repair once and increase seven times. These are matched descriptive counts, not extra independent trials.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{trc1-confusion.pdf}
+\caption{R-P pooled descriptive confusion. The 1,440 contexts arise from 480 visits under three masks. Formal F1$_U$ is computed within deployment--mask cells, not from this pooled picture.}\label{fig:confusion}
+\end{figure}
+
+The practical C-cost criterion allows at most one overall pp and two pp per deployment relative to the registered post reference. R-P passes this point-estimate screen; passing is neither a statistical noninferiority result nor evidence of U improvement. Its final \emph{training} C F1 is approximately 99.91\%, while H-C is 88.90\%. Training-C fit, content-out C selection, and H-C generalization are three different quantities.
+
+\subsection{What the Evaluation Establishes}
+The experiments support content-out predictability, a useful representation-and-feasible-center improvement over the historical histogram pipeline, and a competitive conditional sampler. They also establish a limited positive alignment-versus-post contrast. They do not establish universal exact-identity benefit, necessity of donor synchronization, optimality of mean selection, or the claim that optimizing C risk necessarily helps missing target activities. No new training, test-time selection, bootstrap family, or favorable-case filter is introduced in preparing this manuscript.

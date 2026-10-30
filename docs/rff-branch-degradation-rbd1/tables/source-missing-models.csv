@@ -1,0 +1,601 @@
+role_id,material,scope,status,reason
+main/f0/shadowsocks/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/shadowsocks/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/shadowsocks/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/shadowsocks/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/shadowsocks/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/shadowsocks/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/shadowsocks/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vless/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vless/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vless/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vless/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vless/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vless/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vless/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/trojan/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/trojan/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/trojan/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/trojan/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/trojan/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/trojan/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/trojan/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vmess/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vmess/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vmess/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vmess/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vmess/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f0/vmess/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f0/vmess/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/shadowsocks/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/shadowsocks/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/shadowsocks/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/shadowsocks/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/shadowsocks/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/shadowsocks/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/shadowsocks/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vless/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vless/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vless/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vless/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vless/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vless/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vless/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/trojan/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/trojan/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/trojan/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/trojan/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/trojan/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/trojan/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/trojan/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vmess/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vmess/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vmess/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vmess/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vmess/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f1/vmess/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f1/vmess/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/shadowsocks/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/shadowsocks/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/shadowsocks/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/shadowsocks/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/shadowsocks/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/shadowsocks/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/shadowsocks/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vless/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vless/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vless/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vless/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vless/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vless/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vless/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/trojan/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/trojan/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/trojan/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/trojan/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/trojan/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/trojan/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/trojan/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vmess/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vmess/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vmess/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vmess/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vmess/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f2/vmess/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f2/vmess/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/shadowsocks/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/shadowsocks/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/shadowsocks/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/shadowsocks/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/shadowsocks/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/shadowsocks/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/shadowsocks/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vless/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vless/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vless/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vless/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vless/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vless/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vless/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/trojan/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/trojan/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/trojan/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/trojan/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/trojan/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/trojan/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/trojan/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vmess/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vmess/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vmess/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vmess/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vmess/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f3/vmess/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f3/vmess/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/shadowsocks/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/shadowsocks/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/shadowsocks/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/shadowsocks/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/shadowsocks/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/shadowsocks/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/shadowsocks/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vless/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vless/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vless/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vless/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vless/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vless/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vless/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/trojan/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/trojan/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/trojan/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/trojan/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/trojan/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/trojan/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/trojan/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vmess/G0/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G0/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vmess/G0/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vmess/G1/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G1/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vmess/G1/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vmess/G2/outer,P-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,P-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,P-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,R-NONE,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,R-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,R-MARG,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,R-LIN-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,R-GT-ID,source-query-four-corner,NA_not_produced,No same-scope source LR; generated source classifiers were not produced
+main/f4/vmess/G2/outer,RR,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced
+main/f4/vmess/G2/outer,S,source-query-four-corner,NA_not_produced,Source RR/S RFF exist but corresponding source LR was not produced

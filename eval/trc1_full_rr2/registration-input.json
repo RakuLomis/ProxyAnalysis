@@ -1,0 +1,63 @@
+{
+  "output_relative": "outputs/task-risk-consistency-control-20261023/full-rr2-01",
+  "budget": {
+    "prior_seconds": 8716,
+    "cap_seconds": 54000,
+    "estimate_gate_seconds": 43200,
+    "anchor_perf": 315013.0372682,
+    "preparation_allowance_seconds": 10
+  },
+  "budget_interpretation": "Conservative execution within user15h allowance: hard15h, forecast12h. No18.75h allowance used.",
+  "previous_budget_seal_sha256": "f5ff8854a829b858e501af255d350dfb2d63f43c2a0d8906f656651a9f629821",
+  "source_files": {
+    "adapter": {
+      "path": "eval/trc1_full_rr2/adapter.py",
+      "sha256": "362ee8c60153e3361d83eaed16812b0774f2efca75d1573cdf5b2d72a52f33ee"
+    },
+    "boot": {
+      "path": "eval/trc1_full_rr2/boot.py",
+      "sha256": "81ffa8d95b757c4a0f21b855b4eace24e85209454b085a6d6dea0a2db0ae4c1e"
+    },
+    "prepare": {
+      "path": "eval/trc1_full_rr2/prepare.py",
+      "sha256": "8b83e3d2431e8936f916f93137d8b94cdb1a279844347599b899a92e9dce0b40"
+    },
+    "readback": {
+      "path": "eval/trc1_full_rr2/readback.py",
+      "sha256": "59751729970480dcd5b1a01d9865ad8b91753919289825af2320a3e30446ee5f"
+    },
+    "restore": {
+      "path": "eval/trc1_full_rr2/restore.py",
+      "sha256": "1cd8b3f7da3f2877bde89b5e8393f32ca5fdd9fc6a45b233eb324005a77f073a"
+    },
+    "supervise": {
+      "path": "eval/trc1_full_rr2/supervise.py",
+      "sha256": "01c42ea278e82136ec293006fa92b2fe8dff32b0529240c8ae294ea1bb4c5e8a"
+    },
+    "worker": {
+      "path": "eval/trc1_full_rr2/worker.py",
+      "sha256": "648673aeb5975e5aa797113c6ab7dcafd2b6131638a7f651fcad6b03ca475aaa"
+    },
+    "control_io": {
+      "path": "eval/task_risk_consistency_control_full_rr1_fr1/control_io.py",
+      "sha256": "3064414ea11cd0c9353c9be64b5494d613b32d2a1137b6ca1e795fed98ab86ea"
+    },
+    "path_authority": {
+      "path": "eval/trc1_history_qualification/path_authority.py",
+      "sha256": "26974a91b933529d5065242abe8e0a36c4274fd6f109836fae197ee1e588d3f9"
+    }
+  },
+  "editor_handoffs": {
+    "adapter": "362ee8c60153e3361d83eaed16812b0774f2efca75d1573cdf5b2d72a52f33ee",
+    "boot": "81ffa8d95b757c4a0f21b855b4eace24e85209454b085a6d6dea0a2db0ae4c1e",
+    "prepare": "8b83e3d2431e8936f916f93137d8b94cdb1a279844347599b899a92e9dce0b40",
+    "readback": "59751729970480dcd5b1a01d9865ad8b91753919289825af2320a3e30446ee5f",
+    "restore": "1cd8b3f7da3f2877bde89b5e8393f32ca5fdd9fc6a45b233eb324005a77f073a",
+    "supervise": "01c42ea278e82136ec293006fa92b2fe8dff32b0529240c8ae294ea1bb4c5e8a",
+    "worker": "648673aeb5975e5aa797113c6ab7dcafd2b6131638a7f651fcad6b03ca475aaa",
+    "control_io": "3064414ea11cd0c9353c9be64b5494d613b32d2a1137b6ca1e795fed98ab86ea",
+    "path_authority": "26974a91b933529d5065242abe8e0a36c4274fd6f109836fae197ee1e588d3f9"
+  },
+  "old_stops_preserved": true,
+  "model_loss_permissions_numeric_gates_unchanged": true
+}

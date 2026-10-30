@@ -1,0 +1,90 @@
+\section{Feasible-Domain Probabilistic Drift Modeling}
+\label{sec:drift}
+\subsection{A Necessary Integer-Summary Domain}
+The joint representation provides the coordinates used for classification. To generate additional training views, we first model the connection sets from which those coordinates are derived. This order preserves relationships among counts, bytes, and direction runs that a free regression in the final feature space would overlook. For each direction, the decoder maintains
+\begin{align}
+ 0&\leq R_{U,d}\leq E_d\leq U_d\leq W_d,\nonumber\\
+ E_d&\leq P_d\leq W_d,\qquad R_{U,d}\leq R_{P,d}\leq P_d.
+ \label{eq:feasible}
+\end{align}
+Zero unique runs, events, and unique bytes are linked; zero packet runs, payload packets, and observed bytes are likewise linked. Each nonempty connection has at least one run and a directional run-count difference of at most one, separately for the packet and new-byte sequences. We encode this necessary-summary feasible domain through nonnegative integer slacks.
+
+Let $N_U=R_{U,\updir}+R_{U,\downdir}$ and $D_U=R_{U,\updir}-R_{U,\downdir}$, and define $D_P$ analogously. Given $R_U,D_P$, the minimum packet-run total is the smallest integer with the parity of $D_P$ not below
+\begin{equation}
+ \max\{1,\,2R_{U,\updir}-D_P,\,2R_{U,\downdir}+D_P\}.
+\end{equation}
+Call it $N_{\min}$. The nonnegative packet-run pair surplus is $k=(N_P-N_{\min})/2$. Define directional slacks
+\begin{align}
+ g_d&=E_d-R_{U,d},&h_d&=U_d-E_d,\nonumber\\
+ p_d&=P_d-\max(E_d,R_{P,d}),&w_d&=W_d-\max(U_d,P_d).
+\end{align}
+The 12 encoded coordinates, in implementation order, are
+\begin{equation}
+ z=\left[\begin{array}{c}
+ \log(N_U+0.5),\ \operatorname{asinh}D_U,\\
+ \log(g_{\updir}+0.5),\log(g_{\downdir}+0.5),\\
+ \log(h_{\updir}+0.5),\log(h_{\downdir}+0.5),\\
+ D_P,\ \log(k+0.5),\\
+ \log(p_{\updir}+0.5),\log(p_{\downdir}+0.5),\\
+ \log(w_{\updir}+0.5),\log(w_{\downdir}+0.5)
+ \end{array}\right]^{\!\top}.
+ \label{eq:codec}
+\end{equation}
+
+Decoding floors the exponentiated count coordinates, enforces $N_U\geq1$, projects $D_U$ to its $\{-1,0,1\}$ parity lattice, and rounds/bounds $D_P$ to $\{-1,0,1\}$. It reconstructs $R_U$, then $E$ and $U$ from their slacks; $N_P=N_{\min}+2k$ yields $R_P$, followed by $P$ and $W$. Applying zero-direction rules at each step maintains the coupled domain by construction. Exact integer operations are given in the supplement.
+
+The encode--decode round-trip check passes on the native observations of all 23,566 qualified connection pairs. The model thus starts from a lossless encoding of the measured atomic quantities and generates summaries in the same constrained domain. Exponential overflow or counts beyond the representable range trigger an explicit numerical stop.
+
+\subsection{A Context-Conditioned Center}
+For a pre connection $a_i$, construct $q_i$ from ten log-statistics and three pre-only visit contexts: $\log(1+F)$, $\log(1+\sum_i U_i)$, and the down-direction zero-unique-byte fraction. We standardize these 13 inputs using allowed calibration data and append an intercept. Let $s_z$ be per-coordinate scales computed from the training pre encodings. A weighted Ridge center fits the standardized change
+\begin{equation}
+ B^*=\arg\min_B\sum_i\omega_i
+ \left\|\widetilde q_i B-\frac{z(b_i)-z(a_i)}{s_z}\right\|_2^2
+ +\|B_{\mathrm{nonbias}}\|_F^2,
+ \label{eq:center}
+\end{equation}
+where $\omega_{c,r,i}=1/(|C_{\rm contents}|\,4F_{c,r})$. For a full formal role, $|C_{\rm contents}|=16$; LOCO fits have their own content counts and independently fitted scales. The intercept is unpenalized. The design has 14 columns and 12 outputs, or 168 stored coefficients. Its latent prediction is $\widehat z_i=z(a_i)+s_z\odot(\widetilde q_iB^*)$.
+
+The paired center uses the corresponding post target for each pre connection. The anonymous-group center uses the same two-sided data grouped by content, assigning a content-balanced post center to each pre row. This control preserves data resources while removing the cross-side visit and connection identities whose value we wish to measure.
+
+\subsection{Local LOCO Residual Clouds}
+To estimate P residuals, withhold one allowed calibration content, fit on the other contents, and store the entire encoded vector $z(b_i)-\widehat z_{-c}(a_i)$. G instead forms the registered independent product of side-local visits and connections within content. Each query's pre context selects eight nearby donor contents. The local empirical mean is subtracted analytically; residuals are then added in the original encoding units, not in an unrelated standardized feature space:
+\begin{equation}
+ \widehat b_{i,m}=\operatorname{Decode}
+ (\widehat z_i+\epsilon_{i,m}),\quad m=1,\ldots,8.
+\end{equation}
+Prob-Pair shares donor content and visit layer across query connections within a generated visit, while connection indices may vary. An independent-residual variant samples each connection separately. A shuffled-residual control preserves every connection's finite residual set while changing their cross-connection synchronization. These comparisons isolate the contribution of visit-level organization from the contribution of the marginal residual cloud.
+
+The sampler keeps the source query's connection membership and recomputes each generated visit's zero support, totals, histograms, and positive quantiles after decoding. Its empirical conditional distribution therefore captures both the learned center and measured residual variation in the target calibration deployment.
+
+\subsection{Symmetric Small-Mass Co-Training}
+The generated visits augment a strong adaptation baseline through four risk slots: real source post (mass $1/3$), source CORAL views ($0.3$), mapped source pre ($1/30$), and real target-$C$ post ($1/3$). The mapped slot replaces $\beta=0.1$ of the original CORAL slot. Eight generated views share their parent's assigned mass. The complete weighted objective gives every class total mass $1/6$, with all six source labels eligible for the mapped slot.
+
+Why apply the transformation to calibration classes as well as missing classes? Consider an additive approximation to the error within a generated view, $\widetilde x_y=x_y+\Delta_{\rm gen}+e_y$. If the shared component $\Delta_{\rm gen}$ occurs on both classes, it cancels from their mean contrast:
+\begin{equation}
+ (\mu_u+\Delta_{\rm gen})-(\mu_c+\Delta_{\rm gen})=\mu_u-\mu_c.
+\end{equation}
+Applying the view only to $U$ instead associates its provenance with the C/U division. This simple case motivates a symmetric replacement fraction across classes: the classifier encounters the generator on both sides of a business decision, while the small overall mass preserves a strong real-post anchor. Section~\ref{sec:evaluation} tests both class coverage and injection dose.
+
+The standardized 167-vector is classified with six logits $Wx+b$ by minimizing
+\begin{equation}
+ \sum_i w_i\operatorname{CE}(Wx_i+b,y_i)
+ +0.0005(1+t)\|W\|_F^2.
+ \label{eq:lr}
+\end{equation}
+Bias is unpenalized, and the weights sum to one before optimization. Prob-Pair and its sampler controls inherit the post baseline's content-disjoint regularization selection: 56 roles use $t=4$ and four use $t=1$. The later drift-selection comparison fixes $t=4$ for every arm. Inference then requires only the frozen scale and six-class linear readout.
+
+\subsection{Score-Mean Alignment}
+The conditional sampler learns statistical change; a final calibration step can emphasize its position in the classification space. Mean-Align uses the six pre-softmax logits of a frozen strong-post teacher $h_S$ to define five relative class scores, $s(x)=Q^\top h_S(x)$, where $Q^\top Q=I_5$ and $QQ^\top=I_6-\mathbf1\mathbf1^\top/6$. For each calibration content, a content-out kernel generates eight views of each pre visit. A shared 12-dimensional standardized latent shift, $z\leftarrow z+s_z\odot\delta$, is then chosen to minimize
+\begin{equation}
+\begin{split}
+ L_{\rm align}(\delta)
+ ={}&\frac1{|C_{\rm contents}|}\sum_c\frac14\sum_{r=1}^4
+ \frac{\|\bar s_{c,r}(\delta)-s(b_{c,r})\|_2^2}{5}\\
+ &+\frac{\|\delta\|_2^2}{12},
+\end{split}
+\label{eq:alignment}
+\end{equation}
+where $\bar s$ averages the eight generated scores. The kernel excludes the queried calibration content; the frozen teacher is trained on the allowed source and C data. Paired alignment uses the corresponding real post score, whereas group-target alignment uses the anonymous same-content score bag.
+
+The finite search makes one coordinate sweep at each step size $0.125$, $0.0625$, $0.03125$, and $0.015625$, using at most 97 objective evaluations and the same sampled residual cloud. The selected shift is applied to final training views, which retain the four-slot weights. This step links target-side correspondence to a task-relevant calibration target while keeping the test interface unchanged.

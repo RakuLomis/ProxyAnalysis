@@ -1,0 +1,27 @@
+\section{Background and Threat Model}
+\label{sec:background}
+\subsection{Protocol Mechanisms Produce Structured Drift}
+Why can the same application visit look different across a proxy boundary? The implementations expose four interacting mechanisms. First, connection initialization inserts protocol requests and control exchanges. Second, encryption and record framing divide application bytes into authenticated units. Third, protocol headers, optional padding, and aggregation alter the amount and organization of transmitted data. Finally, the outer transport segments those bytes and applies its own delivery, congestion-control, and retransmission behavior. Their combined effect depends on connection workload as well as protocol configuration.
+
+The four deployments in our main cohort instantiate these mechanisms differently. Shadowsocks uses AEAD framing and authentication material, with implementation-defined write boundaries. VLESS and Trojan carry their respective request formats over TCP+TLS. VMess adds its request/security framing and, in our deployment, WebSocket and TLS encapsulation. TLS records and TCP packets occupy different layers~\cite{tls13}; a record can span several packets, and one packet can contain multiple records. These mechanisms motivate observing byte volumes, positive-payload packets, unique-byte events, and directional runs separately. The deployment configuration and implementation provenance are documented in the supplement.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.96\textwidth]{proxy-observation.pdf}
+\caption{Paired observation and classification scopes. A controlled training visit links entrance and post-proxy connection measurements. Encapsulation and transport alter their observable structure. Association keys establish training correspondence; inference uses the numeric summary of a delimited post-proxy visit.}
+\label{fig:observation}
+\end{figure*}
+
+\subsection{Connection Primitives and Flow Reversals}
+For each qualified bidirectional TCP connection and direction $d\in\{\updir,\downdir\}$, let $W_d$ be observed positive-payload bytes including repeated transmission contributions, $P_d$ the number of positive-payload packets, $U_d$ the union size of newly observed TCP sequence intervals, and $E_d$ the number of packets contributing positive new bytes. Pure empty-payload control packets do not increment $P_d$. We compute these quantities from captured packet fields and explicit sequence-interval accounting, using the same definitions on both sides.
+
+We also retain $R_{P,d}$, the number of runs in the direction sequence of positive-payload packets, and $R_{U,d}$, the directional runs of positive-new-byte events at zero threshold. A nonempty sequence starts with one run and increments at each direction change. The original packet-based Flow Reversals (FR) count therefore includes the first nonempty run; the separately named unique-byte variant applies the same run construction to new-byte events. The 12 atomic integers are $(W,P,U,E,R_U,R_P)$ in the two directions. Each labeled visit comprises a set of qualified connections, allowing connection-level measurements to support visit-level classification.
+
+\subsection{Threat Model and the C/U/H Task}
+\paragraph{Scenario}
+The analyst classifies activities on a partially calibrated target deployment using a labeled library from other proxy deployments. All six activities are known in the sources. Four target activities form the calibration set $C$; the remaining two form $U$, whose target-deployment training observations are unavailable. The held-out set $H$ contains new contents from all six activities. In each formal role, the three sources provide 288 visits, target $C$ provides 64 visits from 16 contents, and $H$ contains 24 visits to six globally withheld contents.
+
+\paragraph{Capabilities}
+The source library supplies labeled pre and post samples; controlled target-$C$ collection supplies the corresponding cross-side connection pairs used to fit drift. The analyst may fit representations, drift models, scales, and classifiers using these permitted observations. At test time the observer receives only the post-proxy measurements of a delimited visit and its qualified connection scope. Destination addresses, ports, MAC addresses, SNI, URL text, protocol identifiers, and association/content keys are excluded from classifier coordinates.
+
+\paragraph{Assumptions}
+A visit boundary and connection scope are available from the measurement context. All observations of one content---across deployments, repetitions, sides, and internal connections---remain in one global fold. Five folds, four target deployments, and three fixed masked-label pairs yield 60 formal roles. Training models and selection decisions are finalized before $H$-post prediction, and predictions are fixed before label-based scoring. Target-$U$ training values on both sides and $H$-pre remain outside fitting and inference.

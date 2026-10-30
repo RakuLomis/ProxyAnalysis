@@ -1,0 +1,161 @@
+{
+  "schema": "feasible-proxy-drift-paper-publication-v1",
+  "date": "2026-10-23",
+  "training_performed": false,
+  "inference_performed": false,
+  "new_bootstrap_performed": false,
+  "restricted_numeric_reads": false,
+  "manual_visual_review_completed": true,
+  "original_manuscript_preserved": true,
+  "primary_families_reused_without_changes": true,
+  "manuscript_sources": {
+    "main.tex": "43e13acc84f7e2f7d5465a8327234e6a962a0a6cf90ca8cef436e2bf6f0fc65f",
+    "README.md": "9ac6c62e6940ef9ceaf3be135a62b577ac3da8a8c19de72a6087c81c22eb45dc",
+    "references.bib": "9609e7fe58e3528bf85a2ddf05d97a2bfebf237e14a46c3495a38cc8239645d1",
+    "supplement.tex": "c592707e932c928d6ee4c5ba21cbe7ccaca7361df94e4425e427ccab250d116d",
+    "evidence/claim-map.md": "c68e8fd514bdaf006d9bff23d63e6b458899633c7c8fa95121e6d0601e570448",
+    "evidence/diagram-specifications.json": "6f4fe75440130e93e76d58972a78df510e8f7b0df1855bf74b16e1d972c608cf",
+    "evidence/figure-captions.json": "8a53a26ba51e03e308ebdd8b2d4a44df2b43c4a27bde0b4a0ae020e9c2e979c7",
+    "evidence/figure-data.json": "90efedbfa6775428ad55fe3fff199a9fbc4aa5046f63f1790db24d0e3b6d5d7c",
+    "evidence/figure-manifest.json": "a1e1442ed8c8a20bf669e8d0b7c9035cde5c81d2c0749105c2f33c26f2512b96",
+    "review/delivery-status.md": "518978d8be71c61b90d6a38caab9ffbbf300aa256c022e59fd24d2123ed30c79",
+    "review/writing-notes-zh.md": "cdf7594f2821ec74c6539fa43e54d78cb93862d90ef0855d4d63d616664a4e0f",
+    "sections/background.tex": "fa75c23d9d34e859d3ded72861df2ab4d785c699cec347cea5ac0e2bbd0d476d",
+    "sections/discussion.tex": "1af0d99956c7c2761dfae3eb34151cc2fb07b3e8b4dcdd7947e42a4af3e68987",
+    "sections/drift.tex": "c07cf4ef8998a8c53259fceb17740e25600471e98b88b6382b4e64e896d7168d",
+    "sections/evaluation.tex": "7ac32377dceca72d262e0d9cec2d795e925c25936677f580d8b545c6c1f0dc02",
+    "sections/introduction.tex": "c9bbd7f32a0b47da0951b8666fc3bb1a3c26c10e79b8193bc39ad12850378823",
+    "sections/motivation.tex": "464f09a3ebb44b5ba7f9794a4f3aebad6a3a03ee60f28c5c122e5a81170b9dcc",
+    "sections/overview.tex": "7f810fd19008219a17aac5d338f37c5b127dbfd82aced7386b631526503cbb89",
+    "sections/related.tex": "e2e37c4e5d1e3cc458bccfd89d27cd913405d08dcefbe71407bd1d19548be505",
+    "sections/representation.tex": "0a416789dd5e050f7a905ffcefd572237b3bb2b86348019afc1a1be6f664a84d",
+    "tables/cc1-overall.tex": "0fc5c497fed3ce20290606dc8b2255494b26a1e2d1031a57def22c60c3245c71",
+    "tables/cc1-primary.tex": "3b6c17447af977919a2ff02dc0ce62c7e0d50de38566d5a178f47ca4888be367",
+    "tables/common-truth.tex": "62369d2a69b086b6302f4eb819cbef717d03562eed262619a28892108ba2f242",
+    "tables/evolution.tex": "50933a3db523123f779ac0f4f373318ea4b0c5f20e81062c20214e098b13ae89",
+    "tables/pq2-primary.tex": "3300d328f1d3084cab58afbd1326d5952490d918ea100bfa5e1101fd9faa7de6",
+    "tables/representation.tex": "3476e488a2a052194b697cbc705ff908ef96450d05f37f7414ed8617a4feab62",
+    "tables/trc1-overall.tex": "3bea53bba1509650e9c233750d928a3189ce483aa4a654108ebcea0c7a5cff4b",
+    "tables/trc1-primary.tex": "1a5dba308f7abd393e82c1259e51446c1b271dd31f15cf64cef974ed57f10705",
+    "figures/generated/business-comparison.pdf": "ad0e2e11416283d279bc491eefc5d8921051c0be08bb4f0b2f109eca69012251",
+    "figures/generated/business-comparison.png": "9bf7ed629501c377b3003b28b62972df6b72d2e266090bc57074ac2f0c0fce40",
+    "figures/generated/cc1-deployment-comparison.pdf": "ad7a58c6ed6bd1f9114064f4f6b98fc3117bf6aa272cbc668425491cd437cf59",
+    "figures/generated/cc1-deployment-comparison.png": "be8920d2ceac4a071a96e4c0cb4d92c03b64243d2b573f35987b2197fbcf3fdb",
+    "figures/generated/cc1-primary-intervals.pdf": "f7fcc9bdc0df9cd39b88329d00c9550d242da55075ea94e8bb2a0e7cffc83471",
+    "figures/generated/cc1-primary-intervals.png": "99b010cbc30c6d2010b5fb0e5a238984c63e0218348965e07a544021f1165107",
+    "figures/generated/pq2-primary-intervals.pdf": "9d0794382ef62094d5749f19a9352f992275cb450a53da5787911a8c52c3c4ca",
+    "figures/generated/pq2-primary-intervals.png": "bfd5290e2c0e9ebf71f20518943884c5cf251d15465dca01b7faf03bba60a014",
+    "figures/generated/proxy-observation.pdf": "81c14c6a3212ca0d2033db530bf408d49100fda6dbf8ad92d7e022486b370f24",
+    "figures/generated/proxy-observation.png": "16b3161e9eee56a7ce194588a8a015b53f1b2b65d7f8d62d7ba44ea1b519e62d",
+    "figures/generated/stage-summary.pdf": "e8bedb2c693a0a45b63b1d1a179053fe1ce7c1e71367bd730e74ab0a8998141c",
+    "figures/generated/stage-summary.png": "e1b7c09331048bfd28b32fd954fea932233205a39d953247b4131604fd0a4851",
+    "figures/generated/system-framework.pdf": "17628c501e29afb474bb63ea2961ab888b5ee2bf1cec0ab83a472f99094a8ead",
+    "figures/generated/system-framework.png": "3c8694fb00b559c2d1e0aac112650ca6f082a6c683ab155c466b7c45e00373e2",
+    "figures/generated/trc1-confusion.pdf": "9b3cf620064fcc7d44393be1ff867ce86fa9d73bcdb2f3e044103a0043e350a6",
+    "figures/generated/trc1-confusion.png": "830cc1a13c992b22212d0d558507ae9daaa92c29cdabb49dffd2c8054ccdb341",
+    "figures/generated/trc1-primary-intervals.pdf": "6644bbea6b526a1099271f2c1ccb8fe78e471b2e4e2116b7faca76f7a846c61b",
+    "figures/generated/trc1-primary-intervals.png": "99d6883d73f88ad5d4075cb4ac7045564efecda2b6bda4360feabd945512fe1b",
+    "figures/generated/zero-cases.pdf": "35eb0ff3f6710b26f0ec9c244a1f80e3252e3bbf3a00c9afa62e222d477c84f6",
+    "figures/generated/zero-cases.png": "bf5b2cbc2d62987428c574e42733e8dc0ee6c4a8b321bb26dde5db543dd5d3e1",
+    "figures/source/proxy-observation.drawio": "a3dd9ca8455c0e98eb8dd207e1b3f303d6ee2208aaa28adca0b332a4a59a9c53",
+    "figures/source/system-framework.drawio": "34b172380d744c84f1272b4ca4569ef995b9a818fc4d9efb42b03b80c51de6f7"
+  },
+  "code": {
+    "eval/feasible_proxy_drift_paper/build_evidence.py": "479a94bc21ff95b79ba7e805baeba0ccc1a3e167785a6ad1b237e047d4676225",
+    "eval/feasible_proxy_drift_paper/build_paper.ps1": "4c1d77f536db474a92d85b8257c0d9f888cc7e6c6d27d6a9a902e5f6005b2d87",
+    "eval/feasible_proxy_drift_paper/finalize_evidence.py": "8d4206f8d40c467c2a5edab3e6ba0346a66766690fc6cc23521e16aecd32ad96",
+    "eval/feasible_proxy_drift_paper/make_diagrams.py": "7176ab43e2fcac8197c7ea032de011ebef3754f7499c9e248370cc049a6d76d3",
+    "eval/feasible_proxy_drift_paper/render_and_verify.py": "9860a4dd39d3d00eb2e8c680fb0cb3626d31700e44c2ee59bda17baeb9c8fd7f",
+    "eval/feasible_proxy_drift_paper/test_paper.py": "5d7aae54b25cb974163b1bb4808bb20a4ec23842b536cab88c9345e964727dc8"
+  },
+  "scientific_inputs": {
+    "outputs/protocol-quantile-drift-20261019/run-01/scores/pooled.parquet": {
+      "sha256": "7f8cc201aad06149327309ea21c9585ab5f3a6fa7a55ccf71d0c6c73179c4b8a",
+      "bytes": 4911
+    },
+    "outputs/protocol-positive-quantile-drift-20261019/run-01/scores/pooled.parquet": {
+      "sha256": "7818fa3a2308fd808ef7f5a41131f0e747340a37c5ebf12270802e5ebb0f2e8c",
+      "bytes": 5020
+    },
+    "outputs/context-conditional-channel-20261019/run-01/scores/pooled.parquet": {
+      "sha256": "147b8645ca0a463415d5f3d0def7b56605aa72e9e6ed552a6fec7a8200b4688e",
+      "bytes": 11812
+    },
+    "outputs/context-conditional-channel-20261019/run-01/scores/deployments.parquet": {
+      "sha256": "38f444ef332fcef804c2788884e836424f40f7d018a58fc348fbefbbdaece539",
+      "bytes": 17139
+    },
+    "outputs/protocol-positive-quantile-drift-20261019/run-01/scores/primary.json": {
+      "sha256": "ddcabd6b6539b75461d0ead5194ffefea7ee021afdf908d0aa50b2fbc8ae10b8",
+      "bytes": 1197
+    },
+    "outputs/context-conditional-channel-20261019/run-01/scores/primary.json": {
+      "sha256": "9b3105828697b5dcb3d67766636ce6bedddd05368ca15d83c0ac4da2c46b0ce8",
+      "bytes": 2254
+    },
+    "outputs/task-risk-consistency-control-20261023/full-rr2-report-analysis-01/results.json": {
+      "sha256": "e10894180856d7b99aa21d41475f51eb2cce56530c25ef2f73319cf9dd6ec059",
+      "bytes": 1617441
+    },
+    "docs/protocol-positive-quantile-drift/common-truth-loco-report.md": {
+      "sha256": "77e37632bd1d049849a78e00816a787f4728294845ef29ad5e3d4c7aa2fdd866",
+      "bytes": 1128
+    },
+    "outputs/protocol-positive-quantile-drift-20261019/run-01/scores/known-zero-cases.parquet": {
+      "sha256": "bb7e4b8b1ac2a35899a5da653e8e98dc2bed75d6e76d1314190a4a74fe74827d",
+      "bytes": 11161
+    }
+  },
+  "claim_sources": {
+    "docs/c-mean-task-alignment/CMA1-full-experiment-report-20261021.md": "7d6900ee30ffa884ea5811479d6eaf0b6a8cafbc28afb88915f0a26dfe523f02",
+    "docs/context-conditional-channel/complete-report.md": "e075ab86554cc33757dc17c9f92f11cb33591765bf15dc2cb10ad0c5f9873373",
+    "docs/context-conditional-channel/tables/primary.md": "49d82835fcc8a20b1afe8f64c6256bf173ff02fee47f9832ea3a443f1731fc81",
+    "docs/deproxy-moment-game-v1-20261016/full-NER1-complete-results-analysis-20261017.md": "472e2adf39fb591c373387ada20f0ebd4790014dbd50cabb1b8b9a0d32ff6df9",
+    "docs/extend-calibration-20260930/v3-cohort-and-observation.md": "6c3b28ff32949b43ad8bcbf8d060b3e3f7c4f79792879c084d45fe6136aec415",
+    "docs/hy2-window-calibration-0916/summary.md": "1709ca37cdc223198481309a39aeaf29eeec3eaa9b827820278bb3a40d6fa34d",
+    "docs/joint-associated-post-classifier-20261016/complete-report.md": "d7a524d28238cedc8dd54f1615c801223fe43ec3d09f02b652b973b4a468e226",
+    "docs/mihomo-protocol-drift-analysis-20261003.md": "ea57e5447dd2cffecaab3dda082ec7319bc462e194a809c064278b730ef8c339",
+    "docs/output-orthogonal-readout-round1-20261015/complete-report.md": "d8d670a1cf3735f22e2a3834f5a23f56f90389d718000a1e9b1c3d586572ffe0",
+    "docs/p-small-observation-validation/o1-pilot-report-20261010.md": "53dce50fddb2cd05143e621d0be80bbe1fdeb8ddd56e7a34be7eef8ac8370f58",
+    "docs/protocol-positive-quantile-drift/common-truth-loco-report.md": "77e37632bd1d049849a78e00816a787f4728294845ef29ad5e3d4c7aa2fdd866",
+    "docs/protocol-positive-quantile-drift/design-steps-results-report-20261019.md": "684e4415c2eabe4922fa84a24ff5bf3dfe194f4216934b7c0dd25a9616d0d265",
+    "docs/protocol-positive-quantile-drift/tables/known-zero-cases.md": "5f0438acafce132a80e275c0e355b72e6172d69a47c9816d76f2c9e5ba3c2249",
+    "docs/protocol-positive-quantile-drift/tables/primary.md": "f3444e018921a7c9b79bb4b5967e536837a7f4f81bb450ace49b1caa3623f6dd",
+    "docs/protocol-probability-drift/formal-report.md": "1d3f4fe14634c0f252f5e77f976998e57016fa5b7ea206ffa455ae8ffb50d6a7",
+    "docs/protocol-quantile-drift/complete-report.md": "bf1da43bca941fb7931f4e30ac05219e61d0ce11f3756cd0c25d33f0d05e8a88",
+    "docs/role-asymmetric-transfer-v1-20261017/ad1-2x2-01/results-interpretation-20261018.md": "ace7cec476c602ec390e6e709b3892b6a078ce9353e6d38b6edc1137246b4e6d",
+    "docs/role-asymmetric-transfer-v1-20261017/full-nr2/results-analysis-20261018.md": "37f5f6b630541c08598da86417bc6226cf6ba87acf18551ef056aa1d164c0b7f",
+    "docs/task-risk-consistency-control/full-rr2-01/Full-RR2-detailed-experiment-report-20261023.md": "35d43c42bfa3b6e913a6941b1d67d7cf82241ee82919c1f64606ecbb745acf60",
+    "eval/context_conditional_channel/capabilities.py": "0850222e1d49aa7bbf61b031d9e078a3d8c3f1342e0a81277084753edfeb5b98",
+    "eval/context_conditional_channel/center.py": "a78e5bd006106925dd677f2b952e6157f84c455e1ddf4fb4984e4b5306521e77",
+    "eval/context_conditional_channel/learning.py": "99da9ec664d048c3c5527e7fb0495b2e1cdce2e0131698e4a3593e1fa4f47e8e",
+    "eval/context_conditional_channel/representation.py": "6b7f9dc3691dca0641f9a080d8dbd6ee9cbd115df59b5ca7bc04c53e0504fa19",
+    "outputs/mihomo-protocol-audit-20261003/manifest.json": "9078c167f55f543f2655758ed15c4b235991fa2815eaa50819ea6ea9596c38f9"
+  },
+  "pdfs": {
+    "main": {
+      "path": "docs/paper/feasible-proxy-drift-20261023/build/main.pdf",
+      "pages": 12,
+      "words": 8575,
+      "sha256": "70b4cbbbd5bd40f2d17d8b58aec31ce5e98f17acc6ebf71f3db9da3e395950b1",
+      "empty_pages": [],
+      "unresolved_markers": false,
+      "undefined_citation_or_reference": false,
+      "overfull_boxes": [],
+      "underfull_notices": 10,
+      "manual_visual_review_required": true
+    },
+    "supplement": {
+      "path": "docs/paper/feasible-proxy-drift-20261023/build/supplement.pdf",
+      "pages": 3,
+      "words": 1897,
+      "sha256": "cf120bbb4a6030e087066370510afbc9bfaae0089ec261bf735ca18dabc41f74",
+      "empty_pages": [],
+      "unresolved_markers": false,
+      "undefined_citation_or_reference": false,
+      "overfull_boxes": [],
+      "underfull_notices": 10,
+      "manual_visual_review_required": true
+    }
+  }
+}

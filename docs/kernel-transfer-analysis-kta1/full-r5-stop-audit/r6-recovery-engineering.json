@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "counts": {
+    "classifiers_preserved": 1080,
+    "source_statistics_preserved": true,
+    "strict_probes": 60,
+    "C9_kernels": 32,
+    "completed_contents": 48,
+    "completed_heads": 16,
+    "prepared_roles": 5,
+    "remaining_heads": 944,
+    "verified_repeated_probe_wrappers": 24,
+    "new_fits_in_this_recovery": 0,
+    "new_inference": 0,
+    "new_scoring": 0
+  },
+  "scientific_identity": "2771b93ff923a666d53649ea886adc7933d5f77afeef3338ae29677bc4fb7754",
+  "budget_ledger_state": {
+    "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/budget/ledger-state.json",
+    "sha256": "2308b7a24000959b333794e9302d086982819b1c1d2284723312a0f36ccae5d3"
+  },
+  "new_full_heads": 7,
+  "excluded_incomplete_cache": {
+    "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/623742d19a66186b/P/2e73ffd92faa77c6",
+    "missing": "complete.json",
+    "certified_complete_replacement": {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/kernels/623742d19a66186b/P/2e73ffd92faa77c6/complete.json",
+      "sha256": "f4c814dca7505a0e369bed33c2328b80bdaab9346c82f4fcd3f293e8de0533a7"
+    }
+  },
+  "new_tensor_decodes": 0,
+  "seconds": 8.020060600014403
+}

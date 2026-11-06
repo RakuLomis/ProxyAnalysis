@@ -1,0 +1,305 @@
+{
+  "review_completed": true,
+  "experiment": "KSI1",
+  "review_date": "2026-11-04",
+  "readonly_review": true,
+  "scope": "Save previously completed numerical-qualification review; old outputs and decisions retained",
+  "new_training": 0,
+  "new_refinement": 0,
+  "new_inference": 0,
+  "new_finite_difference": 0,
+  "source_dataset_payload_reads": 0,
+  "actual_H_reads": 0,
+  "query_pre_reads": 0,
+  "target_U_training_numeric_reads": 0,
+  "own_reference_parameter_storage_reads": 0,
+  "new_numerical_validation_in_this_save": false,
+  "old_derivative_qualification_rewritten": false,
+  "original_qualification": {
+    "finite_checks": 144,
+    "final_qualified": 0,
+    "pure_FD_error_pass": 120,
+    "coarse_fine_uncertainty_pass": 0,
+    "original_refined_center_stable": 100,
+    "weak_or_unresolved": 123,
+    "FD_error_gate": "abs(FD-implicit_refined) <= 1e-5 + 1e-3*max(abs(FD),abs(implicit_refined))",
+    "uncertainty_gate": "fine_coarse_uncertainty <= allowed_error/4",
+    "weak_definition": "max(abs(FD),abs(implicit_refined)) <= max(4*coarse_fine_uncertainty,1e-12)",
+    "warning": "weak is relative to the coarse-to-fine empirical envelope; not evidence that the true solution derivative is near zero"
+  },
+  "counts_by_step": {
+    "0.01": {
+      "checks": 72,
+      "FD_error_pass": 65,
+      "weak": 64
+    },
+    "0.02": {
+      "checks": 72,
+      "FD_error_pass": 55,
+      "weak": 59
+    }
+  },
+  "counts_by_arm": {
+    "K11P": {
+      "checks": 72,
+      "FD_error_pass": 56,
+      "weak": 60
+    },
+    "K11Pperm": {
+      "checks": 72,
+      "FD_error_pass": 64,
+      "weak": 63
+    }
+  },
+  "counts_by_subset": {
+    "all": {
+      "checks": 48,
+      "FD_error_pass": 41,
+      "weak": 41
+    },
+    "U": {
+      "checks": 48,
+      "FD_error_pass": 36,
+      "weak": 44
+    },
+    "C": {
+      "checks": 48,
+      "FD_error_pass": 43,
+      "weak": 38
+    }
+  },
+  "original_12_center_gradient": {
+    "min": 5.20745906363857e-06,
+    "max": 9.856859381677844e-06,
+    "median": 8.409013055889778e-06
+  },
+  "refined_12_center_gradient": {
+    "min": 1.502866841390782e-15,
+    "max": 6.226734351657409e-13,
+    "median": 7.3663893995074e-14
+  },
+  "refined_all84_gradient": {
+    "min": 2.5884310428554713e-16,
+    "max": 3.1855702971317346e-12,
+    "median": 5.235999459104779e-14
+  },
+  "refined_72_mixed_gradient": {
+    "min": 2.5884310428554713e-16,
+    "max": 3.1855702971317346e-12,
+    "median": 5.235999459104779e-14
+  },
+  "absolute_implicit_refined": {
+    "min": 0.0007990552006907226,
+    "max": 0.34463201993875614,
+    "median": 0.022323955407377326
+  },
+  "absolute_FD_error": {
+    "min": 2.768198065737637e-08,
+    "max": 0.0005677284662985033,
+    "median": 6.535622561202464e-06
+  },
+  "coarse_fine_uncertainty": {
+    "min": 0.001255747341683336,
+    "max": 0.9225459354560095,
+    "median": 0.02923025801392122,
+    "definition": "(3*abs(Q0_coarse-Q0_fine)+4*abs(Qh_coarse-Qh_fine)+abs(Q2h_coarse-Q2h_fine))/(2*h)",
+    "interpretation": "Empirical total coarse-to-fine risk variation; not a certified error bound on the final fine solution"
+  },
+  "uncertainty_divided_by_full_allowed_error": {
+    "min": 24.500930536073227,
+    "max": 45217.22481106289,
+    "median": 768.9744871984338
+  },
+  "two_step_FD_error_ratio": {
+    "pairing": "same role/arm/subset; error(h=.02)/error(h=.01)",
+    "min": 1.9845315195340436,
+    "max": 5.672309702258268,
+    "median": 3.8798301254010767,
+    "interpretation": "Consistent with appreciable second-order truncation; descriptive evidence, not a new error guarantee"
+  },
+  "example": {
+    "role_id": "source/f0/trojan/G1/i1/vmess",
+    "arm": "K11P",
+    "subset": "all",
+    "h": 0.01,
+    "implicit_original": -0.11642969545727155,
+    "implicit_refined": -0.11636982763190024,
+    "FD": -0.11633993808602971,
+    "absolute_FD_error": 2.9889545870520617e-05,
+    "allowed_error": 0.00012636982763190025,
+    "coarse_fine_uncertainty": 0.30497334944952215,
+    "pure_FD_error_pass": true,
+    "uncertainty_pass": false,
+    "center_stable": true,
+    "final_original_status": "weak_or_unresolved",
+    "old_center_gradient": 7.441812272545509e-06,
+    "after_first_center_correction_gradient": 2.8672144346671103e-08,
+    "fine_center_gradient": 4.1275489970349355e-13
+  },
+  "conclusions": [
+    "The original qualification failure remains valid under the registered gates.",
+    "Engineering completion and low refined residuals do not mean local influence was formally qualified.",
+    "Most raw finite-difference discrepancies passed; none passed the registered coarse-to-fine envelope criterion.",
+    "The 123 weak labels do not establish that the underlying derivatives are physically or statistically negligible.",
+    "No thresholds, numerical settings, models, losses, or original results were changed by this review."
+  ],
+  "reference_metadata_descriptors": [
+    {
+      "role_id": "source/f0/trojan/G1/i1/vmess",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/142f71afe758350cf577/references.pt",
+      "sha256": "512aebb362ccfde79186a6f6b4df7359077935e84f86f28e20b0e92c9fa6feef",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/142f71afe758350cf577/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/trojan/G0/i1/vmess",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/1d3094ce08c34cb7b592/references.pt",
+      "sha256": "f167e325424eaaf5ba6bf932f0aa91f3d287dcb0f04a017b0289f0ee5409e27b",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/1d3094ce08c34cb7b592/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/vmess/G2/i1/shadowsocks",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/3b08017bc56f9ce212ef/references.pt",
+      "sha256": "0a05059fb6528de629628b85fb7cc6155a1475b7c300975608d49101a8137270",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/3b08017bc56f9ce212ef/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/vless/G2/i1/trojan",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/494d89659e779c4aef7c/references.pt",
+      "sha256": "565b5e40f47790d0391fe3c3407318dd322d1c026c21d4792d1e0fb63ee67aeb",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/494d89659e779c4aef7c/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/trojan/G2/i1/vmess",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/4a6e25cc8cff221ec80e/references.pt",
+      "sha256": "e80a97092468d8237a81bd01c50e649a5f522a6da81932fe729709aeb0a8227d",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/4a6e25cc8cff221ec80e/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/shadowsocks/G0/i1/vless",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/623742d19a66186b546f/references.pt",
+      "sha256": "da902124aa46f6ae9644dda9aebe7b70a4713383b312e3f0eebe44ec109f9ffe",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/623742d19a66186b546f/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/vmess/G0/i1/shadowsocks",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/644ceb901006041345c1/references.pt",
+      "sha256": "6fedf4adbe91dd6776c9356b2d768e2b546676ed0d7e430afc5f066ca508e7d0",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/644ceb901006041345c1/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/shadowsocks/G2/i1/vless",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/878d511753be54b53952/references.pt",
+      "sha256": "13f939685a689ab11f1aea8c2f5ab733f25bbb910c14587dc024a1a60fb4f112",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/878d511753be54b53952/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/shadowsocks/G1/i1/vless",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/958e1fa3051b3de093bf/references.pt",
+      "sha256": "4e5a487e10f86ffa7a33fb75158cf33a6391b59590561ecb81bfb416a906576a",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/958e1fa3051b3de093bf/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/vmess/G1/i1/shadowsocks",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/9ccf6e37755602984eeb/references.pt",
+      "sha256": "592f1ea3902f2ef1ce47ac19bb09d2695f7aaf576300535c178c691eb3455ac1",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/9ccf6e37755602984eeb/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/vless/G1/i1/trojan",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/a438173492525b327e14/references.pt",
+      "sha256": "900f360888fc425f2f8ed840b201412d352b0fd1c0d3f943b84584fae674b335",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/a438173492525b327e14/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    },
+    {
+      "role_id": "source/f0/vless/G0/i1/trojan",
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/f5fe3b0c790e24fb2093/references.pt",
+      "sha256": "591dc9b772e080f7b74490f69547189e4bbd699fce36242badcdf6ebd561e85d",
+      "descriptor_from_existing_producer_manifest": true,
+      "producer_manifest": "outputs/kernel-signal-interface-ksi1/run-01/roles/f5fe3b0c790e24fb2093/training-response-complete.json",
+      "metadata_member_selector": "*/data.pkl",
+      "ZIP_metadata_parsed_in_prior_readonly_review": true,
+      "tensor_rebuilders_replaced_with_placeholders": true,
+      "storage_members_read": false,
+      "tensor_storage_deserialized": false,
+      "reference_payload_rehashed_in_this_save": false
+    }
+  ],
+  "save_reads_only": "Existing own training-response-complete.json metadata used to list producer descriptors; no ZIP or storage was reread while saving"
+}

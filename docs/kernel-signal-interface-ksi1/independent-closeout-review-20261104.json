@@ -1,0 +1,347 @@
+{
+  "passed": true,
+  "metadata_only": true,
+  "source": [
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/pilot-complete.json",
+      "sha256": "4721f5cf7bf444b4abe6ad317b453bc2d89fce33741d92a56e7c1736a964a61b",
+      "members": 12
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/P1/complete.json",
+      "sha256": "d281afb87e57b2e0a47530406bc04ce08cd67779930acef16cb67a7358aa8ab0",
+      "members": 10
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/training-responses-complete.json",
+      "sha256": "e0fe0d29ac1a266cf9f37a87448879a16cc2fa48023e96b9ea6750c217be72f2",
+      "members": 13
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/623742d19a66186b546f/training-response-complete.json",
+      "sha256": "73c3501b1c11ba2382b294d481d08be9d7241270e108fd136efdbabea92c36d1",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/958e1fa3051b3de093bf/training-response-complete.json",
+      "sha256": "46277732679f9241eba29d9a50c093a2b62362a1c0cff5e11b9db767528fa49b",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/878d511753be54b53952/training-response-complete.json",
+      "sha256": "f37ec75c08eb10f39edc34b540db67798cac6fa4f4a7994b5562b9b02e9b70ba",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/f5fe3b0c790e24fb2093/training-response-complete.json",
+      "sha256": "cb8d88d0bdd75f7def65dcdc717e52ada408eddfcb8fc8df2ac7ef59b169ff09",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/a438173492525b327e14/training-response-complete.json",
+      "sha256": "070db0e8b13bde51484a6892451e29ee9b0ed0c13eb5f457a22abea79592bd69",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/494d89659e779c4aef7c/training-response-complete.json",
+      "sha256": "d42f740a6004ce13e6dff75dfabd9cdc35d790be583e3de72d0027c501b6b5ca",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/1d3094ce08c34cb7b592/training-response-complete.json",
+      "sha256": "f77671d4e7ed117c9373d9b4c4a432ce5c56aca34c81b8ce584bbc6a0ca0a8be",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/142f71afe758350cf577/training-response-complete.json",
+      "sha256": "e3205ecde2996ed6e31197b7d95ef254b26aae192c794dc99080099bf4e0ce49",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/4a6e25cc8cff221ec80e/training-response-complete.json",
+      "sha256": "8517e4672f35254c388d0730015cd7db1167ac73d86c01d08c9f7c0e1b13bd91",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/644ceb901006041345c1/training-response-complete.json",
+      "sha256": "c7efb04b85c29579667f53ef5982b517894e7e718f8b33a6e8f81aa62095a3d9",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/9ccf6e37755602984eeb/training-response-complete.json",
+      "sha256": "bb98d4213ae8be9e4b5afe936494d89eedb54a4096fa20cc39d30fd63650f7ab",
+      "members": 4
+    },
+    {
+      "path": "outputs/kernel-signal-interface-ksi1/run-01/roles/3b08017bc56f9ce212ef/training-response-complete.json",
+      "sha256": "0d8beb399b7dbd905cfd275818fa2aa7ecbe7cafc1d3ddc2a6ddf53a9c55ac1c",
+      "members": 4
+    }
+  ],
+  "source_pilot_execution_passed": true,
+  "fixed_roles": 12,
+  "source_prediction_rows": 864,
+  "comparison_rows": 864,
+  "source_query_diagnoses": 12,
+  "finite_records": 144,
+  "finite_passed": 0,
+  "weak_or_unresolved": 123,
+  "permissions": {
+    "H_reads": 0,
+    "existing_prediction_reads": 1,
+    "material_tensor_reads": 24,
+    "model_tensor_reads": 72,
+    "new_generation": 0,
+    "query_pre_reads": 0,
+    "source_query_post_reads": 12,
+    "target_U_training_numeric_reads": 0,
+    "training_role_reads": 24
+  },
+  "K11_vs_K00_frozen_prediction_summary": [
+    {
+      "candidate": "K11P",
+      "candidate_zero_margin": 0,
+      "events": 288,
+      "gross_CE_damage_sum": 4.029842478473295,
+      "gross_CE_improvement_sum": 10.869835228500843,
+      "margin_improved_without_repair": 22,
+      "mean_delta_Brier": -0.007474097982958434,
+      "mean_delta_CE": -0.02374997482648454,
+      "mean_delta_margin": 0.07102728223253853,
+      "mean_delta_true_probability": 0.003277403408949142,
+      "net_CE_improvement_mean": 0.02374997482648454,
+      "net_CE_improvement_sum": 6.839992750027548,
+      "new_error": 2,
+      "prediction_changed": 6,
+      "reference": "K00P",
+      "reference_zero_margin": 0,
+      "repaired": 4,
+      "subset": "all",
+      "unit": "role-visit-event; descriptive only",
+      "wrong_to_wrong_changed": 0
+    },
+    {
+      "candidate": "K11P",
+      "candidate_zero_margin": 0,
+      "events": 96,
+      "gross_CE_damage_sum": 2.5815016001697693,
+      "gross_CE_improvement_sum": 5.946143337318712,
+      "margin_improved_without_repair": 12,
+      "mean_delta_Brier": -0.012004614540880768,
+      "mean_delta_CE": -0.03504835142863482,
+      "mean_delta_margin": 0.06722732336686778,
+      "mean_delta_true_probability": 0.006575441150489276,
+      "net_CE_improvement_mean": 0.03504835142863482,
+      "net_CE_improvement_sum": 3.3646417371489425,
+      "new_error": 2,
+      "prediction_changed": 4,
+      "reference": "K00P",
+      "reference_zero_margin": 0,
+      "repaired": 2,
+      "subset": "U",
+      "unit": "role-visit-event; descriptive only",
+      "wrong_to_wrong_changed": 0
+    },
+    {
+      "candidate": "K11P",
+      "candidate_zero_margin": 0,
+      "events": 192,
+      "gross_CE_damage_sum": 1.4483408783035254,
+      "gross_CE_improvement_sum": 4.923691891182131,
+      "margin_improved_without_repair": 10,
+      "mean_delta_Brier": -0.005208839703997266,
+      "mean_delta_CE": -0.0181007865254094,
+      "mean_delta_margin": 0.0729272616653739,
+      "mean_delta_true_probability": 0.0016283845381790743,
+      "net_CE_improvement_mean": 0.0181007865254094,
+      "net_CE_improvement_sum": 3.475351012878605,
+      "new_error": 0,
+      "prediction_changed": 2,
+      "reference": "K00P",
+      "reference_zero_margin": 0,
+      "repaired": 2,
+      "subset": "C",
+      "unit": "role-visit-event; descriptive only",
+      "wrong_to_wrong_changed": 0
+    }
+  ],
+  "CE_transition_table": [
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "all",
+      "transition": "correct_to_correct",
+      "events": "249",
+      "gross_CE_improvement_sum": "2.0338214900434632",
+      "gross_CE_damage_sum": "1.9144610128419879",
+      "net_CE_improvement_sum": "0.1193604772014756",
+      "share_of_subset_gross_improvement": "0.18710692915664057",
+      "share_of_subset_gross_damage": "0.4750709297121909",
+      "gross_improvement_denominator": "10.869835228500843",
+      "gross_damage_denominator": "4.029842478473295"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "all",
+      "transition": "wrong_to_wrong",
+      "events": "33",
+      "gross_CE_improvement_sum": "8.151472369098462",
+      "gross_CE_damage_sum": "1.939036804910353",
+      "net_CE_improvement_sum": "6.212435564188108",
+      "share_of_subset_gross_improvement": "0.7499168292565466",
+      "share_of_subset_gross_damage": "0.48116937951504163",
+      "gross_improvement_denominator": "10.869835228500843",
+      "gross_damage_denominator": "4.029842478473295"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "all",
+      "transition": "wrong_to_correct",
+      "events": "4",
+      "gross_CE_improvement_sum": "0.684541369358918",
+      "gross_CE_damage_sum": "0.0",
+      "net_CE_improvement_sum": "0.684541369358918",
+      "share_of_subset_gross_improvement": "0.06297624158681284",
+      "share_of_subset_gross_damage": "0.0",
+      "gross_improvement_denominator": "10.869835228500843",
+      "gross_damage_denominator": "4.029842478473295"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "all",
+      "transition": "correct_to_wrong",
+      "events": "2",
+      "gross_CE_improvement_sum": "0.0",
+      "gross_CE_damage_sum": "0.17634466072095356",
+      "net_CE_improvement_sum": "-0.17634466072095356",
+      "share_of_subset_gross_improvement": "0.0",
+      "share_of_subset_gross_damage": "0.0437596907727673",
+      "gross_improvement_denominator": "10.869835228500843",
+      "gross_damage_denominator": "4.029842478473295"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "U",
+      "transition": "correct_to_correct",
+      "events": "73",
+      "gross_CE_improvement_sum": "1.2495668960650466",
+      "gross_CE_damage_sum": "0.6799324034312673",
+      "net_CE_improvement_sum": "0.5696344926337793",
+      "share_of_subset_gross_improvement": "0.21014745612044267",
+      "share_of_subset_gross_damage": "0.26338639626895927",
+      "gross_improvement_denominator": "5.946143337318712",
+      "gross_damage_denominator": "2.5815016001697693"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "U",
+      "transition": "wrong_to_wrong",
+      "events": "19",
+      "gross_CE_improvement_sum": "4.4916297017043",
+      "gross_CE_damage_sum": "1.7252245360175482",
+      "net_CE_improvement_sum": "2.7664051656867517",
+      "share_of_subset_gross_improvement": "0.7553853728204449",
+      "share_of_subset_gross_damage": "0.6683027180397993",
+      "gross_improvement_denominator": "5.946143337318712",
+      "gross_damage_denominator": "2.5815016001697693"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "U",
+      "transition": "wrong_to_correct",
+      "events": "2",
+      "gross_CE_improvement_sum": "0.20494673954936582",
+      "gross_CE_damage_sum": "0.0",
+      "net_CE_improvement_sum": "0.20494673954936582",
+      "share_of_subset_gross_improvement": "0.03446717105911245",
+      "share_of_subset_gross_damage": "0.0",
+      "gross_improvement_denominator": "5.946143337318712",
+      "gross_damage_denominator": "2.5815016001697693"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "U",
+      "transition": "correct_to_wrong",
+      "events": "2",
+      "gross_CE_improvement_sum": "0.0",
+      "gross_CE_damage_sum": "0.17634466072095356",
+      "net_CE_improvement_sum": "-0.17634466072095356",
+      "share_of_subset_gross_improvement": "0.0",
+      "share_of_subset_gross_damage": "0.06831088569124127",
+      "gross_improvement_denominator": "5.946143337318712",
+      "gross_damage_denominator": "2.5815016001697693"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "C",
+      "transition": "correct_to_correct",
+      "events": "176",
+      "gross_CE_improvement_sum": "0.7842545939784169",
+      "gross_CE_damage_sum": "1.2345286094107204",
+      "net_CE_improvement_sum": "-0.4502740154323038",
+      "share_of_subset_gross_improvement": "0.15928181765047955",
+      "share_of_subset_gross_damage": "0.8523743463325787",
+      "gross_improvement_denominator": "4.923691891182131",
+      "gross_damage_denominator": "1.4483408783035254"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "C",
+      "transition": "wrong_to_wrong",
+      "events": "14",
+      "gross_CE_improvement_sum": "3.6598426673941624",
+      "gross_CE_damage_sum": "0.2138122688928048",
+      "net_CE_improvement_sum": "3.4460303985013576",
+      "share_of_subset_gross_improvement": "0.743312690615064",
+      "share_of_subset_gross_damage": "0.14762565366742114",
+      "gross_improvement_denominator": "4.923691891182131",
+      "gross_damage_denominator": "1.4483408783035254"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "C",
+      "transition": "wrong_to_correct",
+      "events": "2",
+      "gross_CE_improvement_sum": "0.47959462980955214",
+      "gross_CE_damage_sum": "0.0",
+      "net_CE_improvement_sum": "0.47959462980955214",
+      "share_of_subset_gross_improvement": "0.09740549173445663",
+      "share_of_subset_gross_damage": "0.0",
+      "gross_improvement_denominator": "4.923691891182131",
+      "gross_damage_denominator": "1.4483408783035254"
+    },
+    {
+      "candidate": "K11P",
+      "reference": "K00P",
+      "subset": "C",
+      "transition": "correct_to_wrong",
+      "events": "0",
+      "gross_CE_improvement_sum": "0.0",
+      "gross_CE_damage_sum": "0.0",
+      "net_CE_improvement_sum": "0.0",
+      "share_of_subset_gross_improvement": "0.0",
+      "share_of_subset_gross_damage": "0.0",
+      "gross_improvement_denominator": "4.923691891182131",
+      "gross_damage_denominator": "1.4483408783035254"
+    }
+  ],
+  "recommendation": "Pause full108 implicit attribution until diagnostic qualification is resolved; any frozen-only continuation needs an explicitly bounded scope and estimate.",
+  "status_separation": "pilot execution and source sealing passed; no local derivative qualified",
+  "no_new_training": true,
+  "no_model_tensor_decoding": true,
+  "no_new_prediction": true,
+  "no_new_CI": true,
+  "full120_completed": false,
+  "actual_H_completed": false,
+  "old_results_and_reports_unchanged": true
+}

@@ -1,0 +1,46 @@
+{
+  "PW_U_frozen_margin_means": {
+    "delta_bias_margin": 0.029082540707402973,
+    "delta_linear_margin": -0.09568990346172185,
+    "delta_local_RMS": 0.25419108111633076,
+    "delta_local_margin": 0.15586705198573922,
+    "delta_total_margin": 0.08925968923142037
+  },
+  "actual_H_raw_reads": 0,
+  "analysis_only": true,
+  "error_change_distinct_identities": {
+    "new_error": {
+      "contents": 10,
+      "visits": 16
+    },
+    "repaired": {
+      "contents": 11,
+      "visits": 15
+    }
+  },
+  "experiment_outputs_unchanged": true,
+  "experiment_recomputed": false,
+  "final_verified_complete_sha256": "b48c7bddfada21610eac1d7ed9a830c0894a22c9556e5bd406fa7879f7dedd57",
+  "input_sealed_tables": {
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/C_cost.csv": "30a4915b8ebf21174f1619d4a50fa928c8a817803d2fc6cf3c0070cb8fcd6111",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/business_metrics.csv": "e6ddec9f579b9c8924f6c6b9765ed56cd06c540de058df4425112f96513329d0",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/confidence_by_correctness.csv": "ffd8ecac457d79d7773a3180780dd3cb9e6c56a4aebb0d5d63150b266614950f",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/deployment_metrics.csv": "3e9bd46fe5a186105fc684b63ce6709e7aecb53e8f4336bd5eb8c78f85e7f9bf",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/error_changed_events.csv": "3b01bdad8597773c34a8868744d493aa75baab6c49042a38c39ab5b42d8fa0e1",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/error_flip_summary.csv": "94d4ff776c4b32659753212dc7a08d13f8ee9f12a374fcfc7527d20d3c974e0a",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/logit_decomposition_summary.csv": "19e3c2db7bd2a96d4183e0025ff6d58f22d8d0453db98890605c2056e1e3d13f",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/overall_metrics.csv": "2c18713703b1b841bd63203e553ddcb847b569cc0a972e5c13f07739e3fb9cf6",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/primary_comparisons.csv": "c761e4e15087a0df25805f44d49fb670b124da159f965ec27ff057ec54e2b411",
+    "outputs/material-local-readout-mfp1-h1/run-01/full/statistics/seed_metrics.csv": "cb97a284ef6e9c7da46bd37bd238cdea20842f87719829f22474d3ab67a8a7d3"
+  },
+  "new_bootstrap": 0,
+  "new_inference": 0,
+  "new_scoring": 0,
+  "new_training": 0,
+  "numerical_max_gradient": 9.999056962504236e-06,
+  "passed": true,
+  "source_development_table": {
+    "path": "outputs/material-local-readout-mfp1/run-03/full-r3/statistics/overall_metrics.csv",
+    "sha256": "804e2720d41f0f97aaff59ff36521f18621995eabb1af5969dac2e83bae1083f"
+  }
+}

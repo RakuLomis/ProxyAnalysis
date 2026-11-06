@@ -1,0 +1,59 @@
+{
+  "budget": {
+    "activity_seconds": 13766.766036987305,
+    "budget_was_cause": false,
+    "forecast_gate_seconds": 103680.0,
+    "hard_seconds": 129600.0,
+    "projected_cumulative_seconds": 91533.27434288707
+  },
+  "checked_at": "2026-11-03T16:13:24.915711+08:00",
+  "counts": {
+    "accepted_content_aliases": 48,
+    "current_probe_wrappers": 24,
+    "current_probe_wrappers_all_reused": true,
+    "current_traversed_contents": 24,
+    "current_traversed_heads": 8,
+    "inherited_main_classifiers": 1080,
+    "inherited_source_predictions": 25920,
+    "new_Ridge_centers": 140,
+    "new_complete_C9": 14,
+    "new_completed_contents": 21,
+    "new_completed_heads": 7,
+    "new_probe_fits": 0,
+    "own_M64_attempts": 21,
+    "own_complete_C9": 16,
+    "own_complete_M64_attempts": 21,
+    "partial_kernel_directories": 1,
+    "pool_pt_files": 17,
+    "prior_completed_contents": 27,
+    "prior_completed_heads": 9,
+    "remaining_heads": 944,
+    "unique_completed_C9": 32,
+    "unique_completed_contents": 48,
+    "unique_completed_heads": 16,
+    "unique_prior_probe_endpoints": 60
+  },
+  "metadata_only": true,
+  "model_or_kernel_tensor_decodes": 0,
+  "new_bootstrap": 0,
+  "new_inference": 0,
+  "new_scoring": 0,
+  "new_training": 0,
+  "outputs_modified": false,
+  "partial_kernel_directories": [
+    "F:/Program/VSCode/MyGit/ProxyAnalysis/outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/623742d19a66186b/P/2e73ffd92faa77c6"
+  ],
+  "passed": true,
+  "permissions": {
+    "H_reads": 0,
+    "kernel_tensor_reads": 0,
+    "query_pre_reads": 0,
+    "source_query_reads": 0,
+    "target_U_training_numeric_reads": 0,
+    "training_arrow_reads": 223,
+    "training_tensor_reads": 0
+  },
+  "status": "stopped-closed",
+  "stop_cause": "KTA1: immutable bytes differ outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/623742d19a66186b/P/2e73ffd92faa77c6/imported-pilot-cache.json",
+  "verification_boundary": "Counts, paths, existing producer flags and metadata only; complete byte-by-byte reuse authentication remains a future recovery requirement."
+}

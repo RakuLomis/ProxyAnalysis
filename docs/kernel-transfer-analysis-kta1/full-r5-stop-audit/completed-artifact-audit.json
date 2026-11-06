@@ -1,0 +1,438 @@
+{
+  "artifact_eligibility": "Passed read-only SHA, producer scope, original acceptance and new contract wrapper checks. Future runtime reuse must still replay original-risk/scale checks; incomplete kernel is not a newly accepted cache.",
+  "budget": {
+    "activity_seconds": 13766.766036987305,
+    "budget_was_cause": false,
+    "forecast_gate_seconds": 103680.0,
+    "hard_seconds": 129600.0,
+    "projected_cumulative_seconds": 91533.27434288707
+  },
+  "checked_at": "2026-11-03T08:12:39.137954+00:00",
+  "complete_head_ids": [
+    "source/f0/shadowsocks/G0/i0/vless/lobo-0",
+    "source/f0/shadowsocks/G0/i0/vless/lobo-1",
+    "source/f0/shadowsocks/G0/i0/vless/lobo-2",
+    "source/f0/shadowsocks/G0/i0/vless/lobo-3",
+    "source/f0/shadowsocks/G0/i0/vless/mix-0",
+    "source/f0/shadowsocks/G0/i0/vless/mix-1",
+    "source/f0/shadowsocks/G0/i0/vless/mix-2",
+    "source/f0/shadowsocks/G0/i0/vless/mix-3",
+    "source/f0/shadowsocks/G0/i1/vless/lobo-0",
+    "source/f0/shadowsocks/G0/i1/vless/mix-0",
+    "source/f0/trojan/G0/i1/vmess/lobo-0",
+    "source/f0/trojan/G0/i1/vmess/mix-0",
+    "source/f0/vless/G0/i1/trojan/lobo-0",
+    "source/f0/vless/G0/i1/trojan/mix-0",
+    "source/f0/vmess/G0/i1/shadowsocks/lobo-0",
+    "source/f0/vmess/G0/i1/shadowsocks/mix-0"
+  ],
+  "counts": {
+    "accepted_content_aliases": 48,
+    "current_new_probe_fits": 0,
+    "current_probe_wrappers": 24,
+    "current_traversed_content_count": 24,
+    "current_traversed_head_count": 8,
+    "new_C9_kernels": 14,
+    "new_Ridge_centers": 140,
+    "new_complete_content_cells": 21,
+    "new_complete_heads": 7,
+    "new_main_classifier_fits": 0,
+    "new_source_business_scoring": 0,
+    "own_M64_attempts": 21,
+    "own_M64_complete_attempts": 21,
+    "partial_kernel_directories": 1,
+    "prior_C9_kernels": 18,
+    "prior_complete_content_cells": 27,
+    "prior_complete_heads": 9,
+    "prior_strict_probe_endpoints": 60,
+    "remaining_heads": 944,
+    "retained_classifiers": 1080,
+    "retained_source_prediction_rows": 25920,
+    "total_unique_complete_C9_kernels": 32,
+    "total_unique_complete_content_cells": 48,
+    "total_unique_complete_heads": 16,
+    "unique_strict_probe_endpoints": 60
+  },
+  "elapsed_seconds": 32.131988800130785,
+  "head_descriptors": [
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-0",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/ae0eedfb3c77659df364d02a.json",
+      "sha256": "8429031c5fa12ad646fcc8545cc1ba65a19acd6da48974908fbb6c0565c51547"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-1",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/bd9367120a60c3430ddfcc15.json",
+      "sha256": "bc05c04e3fe244eeef1de0ef8f2ca578ec8046418d62e3e02397ead26eb0d969"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-2",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/8a199fd2a85b8dae3d58db65.json",
+      "sha256": "22a23ee6c03aae47b104ea8181f18f2b35e998830c562677cd3cd9cea543d886"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-3",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/973429b29d9bbd8acece84cd.json",
+      "sha256": "b453ec2e450c5cf7214cbd28b64912c1d84e183da31e26a69672415db19181aa"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-0",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/d5b1b923beda77c785a3dd5e.json",
+      "sha256": "79cbb74081c2745ed6294bbd2bd543804ea3f91be7e87e36a22b66ed4ccf0212"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-1",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/790b0cf181336cc4e20eaa33.json",
+      "sha256": "2b95dd9b39a108937973d6a859ee46c5a15ed86d997d3252a335de8481fd0766"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-2",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/91afb12b2d5d0051e2fc25dc.json",
+      "sha256": "e0151e4ca8ee74e85b2a7041122917ec5338b616a08c5a703f132b476252106f"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-3",
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/transfer/heads/e67da51fdc4b9915f5374a5e.json",
+      "sha256": "97021358b601fad15a88a1c51a1ee676461cce5773cc80f3ab147d27186c519e"
+    }
+  ],
+  "mode": "read-only opaque SHA and JSON receipt audit; no tensor decoding",
+  "model_or_kernel_tensor_decodes": 0,
+  "new_bootstrap": 0,
+  "new_inference": 0,
+  "new_kernel_metadata": [
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-1",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/dea08f9fec93d3ba/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "921ed9a81fbdbfbd46d14ac7bee929f982bfa159eed1d0611800b6fd2bf32403"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-1",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/dea08f9fec93d3ba/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "5e6fbae2a43c948c9a9851e7baa5e606e0dee4caac786e540c21e811081f77ae"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-2",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/00ea9a8f35db9734/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "e8875e0f2e7414843f334e7f939d81c2ecdc3e176d59be657e198f5d3b88bc8d"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-2",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/00ea9a8f35db9734/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "a97452834a9b994b565b0a449837b0e17550eafd5da396b964416a926aa95df3"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-3",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/d732fa71bed8240a/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "5ab46e60f1c52d4eb917439ff196f97baaecd005112e9459c9c8d74974dc981c"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/mix-3",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/d732fa71bed8240a/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "382d9f76f9d21b2b3a2e90955e5e85c93ed411a99c986676124f59f745c2240e"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-0",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/d5082b36ada0a25b/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "f1029288baabc9244458c8c3ea3706ea9ea7c88ee2ebe911334cca7e2c1775e6"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-0",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/d5082b36ada0a25b/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "aec82724472a17821441bf2ef4229a013aa805d69f6c0c6113b3a4a3be325145"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-1",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/bc2f06a4f1c74796/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "0e50a76c600f15c89887e71b6c989d99792d67b3a798d6f29603156783ac9504"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-1",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/bc2f06a4f1c74796/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "785a58908ea7a5bbe5855369b1be92d2cfba3ac2a046f638620d389871443f61"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-2",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/04acd7715c5301ba/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "4ada2bf3d0c62088263c4daf2e5f844b55147f29fa6fff4d6a7225aa82367ea2"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-2",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/04acd7715c5301ba/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "ef2f71ec2fe0074d6960b51550d4e537f233245d8c3a1d44c6fa9c793f617d83"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-3",
+      "kind": "P",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/P/99d9374d064e5663/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "704645907f169d26e9761ed6b4cf30c8be9ab5faceee49b3cdd819865653112a"
+    },
+    {
+      "head_id": "source/f0/shadowsocks/G0/i0/vless/lobo-3",
+      "kind": "G",
+      "new_center_fits": 10,
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/15f05855a611cfb1/G/99d9374d064e5663/pool.pt",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless",
+      "sha256": "a6a31bc7fe155b163c1ae7a5f7d2185d62dffda2ddec3b41e0064310b1bb8fc7"
+    }
+  ],
+  "new_scoring": 0,
+  "new_training": 0,
+  "old_stops_and_audit_gap_preserved": true,
+  "opaque_bytes_only": true,
+  "outputs_modified": false,
+  "partial_kernels": [
+    {
+      "eligible_as_new_complete": false,
+      "files": [
+        "full-model.json",
+        "full-model.pt",
+        "imported-pilot-cache.json",
+        "loco-13f7bd3e4c140b4a7f19be6f362a48ea388b2a43ad6315ca7f288e66c7773475.json",
+        "loco-13f7bd3e4c140b4a7f19be6f362a48ea388b2a43ad6315ca7f288e66c7773475.pt",
+        "loco-570768c92343bf754fdc846b17f33fda41de39b60b7da9782584ddf219712c45.json",
+        "loco-570768c92343bf754fdc846b17f33fda41de39b60b7da9782584ddf219712c45.pt",
+        "loco-78077800b9943910e14100c819f5a6c42f0a46eddd85e2731217e684b5389bbc.json",
+        "loco-78077800b9943910e14100c819f5a6c42f0a46eddd85e2731217e684b5389bbc.pt",
+        "loco-8d5d47e1bcd8da7f71648bdaa5e9238d6b3cb1d9d3a83ed57c4ed954e1e541d7.json",
+        "loco-8d5d47e1bcd8da7f71648bdaa5e9238d6b3cb1d9d3a83ed57c4ed954e1e541d7.pt",
+        "loco-917e381b20f116bc904aa3c1ea7a3043fe8765e400d95395b8d711012330cc9d.json",
+        "loco-917e381b20f116bc904aa3c1ea7a3043fe8765e400d95395b8d711012330cc9d.pt",
+        "loco-bb64b6bf0d5edb3a124e8841eb78281f3fd5d686b8a8281019ee6b3ecf532b1f.json",
+        "loco-bb64b6bf0d5edb3a124e8841eb78281f3fd5d686b8a8281019ee6b3ecf532b1f.pt",
+        "loco-d0a759d22703a912a8e214c84cbda745157327dee5c7cab1c9b3252a223bde76.json",
+        "loco-d0a759d22703a912a8e214c84cbda745157327dee5c7cab1c9b3252a223bde76.pt",
+        "loco-d648c6ea24380d304bc0eb789574306706479b7cf4128af3791cce0a38cc1e7c.json",
+        "loco-d648c6ea24380d304bc0eb789574306706479b7cf4128af3791cce0a38cc1e7c.pt",
+        "loco-fe5ac8a83993fef6c68231038669efa181bd8684cc3eb02db2f7c12ddcafc284.json",
+        "loco-fe5ac8a83993fef6c68231038669efa181bd8684cc3eb02db2f7c12ddcafc284.pt",
+        "pool.json",
+        "pool.pt"
+      ],
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/623742d19a66186b/P/2e73ffd92faa77c6",
+      "pool_sha256": "ffa2ab50ea654d306bb7b2cb272d3e15fb3d76acfbd7ee8c0d1259019b370d30"
+    }
+  ],
+  "passed": true,
+  "permissions": {
+    "H_reads": 0,
+    "kernel_tensor_reads": 0,
+    "query_pre_reads": 0,
+    "source_query_reads": 0,
+    "target_U_training_numeric_reads": 0,
+    "training_arrow_reads": 223,
+    "training_tensor_reads": 0
+  },
+  "probe_metadata": [
+    {
+      "content": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "max_gradient": 9.881130925014085e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-4a1b57bfe9b2.pt",
+      "parameter_sha256": "8b5608708ca5a8bfa7907c3ae6ebdfaed93b70aa755406baabd1f6cbf6e8da94",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "max_gradient": 8.887729616179707e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-59e2ed660294.pt",
+      "parameter_sha256": "49168b10e6ea5827773f281ba7ff46863f4c093be02506f1a74600e97c1dd88b",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "max_gradient": 9.786873281215778e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-360a828b02b7.pt",
+      "parameter_sha256": "e6986095826f109667ac6605e89033197149a4b3821beff604931b6751e17df1",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://en.wikipedia.org/wiki/Domain_Name_System",
+      "max_gradient": 9.181648036452929e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-b4e91f9a6e78.pt",
+      "parameter_sha256": "9ed2c4ee52b9a589377fd0ba8eb1651950f086c414d493c5de57c0ae36d9004b",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+      "max_gradient": 9.877543570327625e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-52f2f4a4e6e4.pt",
+      "parameter_sha256": "624846ee5cd314ab15c4ff4899b5808a0baf007bc223b324e9e65e46a73a4ebf",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+      "max_gradient": 9.660090856597296e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-c009b029b260.pt",
+      "parameter_sha256": "0332b7a592c44d179e081863be31eec522e683333b190c49e8d2015d6e6af9b3",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://www.bing.com/search?q=indoor+plant+care",
+      "max_gradient": 7.929546246481477e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-fccc88b13ef1.pt",
+      "parameter_sha256": "f2d7d4f88e64a13a937f60bd9c3486b0064ae3f3cab1b940c53373408d23cf2b",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://www.bing.com/search?q=network+traffic+analysis",
+      "max_gradient": 9.80899461050207e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-5c745fd3d356.pt",
+      "parameter_sha256": "48c12a4da41830b99b2e6f0f0ca8fdbd165b9ec6fd330a481d4f002903610d44",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://www.bing.com/search?q=solar+system+facts",
+      "max_gradient": 9.591356305610216e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-3f2b501bfb2c.pt",
+      "parameter_sha256": "baec80c5919581e8da03d231459d4d6de327b5f4814c09ea1ca069d61dde2c49",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "youtube_video:aqz-KE-bpKQ",
+      "max_gradient": 9.18177476120363e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-38e786aa48cd.pt",
+      "parameter_sha256": "1192405faf1ddde65d60b06f60d90e515c85dca3c732965cbc60cdd02ad4a18a",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "youtube_video:eRsGyueVLvQ",
+      "max_gradient": 8.4940494850434e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-300386d15428.pt",
+      "parameter_sha256": "2bb6c5776ad16c445b8992701d0ffbdf2928d305bc9443f7f314f6c86dd7df38",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "youtube_video:sAWK0mgrMp4",
+      "max_gradient": 8.591733447291033e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r2/pilot/scopes/source/f0/shadowsocks/G0/i0/vless/models/probe-bdb269e12fce.pt",
+      "parameter_sha256": "d37de3f6a0d76bfae9ecf7c9ee8186a6fe17ee8368f1d5a6760172f9cd9af238",
+      "role_id": "source/f0/shadowsocks/G0/i0/vless"
+    },
+    {
+      "content": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "max_gradient": 9.349217163748403e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-e47b60754748.pt",
+      "parameter_sha256": "ee051c85363ce3060097201df590a8efe4506473dd6bcbf3adb6c106a161d3cf",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "max_gradient": 9.165047996626203e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-59e2ed660294.pt",
+      "parameter_sha256": "34b0626dd8dbd7d9af6f7830eff5d8d187e21c64e4333e1f6368ada1053863c8",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "max_gradient": 9.165848941631861e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-360a828b02b7.pt",
+      "parameter_sha256": "f16e9096a8681589674699019b7b6db5962daae169b6410069bb08b211e8df10",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://en.wikipedia.org/wiki/Computer_network",
+      "max_gradient": 9.716440716640157e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-b61a6f31a85e.pt",
+      "parameter_sha256": "6cbd0f08dd17af0b423b8ffcdf8bfe0e279fb31311b02c503b6d32aefd8b0d29",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+      "max_gradient": 8.59452670194617e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-52f2f4a4e6e4.pt",
+      "parameter_sha256": "95552160c438cedfc056a424f89a882e2b51c00378c1ac9f5c31645e2d2c67ce",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+      "max_gradient": 9.992177694338417e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-c009b029b260.pt",
+      "parameter_sha256": "8659fa69d7aa90db71ea1ce5d9ff70cd949b29e4350c9833471f03834c65bbb3",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://www.bing.com/search?q=beginner+guitar+chords",
+      "max_gradient": 9.257291108242909e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-f107a3bd5753.pt",
+      "parameter_sha256": "8b35082a812a3f3bad18cb7c56d154ad85c56a95f8d61f8193fc7ce79a7769dd",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://www.bing.com/search?q=network+traffic+analysis",
+      "max_gradient": 9.630427662318035e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-5c745fd3d356.pt",
+      "parameter_sha256": "bea410aaf20d164b8db75c9668dba2b02f9d18175bd73570713f62d09845f96b",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "https://www.bing.com/search?q=solar+system+facts",
+      "max_gradient": 8.156437586926378e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-3f2b501bfb2c.pt",
+      "parameter_sha256": "cd7da7abea10f94308c751188b7020604fae9d9b47488c91ba728bf9a667324e",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "youtube_video:R6MlUcmOul8",
+      "max_gradient": 9.626263379220552e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-6f20b15b924e.pt",
+      "parameter_sha256": "08b4bbc62d1a3f35537b91469d3a313ea6def2f6e344ea252878a1404a82f0c0",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "youtube_video:eRsGyueVLvQ",
+      "max_gradient": 9.959421118312982e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-300386d15428.pt",
+      "parameter_sha256": "4fb5e1f9e0fca2e4b201a3edd650b766a40707184598393b6ac1c5acd6c2915a",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    },
+    {
+      "content": "youtube_video:sAWK0mgrMp4",
+      "max_gradient": 9.98008480184386e-06,
+      "parameter_path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r4/pilot/scopes/source/f0/shadowsocks/G0/i1/vless/models/probe-bdb269e12fce.pt",
+      "parameter_sha256": "793f0a5a74740695aeb329520ce65f97dc216ab98dfe1bf63f5b3d191caf126f",
+      "role_id": "source/f0/shadowsocks/G0/i1/vless"
+    }
+  ],
+  "receipts_checked": 159,
+  "stop_error": "KTA1: immutable bytes differ outputs/kernel-transfer-analysis-kta1/run-01/full-r5/kernels/623742d19a66186b/P/2e73ffd92faa77c6/imported-pilot-cache.json",
+  "stop_time_local": "2026-11-03T15:43:23.831365+08:00",
+  "unique_files_hashed": 4701
+}

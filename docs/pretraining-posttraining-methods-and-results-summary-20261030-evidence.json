@@ -1,0 +1,108 @@
+{
+  "document": "docs/pretraining-posttraining-methods-and-results-summary-20261030.md",
+  "document_sha256": "3bb795387c7562c165c60ae8ec6f02ff92c6ee086952e58201087749c07f3d46",
+  "sources": [
+    {
+      "id": "S01",
+      "path": "docs/proxy-correspondence-stage-summary-20261014.md",
+      "sha256": "af71365c483c9789f4b6e01d50e011156a4fb75190a9d91384b6da20ab5fdc5e"
+    },
+    {
+      "id": "S02",
+      "path": "docs/OSC1-SPB1-MPB1-H1-stage-summary-20261030.md",
+      "sha256": "942c92cec0e2c8c2617a210ce1ca420d5314113408df822efb8c81a378564ef1"
+    },
+    {
+      "id": "S03",
+      "path": "docs/MoE-Fourier-experiments-comprehensive-summary-20261029.md",
+      "sha256": "2e4271cd9893871dca1bf3395b89def463a1e5719384d2598f5f27724985b5d7"
+    },
+    {
+      "id": "S04",
+      "path": "docs/associated-representation-experiments-stage-summary-20261016.md",
+      "sha256": "80ed81b44524132761a31c94c12eb9ed7203f6118b5b0e8348b758cb06912fea"
+    },
+    {
+      "id": "S05",
+      "path": "docs/0916-MLP-detailed-experiment-record-20260918.md",
+      "sha256": "6b5667b7307f283049b46ba236a68179862863e1af546a020b55ea2426dee255"
+    },
+    {
+      "id": "S06",
+      "path": "docs/direction-reset-experiments-detailed-summary-20260919.md",
+      "sha256": "6093539b46989aa3e7fb8d409ae0f45175fe835e49883db3eb4e3f78304a3b84"
+    },
+    {
+      "id": "S07",
+      "path": "docs/record-time-business-0916/formal-results.md",
+      "sha256": "d08f91dd5ed805fc52d30a965e182d3a0d727828b9eda9594ccb7c7fce48aa91"
+    },
+    {
+      "id": "S08",
+      "path": "docs/0916-A-H-mechanism-evidence-synthesis.md",
+      "sha256": "320856a4ff225ab76ca7cb95612eec2564cdb3a3e22f3da59d46a246d019261d"
+    },
+    {
+      "id": "S09",
+      "path": "docs/proxy-drift-recent-experiments-stage-summary-20261018.md",
+      "sha256": "2bf4122717c134e2d4b6929e39463d9f30ccc9ddfdb07be15eaef3bc3b739e13"
+    },
+    {
+      "id": "S10",
+      "path": "docs/context-conditional-channel/design-steps-results-analysis-20261020.md",
+      "sha256": "0570932f501066ccf208b0213d569b0189f3d6e78780b8dc556a2eb927e11a9c"
+    },
+    {
+      "id": "S11",
+      "path": "docs/protocol-positive-quantile-drift/design-steps-results-report-20261019.md",
+      "sha256": "684e4415c2eabe4922fa84a24ff5bf3dfe194f4216934b7c0dd25a9616d0d265"
+    },
+    {
+      "id": "S12",
+      "path": "docs/task-distortion-cross-readout/results-analysis-20261020.md",
+      "sha256": "c3b3896ac20e779f8fd36ebde514633195287a23713148a2f2d4d6338684da34"
+    },
+    {
+      "id": "S13",
+      "path": "docs/c-mean-task-alignment/CMA1-full-experiment-report-20261021.md",
+      "sha256": "7d6900ee30ffa884ea5811479d6eaf0b6a8cafbc28afb88915f0a26dfe523f02"
+    },
+    {
+      "id": "S14",
+      "path": "docs/task-risk-consistency-control/full-rr2-01/Full-RR2-detailed-experiment-report-20261023.md",
+      "sha256": "35d43c42bfa3b6e913a6941b1d67d7cf82241ee82919c1f64606ecbb745acf60"
+    },
+    {
+      "id": "S15",
+      "path": "docs/paired-prototype-transfer/PTP1-design-steps-results-analysis-20261024.md",
+      "sha256": "8de82e70fce7199a19c3b5fabf5658e29c479fc54fc834fa417d9bf6b2c57c9d"
+    },
+    {
+      "id": "S16",
+      "path": "docs/material-gap-diagnosis/design-steps-results-analysis.md",
+      "sha256": "92c28e3bee2431bb693542c62ce2c7f921d86166465768b89d9f367cc40fe6fe"
+    },
+    {
+      "id": "S17",
+      "path": "docs/risk-formulation-decomposition-rfd1/P0-P2-closeout-and-next-stage.md",
+      "sha256": "6533e356ff2e83ec497daeda9675d4ae9070e3ff5831c568443ada1134cf1bdb"
+    },
+    {
+      "id": "S18",
+      "path": "docs/paired-consistency-regularization/complete-report.md",
+      "sha256": "6f349001d212c059ad6daf244a4aadd74567b78189805a7a92592ee6c7a636a6"
+    }
+  ],
+  "new_training": 0,
+  "new_inference": 0,
+  "new_scoring": 0,
+  "new_bootstrap": 0,
+  "current_RFD_query_or_H_payloads_read": 0,
+  "scope": "read-only historical report synthesis; ongoing RFD1 excluded from business conclusions",
+  "checks": {
+    "sources_exist": true,
+    "reference_links_complete": true,
+    "math_and_code_fences_balanced": true,
+    "independent_readonly_review": "passed after correcting joint-gradient diagram direction and SPB1 RR/S C-screen distinction"
+  }
+}

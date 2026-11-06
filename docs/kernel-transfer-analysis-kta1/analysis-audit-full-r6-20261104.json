@@ -1,0 +1,290 @@
+{
+  "passed": true,
+  "audit": "independent read-only top-level and selected receipt SHA audit",
+  "checked_at": "2026-11-04T07:36:01.052609+08:00",
+  "completion_time_file_mtime": "2026-11-04T07:32:44.970013+08:00",
+  "hashes": [
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/complete.json",
+      "sha256": "b929989fe891f34b77096c64083d4d384278d46c933d4cfcc0236e1c2a97f071",
+      "members": [
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/audit/sealed-access.jsonl",
+          "bytes": 71267975,
+          "sha256": "7bcccbf4ea307f157a44f8119a78eece480e851a64c10e62d55139f04a9b8c96",
+          "expected_sha256": "7bcccbf4ea307f157a44f8119a78eece480e851a64c10e62d55139f04a9b8c96",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/budget/authorization-clarification.json",
+          "bytes": 846,
+          "sha256": "877ddfd8691b2f19efde43c8ab4486b6a0c76bbe8234ed1b121ae965fa4aedf1",
+          "expected_sha256": "877ddfd8691b2f19efde43c8ab4486b6a0c76bbe8234ed1b121ae965fa4aedf1",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/contract.json",
+          "bytes": 21578037,
+          "sha256": "e577fc826bebb7f8d61e8eecb32414f1056864550f0b526bbaad37ecf52c1b85",
+          "expected_sha256": "e577fc826bebb7f8d61e8eecb32414f1056864550f0b526bbaad37ecf52c1b85",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/engineering-complete.json",
+          "bytes": 17969,
+          "sha256": "f1a52d10f1bf53c14edbdbe915e5cc2a71ef50e3d7c26f9cc4a81c0667c3b1a4",
+          "expected_sha256": "f1a52d10f1bf53c14edbdbe915e5cc2a71ef50e3d7c26f9cc4a81c0667c3b1a4",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/execution.json",
+          "bytes": 5877,
+          "sha256": "a2d53a1e8c55673476dcf772bf55e289e6ba9ed6bde4597a251de1d352ad0a1c",
+          "expected_sha256": "a2d53a1e8c55673476dcf772bf55e289e6ba9ed6bde4597a251de1d352ad0a1c",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/independent-verification.json",
+          "bytes": 2616,
+          "sha256": "170f02dde87e7af24209250a6b303203274eed0cb98504cc314c5b11c376938a",
+          "expected_sha256": "170f02dde87e7af24209250a6b303203274eed0cb98504cc314c5b11c376938a",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/inventory.json",
+          "bytes": 21570112,
+          "sha256": "e5b88117221a2b297c4352f39ba15ebb303febf3caae01f7082bfe06997bb3d6",
+          "expected_sha256": "e5b88117221a2b297c4352f39ba15ebb303febf3caae01f7082bfe06997bb3d6",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/report-complete.json",
+          "bytes": 538,
+          "sha256": "7bb4bd6753550d83686449f8a0b15185b1b06bd6082588e409aed99fed6125f8",
+          "expected_sha256": "7bb4bd6753550d83686449f8a0b15185b1b06bd6082588e409aed99fed6125f8",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/reuse/transfer-catalog-complete.json",
+          "bytes": 91021,
+          "sha256": "b9a69a00a4e08a7e2605337fae5c8ac3fb780385c8dae565c4a0d56fcf47534e",
+          "expected_sha256": "b9a69a00a4e08a7e2605337fae5c8ac3fb780385c8dae565c4a0d56fcf47534e",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/terminal-summary.json",
+          "bytes": 116055,
+          "sha256": "71ad17294ef917c54f0a95c3a8c70a5c4a33f0abfb37ac10e5e06f6fbe53a1d2",
+          "expected_sha256": "71ad17294ef917c54f0a95c3a8c70a5c4a33f0abfb37ac10e5e06f6fbe53a1d2",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/training-access-summary.json",
+          "bytes": 219,
+          "sha256": "bf41df91324127790a77089c1c025095438402943e03b94ace9886e702774b60",
+          "expected_sha256": "bf41df91324127790a77089c1c025095438402943e03b94ace9886e702774b60",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/complete.json",
+          "bytes": 167007,
+          "sha256": "70256af65cde825af00df41bea7e6e8a61821a3c9ea881e9e32b1819f6d08ce2",
+          "expected_sha256": "70256af65cde825af00df41bea7e6e8a61821a3c9ea881e9e32b1819f6d08ce2",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/descriptive-summary-complete.json",
+          "bytes": 602,
+          "sha256": "d7244c57bbe4608060ff13368cef0399f3ce2fa3cfc331849ac9737486fedd78",
+          "expected_sha256": "d7244c57bbe4608060ff13368cef0399f3ce2fa3cfc331849ac9737486fedd78",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/report-complete.json",
+      "sha256": "7bb4bd6753550d83686449f8a0b15185b1b06bd6082588e409aed99fed6125f8",
+      "members": [
+        {
+          "path": "docs/kernel-transfer-analysis-kta1/full-source-final-results-full-r6.md",
+          "bytes": 8824,
+          "sha256": "92c39c316b5acec5e7463801acf9bde8a0eab8cb373b39102b26386b5cae6302",
+          "expected_sha256": "92c39c316b5acec5e7463801acf9bde8a0eab8cb373b39102b26386b5cae6302",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/independent-verification.json",
+          "bytes": 2616,
+          "sha256": "170f02dde87e7af24209250a6b303203274eed0cb98504cc314c5b11c376938a",
+          "expected_sha256": "170f02dde87e7af24209250a6b303203274eed0cb98504cc314c5b11c376938a",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/report-index.json",
+          "bytes": 308,
+          "sha256": "fba4c290c00c155c54cbb5c97833239c60e8007007118d6ac157f431fd365b9b",
+          "expected_sha256": "fba4c290c00c155c54cbb5c97833239c60e8007007118d6ac157f431fd365b9b",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/descriptive-summary-complete.json",
+      "sha256": "d7244c57bbe4608060ff13368cef0399f3ce2fa3cfc331849ac9737486fedd78",
+      "members": [
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/complete.json",
+          "bytes": 167007,
+          "sha256": "70256af65cde825af00df41bea7e6e8a61821a3c9ea881e9e32b1819f6d08ce2",
+          "expected_sha256": "70256af65cde825af00df41bea7e6e8a61821a3c9ea881e9e32b1819f6d08ce2",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/descriptive-summary.json",
+          "bytes": 84908,
+          "sha256": "7742994102e48d8de51d311eedbc492156f4011d95430ec2c197a6ef80af93c2",
+          "expected_sha256": "7742994102e48d8de51d311eedbc492156f4011d95430ec2c197a6ef80af93c2",
+          "passed": true
+        },
+        {
+          "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/diagnostic-report.md",
+          "bytes": 2714,
+          "sha256": "47ac9aedea463a33ca553a3881acb74a237c9227567e010c934db148396e0c3b",
+          "expected_sha256": "47ac9aedea463a33ca553a3881acb74a237c9227567e010c934db148396e0c3b",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "transfer_key_hashes": [
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/definition.json",
+      "sha256": "f1a32d3a8f2778bbd5ea95b258eb5dd10779e861fed9fe231062174e8aa1fe38",
+      "expected_sha256": "f1a32d3a8f2778bbd5ea95b258eb5dd10779e861fed9fe231062174e8aa1fe38",
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/registry.json",
+      "sha256": "dcff398ac84651f93843f65cea697269edac77d1ae4339609a08d52e84032a0f",
+      "expected_sha256": "dcff398ac84651f93843f65cea697269edac77d1ae4339609a08d52e84032a0f",
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/summary.json",
+      "sha256": "873d21df81852a57f8751e0fd22cc01814823e9e5fa07ae916e3e8bdd3b64039",
+      "expected_sha256": "873d21df81852a57f8751e0fd22cc01814823e9e5fa07ae916e3e8bdd3b64039",
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r6/transfer/work-unit-timings.json",
+      "sha256": "75ba6b62a9a56867f7d2c2ab499f615e40a0e4abf4c2a989c0de958e61bab2f7",
+      "expected_sha256": "75ba6b62a9a56867f7d2c2ab499f615e40a0e4abf4c2a989c0de958e61bab2f7",
+      "passed": true
+    }
+  ],
+  "old_source_stage_hashes": [
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r3/evaluation-stage-complete.json",
+      "sha256": "bd7fdaa18c9c1df872f1991ef2a3eddf7b8cae6662a324ff1e8579a7648d3bc8",
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r3/evaluation/complete.json",
+      "sha256": "1f735d90bb35872594a798c4b9606ce12cbea2dda25e89f2b9d2486db87d290f",
+      "passed": true
+    },
+    {
+      "path": "outputs/kernel-transfer-analysis-kta1/run-01/full-r3/independent-verification.json",
+      "sha256": "2efb1d8c7af051064db2ab98fe754ddc8fdcd9e0ad3d15240e6ce4b9396ae082",
+      "passed": true
+    }
+  ],
+  "completion": {
+    "full_source_complete": true,
+    "actual_H_completed": false,
+    "heads": 960,
+    "contents": 2880,
+    "probes": 1440,
+    "P_G_pools": 1920,
+    "parent_rows": 241920,
+    "cells": 40320,
+    "imported_contents": 48,
+    "new_heads_in_R6": 944,
+    "new_probe_fits": 1380,
+    "reused_probe_endpoints": 60,
+    "new_Ridge_centers": 18880
+  },
+  "timing": {
+    "cumulative_active_seconds": 65741.80701208115,
+    "child_session_seconds": 51317.38575010002,
+    "current_budget_active_seconds": 51945.04097509384,
+    "transfer_phase_seconds": 51069.7824405001,
+    "independent_producer_verification_seconds": 124.94423309992999,
+    "hard_seconds": 129600.0,
+    "forecast_gate_seconds": 103680.0,
+    "remaining_hard_seconds": 63858.192987918854,
+    "closing": true,
+    "last_budget_stage": "full-source-complete"
+  },
+  "permissions": {
+    "H_reads": 0,
+    "kernel_tensor_reads": 0,
+    "query_pre_reads": 0,
+    "source_query_reads": 0,
+    "target_U_training_numeric_reads": 0,
+    "training_arrow_reads": 25632,
+    "training_tensor_reads": 0
+  },
+  "gpu": {
+    "all": {
+      "memory_peak_MiB": 2347.0,
+      "power_mean_W": 14.371635878270155,
+      "samples": 46825,
+      "utilization_max": 84.0,
+      "utilization_mean": 32.64670581954084
+    },
+    "device_level_not_process_exclusive": true,
+    "errors": 0,
+    "fit": {
+      "memory_peak_MiB": 2347.0,
+      "power_mean_W": 14.40047638462694,
+      "samples": 46601,
+      "utilization_max": 84.0,
+      "utilization_mean": 32.78167850475312
+    },
+    "sample_interval_seconds": 1.0
+  },
+  "resource_exit": {
+    "closed": true,
+    "active_tasks": 0,
+    "failed_tasks": 0,
+    "completed_tasks": 1440,
+    "submitted_tasks": 1440,
+    "callback_errors": []
+  },
+  "boundaries": [
+    "No training, generation, inference, rescoring or bootstrap was executed by this audit.",
+    "No model/kernel/M64/Parquet/NumPy tensor body was deserialized.",
+    "Top-level seals and selected metadata receipts were rehashed; the entire 2880-content M64 corpus was not reverified.",
+    "R3 business statistics are reused and actualH was not evaluated.",
+    "Original historical CMA1 audit gap and prior stop records remain preserved.",
+    "GPU samples are device-level, not process-exclusive.",
+    "The sealed current log starts at sequence3; initial pre-clock events1–2 were not reconstructed. The retained interval is internally contiguous."
+  ],
+  "seconds": 0.24568000016734004,
+  "sealed_runtime_log_sequence": {
+    "first_sequence": 3,
+    "last_sequence": 105910,
+    "events": 105908,
+    "internal_sequence_gaps": [],
+    "current_source_query_payload_events": 0,
+    "preclock_sequence_numbers_not_in_sealed_log": [
+      1,
+      2
+    ],
+    "scan_seconds": 0.4692746999207884
+  }
+}

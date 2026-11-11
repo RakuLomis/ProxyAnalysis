@@ -41,3 +41,5 @@ ProxyTracer 是拟研究的分类模型和训练方案。TrafficTracer 负责双
 目标 B 的训练数据可以与测试共享已知标签，具体允许共享 URL 由任务定义决定。测未知 URL 归属域名时，同一测试 URL 及其别名也从 A 的拟合与选参中整体排除。各臂封存后只读取 B 的测试 post，预测封存后统一释放标签。结果按迁移方向、域名和协议部署展开。
 
 第一阶段合同见 [ProxyTracer 已知标签识别实施计划](../plan/ProxyTracer-stage1-seen-label-recognition-plan-20261110.md)。
+
+2026-11-11 已完成第一阶段的 W6 Post-LR 基线，接下来按 [第二阶段模型性能实施方案](../plan/ProxyTracer-stage2-model-performance-plan-20261111.md) 对比同架构纯 post 训练、post 预训练、真配预训练和内容内循环对应。完整 A→B 后训练评价在上述同协议与多协议矩阵后登记。

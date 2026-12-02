@@ -1,0 +1,3 @@
+# Independent upstream checkout. Record its revision in README.md.
+/traffic_encoder/
+/.clone-attempts/

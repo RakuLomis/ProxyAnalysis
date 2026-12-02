@@ -43,3 +43,15 @@ ProxyTracer 是拟研究的分类模型和训练方案。TrafficTracer 负责双
 第一阶段合同见 [ProxyTracer 已知标签识别实施计划](../plan/ProxyTracer-stage1-seen-label-recognition-plan-20261110.md)。
 
 2026-11-11 已完成第一阶段的 W6 Post-LR 基线，接下来按 [第二阶段模型性能实施方案](../plan/ProxyTracer-stage2-model-performance-plan-20261111.md) 对比同架构纯 post 训练、post 预训练、真配预训练和内容内循环对应。完整 A→B 后训练评价在上述同协议与多协议矩阵后登记。
+
+2026-11-11 第二阶段 P0—P2 固定 SS 先导及独立核验已通过：96 个内层候选和24个最终模型可以复用，外层尚未评分。完整轮预算待确认，工程结果与计时见 [独立结项报告](proxytracer-stage2/P0-P2-independent-closeout-20261111.md)。
+
+2026-11-11 第二阶段完整40角色、1920内层候选及480最终模型已完成，并通过独立只读核验。W6域名5的真配P宏F1为单协议70.47%、共享多协议72.36%；共享Post-SUP为73.53%。URL30的P为16.76%／15.52%，共享Post-SUP为17.90%。当前真实配对相对公平纯post训练的稳定新增收益尚未建立；更丰富表示、未知URL归属域名和A→B迁移尚待独立合同。完整结果见 [第二阶段分析报告](proxytracer-stage2/complete-results-analysis-20261111.md)。
+
+2026-11-11 下一项候选为 [ProxyTracer-B1：基础识别能力与配对增量](../plan/ProxyTracer-B1-rich-input-performance-plan-20261111.md)。保持480访问、URL30／域名5和40角色，先完成相同W事件的丰富统计实验，再独立完成包序列＋统计融合实验；两者均保留强post监督、post预训练、真配和循环对应。模型选择允许有限的早期终态，绝对识别能力和配对新增收益分别报告。Z167的共同连接范围与W不同，作为另行登记的补充；当前只制定计划，尚未启动新训练。
+
+2026-11-11 B1-A统计工程先导已完成40个神经候选和40个LR，全部通过独立核验；完整40种生产形状及早停前缀重放通过，完整调度与评分屏障合成验收通过。实际外层测试尚未读取，完整B1-A预算待确认；序列B1-B尚未训练。详见 [B1-A工程与预算报告](proxytracer-baseline/B1-A-P0-P2-engineering-and-budget-20261111.md)。
+
+2026-11-12 已完成并审计B1-A全部40角色统计外层评价：3600神经内层、1200LR内层、600最终神经、80最终LR，32640条预测。STAT178监督相对匹配W6-log监督的域名宏F1提高3.77pp／8.20pp；共享域名最强为纯post STAT178-LR的80.31%。真配P单协议域名77.91%，相对三个匹配神经控制的三seed F1差均为正，但共享域名和URL没有形成一致优势；URL最强仅17.77%／21.09%。保留单协议域名局部配对正结果，基础细粒度URL识别仍是重点。序列B1-B尚未启动。详见 [完整B1-A报告](proxytracer-baseline/B1-A-complete-results-analysis-20261112.md)。
+
+2026-11-12 用户选择先以PTT-Full作为新的基础模型。已克隆`models/traffic_encoder`的`PTT-Lite`分支并固定提交`b4f9023`；下一阶段使用128维Full及完整安全字段图，暂不进行Lite压缩。研究融合采用共享Full编码器、访问级非恒等pre→post表征预测前训练，以及完整post监督后训练；对齐同字段纯post、post-SSL、双侧无对应及Group控制。架构和输入适配尚在计划阶段，未启动真实字段提取或新训练；原B1-B序列方案保留记录，当前实施顺序优先PTT-Full。见[结构分析](proxytracer-ptt-full/architecture-and-integration-analysis-20261112.md)和[具体实施计划](../plan/ProxyTracer-PTT-Full-foundation-and-paired-learning-plan-20261112.md)。
